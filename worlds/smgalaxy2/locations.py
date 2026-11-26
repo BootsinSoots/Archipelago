@@ -321,7 +321,8 @@ SPACSTOR_loc: dict[str, SMG2LocationData] = {
                                               regname.SPACSTOR1PULLPATH),
     locname.SPACESTORMSTAR2: SMG2LocationData(["Power Star Location", regname.SPACSTOR], regname.SPACSTOR,
                                               regname.SPACSTOR2TOPTOWER, (RB.CanPound | RB.HardLogic)
-                                              & (RB.CanGrabLedge | RB.NarrowJumpHeight3)),
+                                              & (RB.CanGrabLedge | RB.NarrowJumpHeight3)
+                                              & (RB.CanPound | RB.HardLogic | RB.CanAirSpin | (RB.CanBackflip & RB.MediumLogic))),
     locname.SPACESTORMSTAR3: SMG2LocationData(["Power Star Location", regname.SPACSTOR], regname.SPACSTOR,
                                               regname.SPACSTOR1TOPMAN, (CanReachLocation(locname.BOOMOONSTAR1,
                                                                                          parent_region_name=regname.BOOMOON1POPUP)
@@ -687,7 +688,7 @@ green_star_locations: dict[str, SMG2LocationData]  = {
     locname.GRAVGAUNSTARG2:     SMG2LocationData(["Green Star Location", regname.BOWSER2], regname.BOWSER2,
                                                  regname.GRAVGAUNGSTAR2),
     locname.SPACESTORMSTARG1:   SMG2LocationData(["Green Star Location", regname.SPACSTOR], regname.SPACSTOR,
-                                                 regname.SPACSTOR1PULL),
+                                                 regname.SPACSTOR1PULL, RB.CanAirSpin | RB.HardLogic),
     locname.SPACESTORMSTARG2:   SMG2LocationData(["Green Star Location", regname.SPACSTOR], regname.SPACSTOR,
                                                  regname.SPACSTOR2GSTAR2),
     locname.SPACESTORMSTARG3:   SMG2LocationData(["Green Star Location", regname.SPACSTOR], regname.SPACSTOR,
