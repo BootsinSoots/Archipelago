@@ -1196,7 +1196,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.BOOMOON1MOON).connect(world.get_region(regname.BOOMOON1POPUP),
                                                    "Boo Moon 1: Moon Launch Star",
                                                    rule=RB.CanCollectStarChips & RB.CanLaunchStar
-                                                        & (RB.JumpHeight3 | (RB.CanPound & RB.MediumLogic) | RB.HardLogic))
+                                                        & (RB.JumpHeight3 | RB.HardLogic))
     world.get_region(regname.BOOMOON).connect(world.get_region(regname.BOOMOON2DARK), "Boo Moon Star 2")
     world.get_region(regname.BOOMOON2DARK).connect(world.get_region(regname.BOOMOON2GOOMBONUS),
                                                    "Boo Moon 2: Jack O'Gomba Bonus Teleporter")
