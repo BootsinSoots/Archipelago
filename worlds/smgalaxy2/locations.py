@@ -720,7 +720,7 @@ green_star_locations: dict[str, SMG2LocationData]  = {
     locname.UPDIZZYSTARG2:      SMG2LocationData(["Green Star Location", regname.UPDOWN], regname.UPDOWN,
                                                  regname.UPDOWNINEND,
                                                  (RB.HardLogic | RB.CanWallSpin | (RB.MediumLogic & RB.CanAirSpin))
-                                                 & (RB.CanWallJump | RB.CanBackOrSideflip | RB.CanDouble | RB.CanAirSpin)),
+                                                 & (RB.CanWallJump | RB.NarrowJumpHeight3 | RB.CanDouble)),
     locname.FLEETFLYSTARG1:     SMG2LocationData(["Green Star Location", regname.FLEETGLIDE], regname.FLEETGLIDE,
                                                  regname.FLEETGLIDE1COURSE, RB.CanRideBird),
     locname.FLEETFLYSTARG2:     SMG2LocationData(["Green Star Location", regname.FLEETGLIDE], regname.FLEETGLIDE,

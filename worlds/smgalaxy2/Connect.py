@@ -1220,7 +1220,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.UPDOWNINEND).connect(world.get_region(regname.UPDOWNGRAV),
                                                    "Upside Dizzy: Final Green Pipe",
                                                    rule=RB.CanPipe & (RB.CanPound | (RB.HardLogic & RB.CanAirSpin)
-                                                   | (RB.CanBackflip & RB.CanWallJump & RB.HellLogic)))
+                                                   | (RB.CanBackflip & RB.CanWallJump & RB.HardLogic)))
     # Slipsand
     world.get_region(regname.WORLD5).connect(world.get_region(regname.SLIPSAND), "World 5 Slot 4 Galaxy")
     world.get_region(regname.SLIPSAND).connect(world.get_region(regname.SLIPSAND1LONG), "Slipsand Star 1")
