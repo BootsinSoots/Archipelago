@@ -704,8 +704,9 @@ green_star_locations: dict[str, SMG2LocationData]  = {
     locname.COLDFIRESTARG2:     SMG2LocationData(["Green Star Location", regname.SHIVBURN], regname.SHIVBURN,
                                                  regname.SHIVBURN1LAVA),
     locname.COLDFIRESTARG3:     SMG2LocationData(["Green Star Location", regname.SHIVBURN], regname.SHIVBURN,
-                                                 regname.SHIVBURN1FIREICE, RB.CanMakeCloud&RB.CanPound
-                                                 & (RB.JumpHeight3 | RB.MediumLogic)),
+                                                 regname.SHIVBURN1FIREICE, (RB.CanMakeCloud&RB.CanPound
+                                                  & (RB.JumpHeight3 | RB.MediumLogic))
+                                                 | (RB.CloudMario & RB.CanSideflip & RB.HellLogic)),
     locname.BOOMOONSTARG1:      SMG2LocationData(["Green Star Location", regname.BOOMOON], regname.BOOMOON,
                                                  regname.BOOMOON1POISON, RB.CanLongSpin),
     locname.BOOMOONSTARG2:      SMG2LocationData(["Green Star Location", regname.BOOMOON], regname.BOOMOON,
@@ -2080,11 +2081,12 @@ oneup_locations: dict[str, SMG2LocationData] = {
                                            RB.CanAirSpin),
     locname.SAND2SSEA1UP: SMG2LocationData(["1-up Location"], regname.SLIPSAND, regname.SLIPSAND2BIRD),
     locname.SHIVEVOLC1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1VOLCANO,
-                                           RB.HardLogic | (RB.CanPound & RB.CanMakeCloud)
+                                           RB.HardLogic | (RB.CanMakeCloud & (RB.MediumLogic | RB.CanPound))
                                            | (RB.MediumLogic & RB.CanLongJump & (RB.CloudMario | RB.CanAirSpin))),
     locname.SHIVECHES1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1LAVA),
     locname.SHIVESTON1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1LAVA),
-    locname.SHIVEMETE1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1FIREICE),
+    locname.SHIVEMETE1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1FIREICE,
+                                           RB.CloudMario | RB.MediumLogic),
     locname.SHIVEICIC1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1FIREICE),
     locname.MOON1BON1UP1: SMG2LocationData(["1-up Location"], regname.BOOMOON, regname.BOOMOON1GOOMBONUS,
                                            RB.CanPound | RB.HardLogic),
@@ -2110,8 +2112,8 @@ oneup_locations: dict[str, SMG2LocationData] = {
     locname.UPSIDPIPE1UP: SMG2LocationData(["1-up Location"], regname.UPDOWN, regname.UPDOWNINSTART),
     locname.FLEET1WALL1UP: SMG2LocationData(["1-up Location"], regname.FLEETGLIDE, regname.FLEETGLIDE1COURSE),
     locname.FLEET1GATE1UP: SMG2LocationData(["1-up Location"], regname.FLEETGLIDE, regname.FLEETGLIDE1COURSE),
-    locname.FLEET2WALL1UP: SMG2LocationData(["1-up Location"], regname.FLEETGLIDE, regname.FLEETGLIDE1COURSE),
-    locname.FLEET2GATE1UP: SMG2LocationData(["1-up Location"], regname.FLEETGLIDE, regname.FLEETGLIDE1COURSE),
+    locname.FLEET2WALL1UP: SMG2LocationData(["1-up Location"], regname.FLEETGLIDE, regname.FLEETGLIDE2COURSE),
+    locname.FLEET2GATE1UP: SMG2LocationData(["1-up Location"], regname.FLEETGLIDE, regname.FLEETGLIDE2COURSE),
 
     locname.BOOM2BOSS1UP: SMG2LocationData(["1-up Location"], regname.BOWJR3, regname.BOOMBUNK2DARK,
                                            RB.CanMakeCloud | (RB.CloudMario & ((RB.MediumLogic & RB.CanLongJump)

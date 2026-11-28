@@ -1278,9 +1278,9 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.SHIVBURN).connect(world.get_region(regname.SHIVBURN1VOLCANO), "Shiverburn Star")
     world.get_region(regname.SHIVBURN1VOLCANO).connect(world.get_region(regname.SHIVBURN3CHIMP),
                                                        "Shiverburn: Green Pipe",
-                                                       rule=(RB.CanPipe & ((RB.CanMakeCloud & (RB.CanPound | RB.CanLongJump | RB.HardLogic))
-                                                       | (RB.HardLogic & RB.CanPound & (RB.CanLongJump | RB.HellLogic))))
-                                                       & RB.HasChimpSkate)
+                                                       rule=(RB.CanPipe & ((RB.CanMakeCloud & (RB.CanPound | RB.CanLongJump | RB.HellLogic))
+                                                                            | (RB.HardLogic & RB.CanPound)))
+                                                            & RB.HasChimpSkate)
     world.get_region(regname.SHIVBURN1VOLCANO).connect(world.get_region(regname.SHIVBURN1LAVA),
                                                        "Shiverburn: Volcano Launch Star",
                                                        rule=RB.CanLaunchStar & ((RB.CanMakeCloud & (RB.CanPound | RB.CanLongJump | RB.HardLogic))
