@@ -920,11 +920,11 @@ def set_rules(world: "SMG2World", player: int):
                                                           rule=RB.CanPound)
     world.get_region(regname.FLIPVILL1MAZEBOTTOM).connect(world.get_region(regname.FLIPVILL1MAZETOP),
                                                           rule=RB.CanPound)
-    world.create_entrance(world.get_region(regname.FLIPVILL1MAZEBACK),world.get_region(regname.FLIPVILL1MAZETOP),
+    world.create_entrance(world.get_region(regname.FLIPVILL1MAZEBACK), world.get_region(regname.FLIPVILL1MAZETOP),
                           RB.CanWallSpin & RB.HardLogic) #Trick Entrance
     world.get_region(regname.FLIPVILL1MAZEBOTTOM).connect(world.get_region(regname.FLIPVILL1COMETMEDAL))
-    world.get_region(regname.FLIPVILL1MAZEBACK).connect(world.get_region(regname.FLIPVILL1COMETMEDAL),
-                                                        rule=RB.HardLogic & RB.CanAirSpin)
+    world.create_entrance(world.get_region(regname.FLIPVILL1MAZEBACK), world.get_region(regname.FLIPVILL1COMETMEDAL),
+                                                        RB.HardLogic & RB.CanAirSpin) # entrance should only be made under the specified difficulty, since it requires a specific option
     world.get_region(regname.FLIPVILL1MAZEBACK).connect(world.get_region(regname.FLIPVILL1TWIRLIP),
                                                         "Flipsville 1: Twirlip Bonus Teleporter")
     world.get_region(regname.FLIPVILL1MAZETOP).connect(world.get_region(regname.FLIPVILL1WANWANSTART),
