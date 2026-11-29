@@ -392,7 +392,7 @@ MELTMONS_loc: dict[str, SMG2LocationData] = {
     locname.MELTMONSSTAR2: SMG2LocationData(["Power Star Location", regname.MELTY], regname.MELTY,
                                             regname.MELTY2BOWLING, RB.ROCKNROLLIN),
     locname.MELTMONSSTAR3: SMG2LocationData(["Power Star Location", regname.MELTY], regname.MELTY,
-                                            regname.MELTY3CHIMP, RB.ROCKNROLLIN),
+                                            regname.MELTY3CHIMP, RB.ROCKNROLLIN & RB.HasChimpBowl),
 }
 
 # Clockwork Ruins Stars
@@ -872,7 +872,7 @@ COMETMEDAL_loc:dict[str, SMG2LocationData] = {
     locname.BOOMBUNKCM: SMG2LocationData(["Comet Medal Location", regname.BOWJR3], regname.BOWJR3,
                                          regname.BOOMBUNK1PLAT),
     locname.MELTMONSCM: SMG2LocationData(["Comet Medal Location", regname.MELTY], regname.MELTY,
-                                         regname.MELTY1MAGMAW, RB.CanLongJump | RB.JumpHeight3 | RB.MediumLogic),
+                                         regname.MELTY1MAGMAW, RB.CanLongJump | RB.JumpHeight2 | RB.MediumLogic),
     locname.CLOCKRUINSCM: SMG2LocationData(["Comet Medal Location", regname.CLOCKWORK], regname.CLOCKWORK,
                                            regname.CLOCKWORK1WHEELSB),
     locname.THROWBACKCM: SMG2LocationData(["Comet Medal Location", regname.WHOMPFORT], regname.WHOMPFORT,

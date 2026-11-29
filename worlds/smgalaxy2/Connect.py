@@ -1323,7 +1323,8 @@ def set_rules(world: "SMG2World", player: int):
                                                      rule=RB.CanCannon)
     world.get_region(regname.BOOMBUNK1PLAT).connect(world.get_region(regname.BOOMBUNK1BOSS),
                                                       "Boom Bunker: Platform Launch Star",
-                                                    rule=RB.CanLaunchStar & RB.CanPound & (RB.CanMakeCloud | RB.HardLogic))
+                                                    rule=RB.CanLaunchStar & RB.CanPound & (RB.CanMakeCloud | RB.HardLogic
+                                                                                           | (RB.MediumLogic & RB.CloudMario)))
     world.get_region(regname.BOWJR3).connect(world.get_region(regname.BOOMBUNK2HAMMER), "Boom Bunker Comet Star",
                                              rule=((RB.Comet1ItemAccess | (
                                                          OptionFilter(CometItems, 2) & Has(itemname.DAREDEVILCOMET)))
@@ -1358,7 +1359,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.MELTY).connect(world.get_region(regname.MELTY1LANDING), "Melty Monster Star 1")
     world.get_region(regname.MELTY1LANDING).connect(world.get_region(regname.MELTY3CHIMP),
                                                     "Melty Monster 1: Green Pipe",
-                                                    rule=RB.CanPipe & RB.HasChimpBowl)
+                                                    rule=RB.CanPipe)
     world.get_region(regname.MELTY1LANDING).connect(world.get_region(regname.MELTY1MAGMAARG),
                                                     "Melty Monster 1: Pull Star Path")
     world.get_region(regname.MELTY1MAGMAARG).connect(world.get_region(regname.MELTY1LAVAWAVE1),
@@ -1373,7 +1374,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.MELTY).connect(world.get_region(regname.MELTY2LANDING), "Melty Monster Star 2")
     world.get_region(regname.MELTY2LANDING).connect(world.get_region(regname.MELTY3CHIMP),
                                                     "Melty Monster 2: Green Pipe",
-                                                    RB.CanPipe & RB.HasChimpBowl)
+                                                    RB.CanPipe)
     world.get_region(regname.MELTY2LANDING).connect(world.get_region(regname.MELTY2BOWLING),
                                                     "Melty Monster 2: Roll to Launch Star",
                                                     rule=RB.ROCKNROLLIN & RB.CanLaunchStar)
