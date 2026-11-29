@@ -1399,8 +1399,7 @@ def set_rules(world: "SMG2World", player: int):
                                                      & RB.CoinLumaRule(world.options.coin_luma_counts.value["Clockwork Ruins Coin Luma"])))
     world.get_region(regname.CLOCKWORK3HAMMER).connect(world.get_region(regname.CLOCKWORK3HAMMERTOP),
                                                      "Clockwork Ruins Hungry Luma: Hammer Zone Green Pipe",
-                                                       rule=RB.CanPipe | (RB.MediumLogic & RB.JumpHeight6 & RB.CanWallJump)
-                                                       | (RB.HardLogic & RB.JumpHeight5 & RB.CanWallSpin))
+                                                       rule=RB.CanPipe | (RB.MediumLogic & RB.CanWallSpin))
     world.get_region(regname.CLOCKWORK).connect(world.get_region(regname.CLOCKWORK2COGS), "Clockwork Ruins Comet Star",
                                                 rule=((RB.Comet1ItemAccess | (
                                                             OptionFilter(CometItems, 2) & Has(itemname.PURPLECOMET)))

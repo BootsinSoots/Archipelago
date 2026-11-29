@@ -399,7 +399,7 @@ MELTMONS_loc: dict[str, SMG2LocationData] = {
 CLOCKRUIN_loc: dict[str, SMG2LocationData] = {
     locname.CLOCKRUINSTAR1: SMG2LocationData(["Power Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
                                              regname.CLOCKWORK1WHEELST, RB.CanPound & RB.CanWallJump
-                                                                        & RB.CanSwing & RB.CanAirSpin),
+                                                                        & (RB.CanAirSpin | RB.HellLogic)),
     locname.CLOCKRUINSTAR2: SMG2LocationData(["Power Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
                                              regname.CLOCKWORK2COGS),
     locname.CLOCKRUINSTAR3: SMG2LocationData(["Power Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
@@ -737,7 +737,7 @@ green_star_locations: dict[str, SMG2LocationData]  = {
                                                  regname.MELTY2BOWLING, RB.ROCKNROLLIN),
     locname.CLOCKRUINSTARG1:    SMG2LocationData(["Green Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
                                                  regname.CLOCKWORK1COGS, (RB.CanBackOrSideflip & (RB.CanAirSpin | RB.CanWallJump))
-                                                 | (RB.HardLogic & RB.CanDouble & RB.CanWallJump)),
+                                                 | (RB.HardLogic & RB.CanDouble & RB.CanWallJump) | RB.CanWallSpin),
     locname.CLOCKRUINSTARG2:    SMG2LocationData(["Green Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
                                                  regname.CLOCKWORK1PUSH),
     locname.CLOCKRUINSTARG3:    SMG2LocationData(["Green Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
@@ -2126,7 +2126,7 @@ oneup_locations: dict[str, SMG2LocationData] = {
     locname.CLOC1DRUM1UP: SMG2LocationData(["1-up Location"], regname.CLOCKWORK, regname.CLOCKWORK1WHEELST),
     locname.CLOC3HAMM1UP: SMG2LocationData(["1-up Location"], regname.CLOCKWORK, regname.CLOCKWORK3HAMMER),
     locname.CLOC3LEDG1UP: SMG2LocationData(["1-up Location"], regname.CLOCKWORK, regname.CLOCKWORK3HAMMERTOP,
-                                           RB.NarrowJumpHeight5 | RB.HellLogic
+                                           RB.NarrowJumpHeight5 | (RB.HellLogic & RB.CanAirSpin)
                                            | (RB.MediumLogic & (RB.CanBackOrSideflip | (RB.CanTriple & RB.CanAirSpin)))),
     locname.THROW1BON1UP1: SMG2LocationData(["1-up Location"], regname.WHOMPFORT, regname.WHOMP1BONUS),
     locname.THROW1BON1UP2: SMG2LocationData(["1-up Location"], regname.WHOMPFORT, regname.WHOMP1BONUS),
