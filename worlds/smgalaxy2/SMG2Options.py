@@ -537,15 +537,20 @@ class SMG1Confirm(Toggle):
     display_name = "Confirm Super Mario Galaxy 1"
     internal_name = "confirm_smg1"
 
-class StarSpoiler(Toggle):
+class StarSpoiler(Choice):
     """
-    When on, this option causes items in the world to be color-coded according to the type of AP item you will find in the
+    None: This option causes items in the world to be color-coded according to the type of AP item you will find in the
     location.
 
-    When off, the items will all have the same color, so you won't know what kind of item is in that location.
+    Traps: As 'None', but trap items will be disguised as other items.
+
+    All: All items will all have the same color, so you won't know what kind of item is in that location.
     """
     display_name = "Star Spoiler"
     internal_name = "star_spoiler"
+    option_None = 0
+    option_Traps = 1
+    option_All = 2
 
 
 # class Bossanity(Toggle):
