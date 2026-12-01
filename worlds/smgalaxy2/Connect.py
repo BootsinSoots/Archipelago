@@ -1487,7 +1487,8 @@ def set_rules(world: "SMG2World", player: int):
                                                     rule=RB.CanLaunchStar)
     world.get_region(regname.BATTBELT1URCH).connect(world.get_region(regname.BATTBELT1CRAB),
                                                     "Battle Belt: Urchin Sling Star",
-                                                    rule=RB.CanLaunchStar & (RB.FireMario | (RB.JumpHeight6 & RB.HardLogic)))
+                                                    rule=(RB.CanLaunchStar & RB.FireMario)
+                                                         | (RB.JumpHeight6 & RB.HardLogic))
     world.get_region(regname.BATTBELT1CRAB).connect(world.get_region(regname.BATTBELT1PTOA),
                                                     "Battle Belt: Crabber Sling Star",
                                                     rule=RB.CanLaunchStar)
@@ -1540,7 +1541,7 @@ def set_rules(world: "SMG2World", player: int):
                                                     rule=RB.CanLaunchStar)
     world.get_region(regname.BATTBELT2URCH).connect(world.get_region(regname.BATTBELT2CRAB),
                                                     "Battle Belt Comet: Urchin Sling Star",
-                                                    rule=RB.CanLaunchStar & (RB.FireMario | (RB.JumpHeight6 & RB.HardLogic)))
+                                                    rule=(RB.CanLaunchStar & RB.FireMario) | (RB.JumpHeight6 & RB.HardLogic))
     world.get_region(regname.BATTBELT2CRAB).connect(world.get_region(regname.BATTBELT2PTOA),
                                                     "Battle Belt Comet: Crabber Sling Star",
                                                     rule=RB.CanLaunchStar)
