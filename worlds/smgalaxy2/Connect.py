@@ -1417,7 +1417,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.FLASHBLACK).connect(world.get_region(regname.FLASHBLACK1TOWER), "Flash Black Star")
     world.get_region(regname.FLASHBLACK1TOWER).connect(world.get_region(regname.FLASHBLACK1PATH),
                                                        "Flash Black: Tower Launch Star",
-                                                       rule=RB.CanDinoBlimp & RB.CanLaunchStar)
+                                                       rule=(RB.CanDinoBlimp | RB.CanInfiniteFlutter) & RB.CanLaunchStar)
     world.get_region(regname.FLASHBLACK).connect(world.get_region(regname.FLASHBLACK2PATH), "Flash Black Comet Star",
                                                  rule=((RB.Comet1ItemAccess | (
                                                              OptionFilter(CometItems, 2) & Has(itemname.ROMPCOMET)))
