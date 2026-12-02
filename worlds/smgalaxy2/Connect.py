@@ -1459,10 +1459,10 @@ def set_rules(world: "SMG2World", player: int):
                                                       rule=RB.CanSwim)
     world.get_region(regname.SLIMSPRI1MOUTH1).connect(world.get_region(regname.SLIMSPRI1CHESTROOM),
                                                       "Slimy Spring: Green Pipe",
-                                                      rule=RB.CanPipe & (RB.CanGrabLedge | RB.JumpHeight3 | (RB.CanDouble & RB.MediumLogic)))
+                                                      rule=RB.CanPipe & (RB.CanGrabLedge | RB.JumpHeight3 | RB.MediumLogic))
     world.get_region(regname.SLIMSPRI1CAVE1).connect(world.get_region(regname.SLIMSPRI1MOUTH2),
                                                      "Slimy Spring: First Cave Launch Star",
-                                                     rule=(RB.CanSwim & (RB.CanShell | RB.HardLogic)))
+                                                     rule=(RB.CanSwim & (RB.CanShell | RB.HardLogic))) #Technically medium logic if this galaxy's green stars are there and no boot out is enabled
     world.get_region(regname.SLIMSPRI1MOUTH2).connect(world.get_region(regname.SLIMSPRI1CAVE2),
                                                       rule=RB.CanSwim)
     world.get_region(regname.SLIMSPRI).connect(world.get_region(regname.SLIMSPRI2MOUTH1), "Slimy Spring Chimp Star",
