@@ -3,7 +3,8 @@ from typing import Dict, Any
 from collections import Counter
 
 
-from Options import Choice, Range, PerGameCommonOptions, OptionSet, Toggle, OptionCounter, OptionDict, OptionGroup
+from Options import Choice, Range, PerGameCommonOptions, OptionSet, Toggle, OptionCounter, OptionDict, OptionGroup, \
+    DefaultOnToggle
 from items import powerup_consumables
 from .items import trap_filler_items
 
@@ -552,6 +553,14 @@ class StarSpoiler(Choice):
     option_Traps = 1
     option_All = 2
 
+class ScaleGalaxyModels(DefaultOnToggle):
+    """
+    Turning this option off will cause galaxy models on the world map to keep their original scaling when shuffled,
+    meaning some galaxies may look very small or very large depending on where they were shuffled to.
+    """
+    display_name = "Scale Galaxy Models"
+    internal_name = "scale_galaxy_models"
+
 
 # class Bossanity(Toggle):
 #     """
@@ -604,6 +613,7 @@ class SMG2Options(PerGameCommonOptions):
     music_rando: MusicRando
     confirm_smg1:SMG1Confirm
     star_spoiler:StarSpoiler
+    scale_galaxy_models:ScaleGalaxyModels
     #bossanity: Bossanity
 
 option_groups = [
@@ -655,6 +665,7 @@ option_groups = [
     OptionGroup("Cosmetics", [
         MarioColors,
         MusicRando,
+        ScaleGalaxyModels,
     ]),
 ]
 
