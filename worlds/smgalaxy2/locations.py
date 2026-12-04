@@ -457,7 +457,7 @@ MARIOSQ_loc: dict[str, SMG2LocationData] = {
     locname.MARIOSQRSTAR1: SMG2LocationData(["Power Star Location", regname.MARIO], regname.MARIO,
                                             regname.MARIOSQ1RIGHT),
     locname.MARIOSQRSTAR2: SMG2LocationData(["Power Star Location", regname.MARIO], regname.MARIO,
-                                            regname.MARIOSQ2LEFT),
+                                            regname.MARIOSQ2LEFT, RB.CanLongJump),
 }
 
 # Rolling Coaster Stars

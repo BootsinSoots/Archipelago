@@ -1584,7 +1584,8 @@ def set_rules(world: "SMG2World", player: int):
                                                                             | (RB.CanAirSpin & RB.MediumLogic)))
     world.get_region(regname.GALGEN1YOSHI).connect(world.get_region(regname.GALGEN1DASHCAS),
                                                    rule=(RB.CanDinoSwing
-                                                         | (RB.CanMakeCloud & RB.CanLongJump & RB.CanWallJump & RB.HardLogic)))
+                                                         | (RB.CanMakeCloud & RB.CanLongJump & RB.CanWallJump & RB.HardLogic)
+                                                         | RB.CanInfiniteFlutter))
     world.get_region(regname.GALGEN1DASHCAS).connect(world.get_region(regname.GALGEN1LAVASNA),
                                                      "Galaxy Generator: Dash Castle Sling Star",
                                                      rule=RB.CanLaunchStar & (RB.CanDinoRun
@@ -1623,7 +1624,8 @@ def set_rules(world: "SMG2World", player: int):
                                                          | (RB.CanAirSpin & RB.MediumLogic)))
     world.get_region(regname.GALGEN2YOSHI).connect(world.get_region(regname.GALGEN2DASHCAS),
                                                    rule=(RB.CanDinoSwing
-                                                         | (RB.CanMakeCloud & RB.CanLongJump & RB.CanWallJump & RB.HellLogic))
+                                                         | (RB.CanMakeCloud & RB.CanLongJump & RB.CanWallJump & RB.HellLogic)
+                                                         | RB.CanInfiniteFlutter)
                                                    )
     world.get_region(regname.GALGEN2DASHCAS).connect(world.get_region(regname.GALGEN2LAVASNA),
                                                      "Galaxy Generator Comet: Dash Castle Sling Star",
