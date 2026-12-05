@@ -5,8 +5,7 @@ from collections import Counter
 
 from Options import Choice, Range, PerGameCommonOptions, OptionSet, Toggle, OptionCounter, OptionDict, OptionGroup, \
     DefaultOnToggle
-from items import powerup_consumables
-from .items import trap_filler_items
+from .items import trap_filler_items, powerup_consumables
 
 
 class Goal(Choice):
@@ -206,7 +205,7 @@ class  MarioColors(OptionDict):
         "Gloves": "White"
     }
 
-class GalaxyLock(Toggle):
+class GalaxyLock(Toggle): # comment out for now
     """
     Apply an extra requirement that each galaxy requires a specific item to open.
     """
@@ -587,7 +586,7 @@ class SMG2Options(PerGameCommonOptions):
     world_shuffle: WorldShuffle
     galaxy_shuffle: GalaxyShuffle
     galaxy_shuffle_type: GalaxyShuffleType
-    galaxy_lock: GalaxyLock
+    # galaxy_lock: GalaxyLock
     active_comets_world: ActiveCometsWorld
     active_comets_game: ActiveCometsGame
     powerup_rando: PowerupRando
@@ -624,7 +623,7 @@ option_groups = [
         FinalStarBlocks,
         GalaxyShuffle,
         GalaxyShuffleType,
-        GalaxyLock,
+        # GalaxyLock,
         StarSpoiler,
         StarbitLumaLocks,
         StarbitLumaCounts,
