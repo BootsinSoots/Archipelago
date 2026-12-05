@@ -74,7 +74,8 @@ class SMG2World(World):
         self.star_block_counts: dict[str, dict[str, int]] = {}
         self.galaxy_key_items: list[SMG2Item] = []
         self.start_galaxy: str = regname.SKYOBS
-        self.music_mapping: dict[str, str] = music_map
+        self.music_mapping: dict[int, int] = {ID: ID for ID in (list(range(0x01000000, 0x0100007F)) + list(range(0x01010000, 0x0101004C)) + list(range(0x02000000, 0x0200005E)))}
+        # self.music_mapping: dict[str, str] = music_map
 
     def generate_early(self) -> None:
         start_inv: list[str] = [start_item.name for start_item in self.multiworld.precollected_items[self.player]]
@@ -138,8 +139,8 @@ class SMG2World(World):
                 self.options.final_star_blocks.value.update({key: 0})
 
         if self.options.music_rando.value:
-            for key in self.music_mapping:
-                self.music_mapping[key] = self.random.choice(sorted(all_music_list))
+            for key in self.music_mapping.keys(): # Convert to Sound ID to Sound ID table instead
+                self.music_mapping[key] = self.random.choice(sorted((list(range(0x01000000, 0x0100007F)) + list(range(0x01010000, 0x0101004C)) + list(range(0x02000000, 0x0200005E)))))
 
         if self.options.move_rando.value:
             move_list = [move_name for move_name in list(items.move_rando.keys()) if not move_name in start_inv]
@@ -265,8 +266,8 @@ class SMG2World(World):
         if self.options.yoshi_rando.value:
             local_pool += self.create_items_from_list(list(items.yoshi_moves.keys()), exclude)
 
-        if self.options.galaxy_lock.value:
-            local_pool += self.create_items_from_list(list(items.galaxy_keys.keys()), exclude)
+        # if self.options.galaxy_lock.value:
+        #     local_pool += self.create_items_from_list(list(items.galaxy_keys.keys()), exclude)
         
         # make sure we don't create more stars than locations, somehow
         local_pool += self.create_items_from_list([itemname.POWER], exclude)
@@ -374,15 +375,15 @@ class SMG2World(World):
 
         progitempool.sort(key=sort_func)
 
-    def post_fill(self) -> None:
-        if not self.options.galaxy_lock.value:
-            return
-
-        starting_galaxy_key_loc = self.multiworld.find_item_locations(f"{self.start_galaxy} Key", self.player)[0]
-        if starting_galaxy_key_loc.player not in self.multiworld.groups:
-            starting_galaxy_key_loc.item.location = None
-            starting_galaxy_key_loc.item = self.create_item(self.get_filler_item_name())
-            starting_galaxy_key_loc.item.location = starting_galaxy_key_loc
+    # def post_fill(self) -> None:
+    #     if not self.options.galaxy_lock.value:
+    #         return
+    #
+    #     starting_galaxy_key_loc = self.multiworld.find_item_locations(f"{self.start_galaxy} Key", self.player)[0]
+    #     if starting_galaxy_key_loc.player not in self.multiworld.groups:
+    #         starting_galaxy_key_loc.item.location = None
+    #         starting_galaxy_key_loc.item = self.create_item(self.get_filler_item_name())
+    #         starting_galaxy_key_loc.item.location = starting_galaxy_key_loc
 
     # Output options, locations and doors for patcher TODO correct for SMG2
     def generate_output(self, output_directory: str):

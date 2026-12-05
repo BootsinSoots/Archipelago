@@ -6,7 +6,7 @@ from BaseClasses import Entrance
 from rule_builder.options import OptionFilter
 from rule_builder.rules import Rule, True_, Has, HasFromList, HasGroup
 from .Constants.Names import item_names as itemname
-from .SMG2Options import StarbitLumaLocks, GreenStarBehavior, GalaxyLock, Goal
+from .SMG2Options import StarbitLumaLocks, GreenStarBehavior, Goal
 from .Rules import NoGreenList, GreenSeparateGoal, GreenStarLocationRule
 from .locations import green_star_locations
 from .regions import region_list, all_galaxy_slots
@@ -49,10 +49,21 @@ def rules_from_er_placements(world: "SMG2World"):
             world.set_rule(galaxy_entr, ((HasFromList(*NoGreenList, count=req_star_count)
                                          & OptionFilter(GreenStarBehavior, 0, operator="gt"))
                                          | (OptionFilter(GreenStarBehavior, 0) &
-                                             HasGroup("Power Stars", count=req_star_count))
-                           & ((OptionFilter(GalaxyLock, 1) & Has(f"{galaxy_entr.connected_region.name} Key"))
-                              | (OptionFilter(GalaxyLock, 0)&True_()))&lumarule))
-            world.star_block_counts[world_num][f"Block {gal_slot_num}"] = req_star_count
+                                             HasGroup("Power Stars", count=req_star_count))&lumarule))
+                           # & ((OptionFilter(GalaxyLock, 1) & Has(f"{galaxy_entr.connected_region.name} Key"))
+                           #    | (OptionFilter(GalaxyLock, 0)&True_())))
+
+            match (int(world_num[6]), gal_slot_num): # Match the correct pairing or world/slot to the correct block number to set the current count
+                case (7, 2)|(1, 3)|(2, 7)|(3, 7)|(4, 7)|(5, 7)|(6, 4):
+                    world.star_block_counts[world_num][f"Block 1"] = req_star_count
+                case (7, 3)|(1, 7)|(6, 6):
+                    world.star_block_counts[world_num][f"Block 2"] = req_star_count
+                case (6, 7)|(7, 4):
+                    world.star_block_counts[world_num][f"Block 3"] = req_star_count
+                case (7, 5):
+                    world.star_block_counts[world_num][f"Block 4"] = req_star_count
+                case (7, 6):
+                    world.star_block_counts[world_num][f"Block 5"] = req_star_count
             last_block_count = req_star_count
             if ((world.options.goal.value < 2 and (world_num, gal_slot_num) == (6, 7))
                     or (4 > world.options.goal.value > 1 and (world_num, gal_slot_num) == (7, 7))):
@@ -67,9 +78,9 @@ def rules_from_er_placements(world: "SMG2World"):
                                    & OptionFilter(Goal, Goal.option_Green_Star_Cutscene, operator="ne"))
                                 |(GreenSeparateGoal &
                                    HasFromList(*NoGreenList, count=min(world.options.stars_to_finish.value, 120))
-                                   & OptionFilter(Goal, Goal.option_Green_Star_Cutscene, operator="ne")))
-                               & ((OptionFilter(GalaxyLock, 1) & Has(f"{galaxy_entr.connected_region.name} Key"))
-                              | (OptionFilter(GalaxyLock, 0)&True_())))&lumarule)
+                                   & OptionFilter(Goal, Goal.option_Green_Star_Cutscene, operator="ne")))&lumarule))
+                              #  & ((OptionFilter(GalaxyLock, 1) & Has(f"{galaxy_entr.connected_region.name} Key"))
+                              # | (OptionFilter(GalaxyLock, 0)&True_())))
 
             if world.options.enable_green_stars.value == 1 and world.options.green_star_behavior.value == 0:
                 available_locations += 5 if galaxy_type == "Major" else 3
@@ -78,8 +89,8 @@ def rules_from_er_placements(world: "SMG2World"):
 
     #first world, get slot 1 galaxy
     world.start_galaxy = world.get_entrance(f"{list(world.star_block_counts.keys())[0]} Slot 1 Galaxy").connected_region.name
-    if world.options.galaxy_lock.value:
-        world.multiworld.push_precollected(world.create_item(f"{world.start_galaxy} Key"))
+    # if world.options.galaxy_lock.value:
+    #     world.multiworld.push_precollected(world.create_item(f"{world.start_galaxy} Key"))
     for galaxy_slot in all_galaxy_slots:
         world.shuffled_levels[world.get_entrance(galaxy_slot).name] = world.get_entrance(galaxy_slot).connected_region.name
     # apply rule to green star locations to include correct world key if th
