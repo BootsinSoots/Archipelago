@@ -503,7 +503,7 @@ FLIPOUT_loc: dict[str, SMG2LocationData] = {
 # Grandmaster Stars
 GRANDMASTER_loc: dict[str, SMG2LocationData] = {
     locname.GRANDMASTSTAR1: SMG2LocationData(["Power Star Location", regname.GRANDMASTER], regname.GRANDMASTER,
-                                             regname.GRANDMASTER1BROS2, RB.CanLongSpin | RB.MediumLogic),
+                                             regname.GRANDMASTER1BROS2),
     locname.GRANDMASTSTAR2: SMG2LocationData(["Power Star Location", regname.GRANDMASTER], regname.GRANDMASTER,
                                              regname.GRANDMASTER2ROSA),
 }
@@ -1295,7 +1295,7 @@ launch_star_locs: dict[str, SMG2LocationData] = {
                                            RB.CanLaunchStar),
     locname.SKYOBS1CYLLS: SMG2LocationData(["Launch Stars"], regname.SKYOBS, regname.SKYOBS1CYLINDER, RB.CanLaunchStar),
     locname.SKYOBS1TWOLS: SMG2LocationData(["Launch Stars"], regname.SKYOBS, regname.SKYOBS1BEFOREBOSS, RB.CanLaunchStar),
-    locname.SKYOBS2HOULS: SMG2LocationData(["Launch Stars"], regname.SKYOBS, regname.SKYOBS2TOPOFHOUSE, RB.CanLaunchStar),
+    locname.SKYOBS2HOULS: SMG2LocationData(["Launch Stars"], regname.SKYOBS, regname.SKYOBS2STARTBOTTOM, RB.CanLaunchStar),
     locname.SKYOBS2FLELS: SMG2LocationData(["Launch Stars"], regname.SKYOBS, regname.SKYOBS2SKYFLEET, RB.CanLaunchStar),
     locname.SKYOBS2FLILS: SMG2LocationData(["Launch Stars"], regname.SKYOBS, regname.SKYOBS2FLIPSWITCH, RB.CanLaunchStar),
     locname.SKYOBS3HOULS: SMG2LocationData(["Launch Stars"], regname.SKYOBS, regname.SKYOBS3TOPOFHOUSE, RB.CanLaunchStar),
@@ -1491,7 +1491,8 @@ launch_star_locs: dict[str, SMG2LocationData] = {
     locname.SPACSTOR1SATLS: SMG2LocationData(["Launch Stars"], regname.SPACSTOR, regname.SPACSTOR1SATELLITE,
                                              CanReachEntrance(locname.SPACSTOR1SATLS, parent_region_name=regname.SPACSTOR1SATELLITE)),
     locname.SPACSTOR1CANLS: SMG2LocationData(["Launch Stars"], regname.SPACSTOR, regname.SPACSTOR1REDCANIN, RB.CanLaunchStar),
-    locname.SPACSTOR2PULLS: SMG2LocationData(["Launch Stars"], regname.SPACSTOR, regname.SPACSTOR2PULL, RB.CanLaunchStar),
+    locname.SPACSTOR2PULLS: SMG2LocationData(["Launch Stars"], regname.SPACSTOR, regname.SPACSTOR2PULL,
+                                             RB.CanLaunchStar & (RB.CanPound | RB.MediumLogic)),
     locname.SPACSTOR2TOWSS: SMG2LocationData(["Launch Stars"], regname.SPACSTOR, regname.SPACSTOR2TOPTOWERBASE,
                                              RB.CanLaunchStar & CanReachEntrance(locname.SPACSTOR2TOWSS, parent_region_name=regname.SPACSTOR2TOPTOWERBASE)),
 
