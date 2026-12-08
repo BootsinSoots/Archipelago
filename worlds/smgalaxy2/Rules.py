@@ -102,9 +102,9 @@ CoinLumaBase: Rule[Any] = ((True_()&OptionFilter(CoinLumaLocks, 0))
                            |(Has(itemname.COINLUMAKEY)&OptionFilter(CoinLumaLocks,1)))
 
 HellLogic: Rule[Any] = True_()&OptionFilter(LogicDifficulty, 3)
-HardLogic: Rule[Any] = True_()&OptionFilter(LogicDifficulty, 2)
-MediumLogic: Rule[Any] = True_()&OptionFilter(LogicDifficulty, 1)
-EasyLogic: Rule[Any] = True_()&OptionFilter(LogicDifficulty, 0)
+HardLogic: Rule[Any] = True_()&(OptionFilter(LogicDifficulty, 2)|HellLogic)
+MediumLogic: Rule[Any] = True_()&(OptionFilter(LogicDifficulty, 1)|HardLogic)
+EasyLogic: Rule[Any] = True_()&(OptionFilter(LogicDifficulty, 0)|MediumLogic)
 CanInfiniteFlutter: Rule[Any] = HellLogic&CanRideDino
 
 MailtoadOpen: Rule[Any] = PowerStarCount(13) # May need additional rules here in the future
