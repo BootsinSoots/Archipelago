@@ -8,7 +8,7 @@ import Options
 from AutoWorld import World
 from BaseClasses import ItemClassification
 from Utils import visualize_regions, local_path
-from LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess, icon_paths
+from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess, icon_paths
 
 # Relative Imports
 from .Items import LMItem, LMItemData, ALL_ITEMS_TABLE, BOO_ITEM_TABLE, ITEM_TABLE, get_item_names_per_category, \
@@ -58,7 +58,7 @@ class LMWorld(World):
     }
     settings: ClassVar[LuigisMansionSettings]
     item_name_groups = get_item_names_per_category()
-    required_client_version = (0, 6, 6)
+    required_client_version = (0, 6, 8)
     web = LMWeb()
 
     ut_can_gen_without_yaml = True  # class var that tells it to ignore the player yaml
