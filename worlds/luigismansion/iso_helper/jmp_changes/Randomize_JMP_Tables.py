@@ -371,81 +371,102 @@ class RandomizeJMPTables:
         map_two_nobserver.add_jmp_entry(create_observer_entry(0.000000, 0.000000, 0.000000,
             2, 15, 1))
 
-        # This one checks for luigi entering the clockwork room, triggering the doll hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(10.000000, 1100.000000, -1650.000000,
-            56, 15, 7, arg0=157))
+        # GRASSANITY WALL
+        # Courtyard
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-2250.000000, 20.000000, -5770.000000,
+            23, 7, 7, arg0=123, arg1=0, arg2=100)) # In front of Left Tree
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-2250.000000, 20.000000, -6250.000000,
+            23, 7, 7, arg0=124, arg1=0, arg2=100)) # Behind Left Tree
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-1350.000000, 20.000000, -5770.000000,
+            23, 7, 7, arg0=125, arg1=0, arg2=100)) # In front of Man Statue
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-1700.000000, 20.000000, -6000.000000,
+            23, 7, 7, arg0=126, arg1=0, arg2=100)) # Left of Man Statue
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-1350.000000, 20.000000, -6250.000000,
+            23, 7, 7, arg0=127, arg1=0, arg2=100)) # Behind Man Statue
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-900.000000, 20.000000, -5770.000000,
+            23, 7, 7, arg0=128, arg1=0, arg2=100)) # In front of Fountain
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-900.000000, 20.000000, -6250.000000,
+            23, 7, 7, arg0=129, arg1=0, arg2=100)) # Behind Fountain
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-525.000000, 20.000000, -5700.000000,
+            23, 7, 7, arg0=130, arg1=0, arg2=100)) # Left of Fountain
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-85.000000, 20.000000, -5700.000000,
+            23, 7, 7, arg0=131, arg1=0, arg2=100)) # Right of Fountain
+        map_two_nobserver.add_jmp_entry(create_observer_entry(750.000000, 20.000000, -5600.000000,
+            23, 7, 7, arg0=132, arg1=0, arg2=100)) # In Front of Well
+        map_two_nobserver.add_jmp_entry(create_observer_entry(750.000000, 20.000000, -6250.000000,
+            23, 7, 7, arg0=133, arg1=0, arg2=100)) # Behind Well
+        map_two_nobserver.add_jmp_entry(create_observer_entry(400.000000, 10.000000, -5900.000000,
+            23, 7, 7, arg0=134, arg1=0, arg2=100)) # Left of Well
+        map_two_nobserver.add_jmp_entry(create_observer_entry(1050.000000, 10.000000, -5900.000000,
+            23, 7, 7, arg0=135, arg1=0, arg2=100)) # Right of Well
+        map_two_nobserver.add_jmp_entry(create_observer_entry(1570.000000, 10.000000, -5600.000000,
+            23, 7, 7, arg0=136, arg1=0, arg2=100)) # In Front of Birdhouse
+        map_two_nobserver.add_jmp_entry(create_observer_entry(1570.000000, 10.000000, -6250.000000,
+            23, 7, 7, arg0=137, arg1=0, arg2=100)) # Behind Birdhouse
+        map_two_nobserver.add_jmp_entry(create_observer_entry(2500.000000, 10.000000, -5600.000000,
+            23, 7, 7, arg0=138, arg1=0, arg2=100)) # In Front of Woman Statue
+        map_two_nobserver.add_jmp_entry(create_observer_entry(2500.000000, 10.000000, -6250.000000,
+            23, 7, 7, arg0=139, arg1=0, arg2=100)) # Behind Woman Statue
+        map_two_nobserver.add_jmp_entry(create_observer_entry(2250.000000, 10.000000, -5900.000000,
+            23, 7, 7, arg0=140, arg1=0, arg2=100)) # Left of Woman Statue
+        map_two_nobserver.add_jmp_entry(create_observer_entry(2750.000000, 10.000000, -5900.000000,
+            23, 7, 7, arg0=141, arg1=0, arg2=100)) # Right of Woman Statue
+        map_two_nobserver.add_jmp_entry(create_observer_entry(3300.000000, 10.000000, -5600.000000,
+            23, 7, 7, arg0=142, arg1=0, arg2=100)) # In Front of Outhouse
+        map_two_nobserver.add_jmp_entry(create_observer_entry(3300.000000, 10.000000, -6250.000000,
+            23, 7, 7, arg0=143, arg1=0, arg2=100)) # Behind Outhouse
+        map_two_nobserver.add_jmp_entry(create_observer_entry(3000.000000, 10.000000, -6000.000000,
+            23, 7, 7, arg0=144, arg1=0, arg2=100)) # Left of Outhouse
+        map_two_nobserver.add_jmp_entry(create_observer_entry(3600.000000, 10.000000, -6000.000000,
+            23, 7, 7, arg0=145, arg1=0, arg2=100)) # Right of Outhouse
+        map_two_nobserver.add_jmp_entry(create_observer_entry(3800.000000, 10.000000, -5600.000000,
+            23, 7, 7, arg0=146, arg1=0, arg2=100)) # Rec Room Door
 
-        # This one checks for luigi entering the clockwork room, triggering the doll2 hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(10.000000, 1100.000000, -1650.000000,
-            56, 15, 7, arg0=158))
+        # Boneyard
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3900.000000, 20.000000, -2500.000000,
+            11, 7, 7, arg0=123, arg1=0, arg2=100)) # Left of Kitchen Door
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3800.000000, 40.000000, -3200.000000,
+            11, 7, 7, arg0=124, arg1=0, arg2=100)) # Spooky's Doghouse
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3600.000000, 20.000000, -2500.000000,
+            11, 7, 7, arg0=125, arg1=0, arg2=100)) # Right of Kitchen Door
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3550.000000, 40.000000, -3200.000000,
+            11, 7, 7, arg0=126, arg1=0, arg2=100)) # Spooky's Dog Bowl
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3280.000000, 20.000000, -2750.000000,
+            11, 7, 7, arg0=127, arg1=0, arg2=100)) # Small Weed Patch near Bone
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3300.000000, 40.000000, -3450.000000,
+            11, 7, 7, arg0=128, arg1=0, arg2=100)) # Boneyard Sign
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-2900.000000, 20.000000, -2600.000000,
+            11, 7, 7, arg0=129, arg1=0, arg2=100)) # Water Spigot
 
-        # This one checks for luigi entering the clockwork room, triggering the doll3 hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(10.000000, 1100.000000, -1650.000000,
-            56, 15, 7, arg0=159))
-
-        # This one checks for luigi entering the artist's room, triggering the gaka hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(2890.000000, 1100.000000, -1640.000000,
-            57, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the study, triggering the father hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(-2440.000000, 550.000000, -2700.000000,
-            34, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the master bedroom, triggering the mother hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(-3760.000000, 550.000000, -1800.000000,
-            33, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the nursery, triggering the baby hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(-3340.000000, 550.000000, -220.000000,
-            24, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the twins room, triggering the dboy hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(-1820.000000, 550.000000, -220.000000,
-            25, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the nanas room, triggering the nana hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(300.000000, 550.000000, -4960.000000,
-            46, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the 2f bathroom, triggering the petunia hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(-2100.000000, 550.000000, -4640.000000,
-            45, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the guest room, triggering the girl hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(3340.000000, 550.000000, -220.000000,
-            28, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the back hallway, triggering the butler hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(-3600.000000, 0.000000, 150.000000,
-            18, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the dining room, triggering the luggs hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(-280.000000, 0.000000, -1480.000000,
-            9, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the ballroom, triggering the dancer hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(2540.000000, 0.000000, -2800.000000,
-            10, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the billiard room, triggering the hustler hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(-1200.000000, 0.000000, -3840.000000,
-            12, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the conservatory, triggering the pianist hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(1360.000000, 0.000000, -4920.000000,
-            21, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the rec room, triggering the builder hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(2840.000000, 0.000000, -4940.000000,
-            22, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the boneyard, triggering the dog hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(-3360.000000, 0.000000, -3080.000000,
-            11, 15, 7, arg0=157))
-
-        # This one checks for luigi entering the cold storage, triggering the snowman hint
-        map_two_nobserver.add_jmp_entry(create_observer_entry(1180.000000, -445.000000, -690.000000,
-            61, 15, 7, arg0=157))
+        # Graveyard
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-4050.000000, 20.000000, -4100.000000,
+            16, 7, 7, arg0=123, arg1=0, arg2=100)) # Left of Tree Stump
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-4050.000000, 20.000000, -5100.000000,
+            16, 7, 7, arg0=124, arg1=0, arg2=100)) # Left of Left Tree
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3950.000000, 20.000000, -5500.000000,
+            16, 7, 7, arg0=125, arg1=0, arg2=100)) # Left of Left Side Grave
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3900.000000, 110.000000, -6200.000000,
+            16, 7, 7, arg0=126, arg1=0, arg2=100)) # Top Left Corner
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3500.000000, 20.000000, -4300.000000,
+            16, 7, 7, arg0=127, arg1=0, arg2=100)) # Right of Tree Stump
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3500.000000, 20.000000, -5000.000000,
+            16, 7, 7, arg0=128, arg1=0, arg2=100)) # Right of Left Tree
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3600.000000, 20.000000, -5700.000000,
+            16, 7, 7, arg0=129, arg1=0, arg2=100)) # Near Left Brazier
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3600.000000, 200.000000, -6200.000000,
+            16, 7, 7, arg0=130, arg1=0, arg2=100)) # Left of Bogmire Grave
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3100.000000, 20.000000, -5000.000000,
+            16, 7, 7, arg0=131, arg1=0, arg2=100)) # Left of Right Tree
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3100.000000, 20.000000, -5700.000000,
+            16, 7, 7, arg0=132, arg1=0, arg2=100)) # Near Right Brazier
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-3100.000000, 180.000000, -6200.000000,
+            16, 7, 7, arg0=133, arg1=0, arg2=100)) # Right of Bogmire Grave
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-2700.000000, 20.000000, -4900.000000,
+            16, 7, 7, arg0=134, arg1=0, arg2=100)) # Right of Right Tree
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-2800.000000, 20.000000, -5600.000000,
+            16, 7, 7, arg0=135, arg1=0, arg2=100)) # Right of Right Side Grave
+        map_two_nobserver.add_jmp_entry(create_observer_entry(-2850.000000, 80.000000, -6200.000000,
+            16, 7, 7, arg0=136, arg1=0, arg2=100)) # Top Right Corner
 
 
     def _map_two_enemy_changes(self):
@@ -591,8 +612,8 @@ class RandomizeJMPTables:
 
             # Removes the Mr. Bones requirement. He will spawn instantly
             elif event_num == 23:
+                event_info["CharacterName"] = "dog01"
                 event_info["EventFlag"] = 0
-                event_info["disappear_flag"] = 74
 
             # Turn off Event 74 (Warp to King Boo Fight) in blackout by disabling event if King Boo isn't present
             elif event_num == 74:
@@ -891,6 +912,11 @@ class RandomizeJMPTables:
                 elif char_room == 45:
                     char_entry["pos_x"] = -1900.000000
                     char_entry["pos_z"] = -4830.000000
+
+                # Special Case: Armory is a Stupid Room where everything touches this chest.
+                elif char_room == 48:
+                    char_entry["pos_x"] = -3169.000000
+                    char_entry["pos_z"] = -604.000000
 
                 # Change chest appearance and size based of player cosmetic choices
                 chest_visual: str = get_item_chest_visual(self.lm_rando, loc_data, char_name)

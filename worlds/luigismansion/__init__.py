@@ -12,7 +12,8 @@ from worlds.AutoWorld import World
 from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess, icon_paths
 
 # Relative Imports
-from .Items import LMItem, LMItemData, ALL_ITEMS_TABLE, BOO_ITEM_TABLE, ITEM_TABLE, get_item_names_per_category
+from .Items import LMItem, LMItemData, ALL_ITEMS_TABLE, BOO_ITEM_TABLE, ITEM_TABLE, get_item_names_per_category, \
+    treasure_bundles, speedy_bundles, gold_mice_bundles, pearl_bundles
 from .LM_Web import LMWeb
 from .Locations import *
 from .LuigiOptions import *
@@ -23,6 +24,7 @@ from .Rules import set_element_rules
 from .iso_helper.LM_Rom import LMPlayerContainer
 from .client.luigismansion_settings import LuigisMansionSettings
 from .client.constants import CLIENT_VERSION, AP_WORLD_VERSION_NAME, RANDOMIZER_NAME
+from ..generic.Rules import set_rule
 
 if TYPE_CHECKING:
     from NetUtils import MultiData
@@ -82,6 +84,9 @@ class LMWorld(World):
     silver_original_counts: list[int]
     gold_original_counts: list[int]
 
+    # Furnisanity Value for Random Any
+    furn_any_list: list[str] | None
+
     def __init__(self, *args, **kwargs):
         super(LMWorld, self).__init__(*args, **kwargs)
         self.ghost_affected_regions = copy.deepcopy({key: val.element_type for (key, val) in REGION_LIST.items() if val.element_type})
@@ -101,6 +106,7 @@ class LMWorld(World):
         self.all_filler_dict = {}
         self.trap_filler_dict = {}
         self.other_filler_dict = {}
+        self.furn_any_list = None
 
     @staticmethod
     def interpret_slot_data(slot_data):
@@ -128,6 +134,8 @@ class LMWorld(World):
                 entry: LMLocation = LMLocation(self.player, location, region, data)
                 set_element_rules(self, entry, True)
                 region.locations.append(entry)
+
+        self.options.furnisanity.value = sorted(set(self.options.furnisanity.value))
         if "Full" in self.options.furnisanity.value:
             for location, data in FURNITURE_LOCATION_TABLE.items():
                 region = self.get_region(data.region)
@@ -137,9 +145,16 @@ class LMWorld(World):
                 else:
                     set_element_rules(self, entry, False)
                 region.locations.append(entry)
+
         elif "Random Any" in self.options.furnisanity.value:
+            if "Random Groups" in self.options.furnisanity.value:
+                self.options.furnisanity.value.remove("Random Groups")
+            local_list: list[str] = []
             for location, data in FURNITURE_LOCATION_TABLE.items():
-                if self.random.choice([0,1]) == 0:
+                if self.furn_any_list:
+                    if not location in self.furn_any_list:
+                        continue
+                elif self.random.choice([0,1]) == 0:
                     continue
                 region = self.get_region(data.region)
                 entry = LMLocation(self.player, location, region, data)
@@ -148,13 +163,20 @@ class LMWorld(World):
                 else:
                     set_element_rules(self, entry, False)
                 region.locations.append(entry)
+                local_list.append(location)
+            self.furn_any_list = local_list
+
         else:
             if "Random Groups" in self.options.furnisanity.value:
+                self.options.furnisanity.value.remove("Random Groups")
                 # add groups to option randomly
                 for group in sorted(self.options.furnisanity.valid_keys):
-                    if group not in ["Full", "Random All", "Random Groups"]:
-                        if self.random.choice([0,1]) == 1:
-                            self.options.furnisanity.value = set(list(self.options.furnisanity.value) + [group])
+                    if group in ["Full", "Random Any", "Random Groups"]:
+                        continue
+                    if self.random.choice([0,1]) == 1:
+                        self.options.furnisanity.value.append(group)
+                self.options.furnisanity.value = sorted(set(self.options.furnisanity.value))
+
             location_dict: dict[str, LMLocationData] = {}
             if self.options.game_mode.value == 1:
                 for name, loc_data in FURNITURE_LOCATION_TABLE.items():
@@ -427,6 +449,10 @@ class LMWorld(World):
             self.options.portrait_health_option.value = slot_data["portrait_ghost_health_option"]
             self.silver_original_counts = list(slot_data["silver_original_counts"])
             self.gold_original_counts = list(slot_data["gold_original_counts"])
+
+            # Furnisanty UT value
+            loc_list: list[str] = list(slot_data["furn_any_list"])
+            self.furn_any_list = None if not loc_list else loc_list
             return True
 
         return False
@@ -492,7 +518,7 @@ class LMWorld(World):
 
         if self.options.door_rando == 1 or self.options.door_rando == 2:
             for key in  self.open_doors.keys():
-                # If door is a suite_door, lock it in this option
+                # If door is a suit door, lock it in this option
                 if self.options.door_rando.value == 2 and key in [3, 42, 59, 72]:
                     self.open_doors[key] = 0
                     continue
@@ -503,6 +529,22 @@ class LMWorld(World):
         elif self.options.door_rando.value == 4:
             for door_id in self.open_doors.keys():
                 self.open_doors[door_id] = 0
+        elif self.options.door_rando.value == 5:
+            for door_id in self.open_doors.keys():
+                # Lock only the Suit doors and nothing else
+                if door_id in [3, 42, 59, 72, 74]:
+                    self.open_doors[door_id] = 0
+                    continue
+                self.open_doors[door_id] = 1
+        elif self.options.door_rando.value == 6:
+            for door_id in self.open_doors.keys():
+                self.open_doors[door_id] = 1
+            num_locked: int = math.ceil(len(self.open_doors.keys()) * (self.options.door_percentage.value/100))
+            locked_doors = self.random.choices(list(self.open_doors.keys()), k=num_locked)
+            if len(locked_doors) > 0:
+                for door_id in locked_doors:
+                    self.open_doors[door_id] = 0
+
 
         spawn_doors = copy.deepcopy(REGION_LIST[self.origin_region_name].door_ids)
         if spawn_doors and self.origin_region_name != "Butler's Room":
@@ -642,6 +684,30 @@ class LMWorld(World):
             for _ in range(copies_to_place):
                 loc_itempool.append(self.create_item(item))
 
+
+        # Add treasure bundles until there is no longer space or out of bundles
+        if self.options.treasure_bundles:
+            n_locations: int = len(self.multiworld.get_unfilled_locations(self.player))
+            n_items: int = len(loc_itempool)
+            n_bundles: int = n_locations - n_items
+            bundles: list[str] = copy.deepcopy(list(treasure_bundles.keys()))
+            if self.options.speedy_spirits.value:
+                bundles += copy.deepcopy(list(speedy_bundles.keys()))
+            if self.options.gold_mice.value:
+                bundles += copy.deepcopy(list(gold_mice_bundles.keys()))
+            if self.options.portrification.value:
+                pearls = copy.deepcopy(list(pearl_bundles.keys())[0]) # Grab the only string in the list
+                for _ in range(19):
+                    bundles.append(pearls)
+            while n_bundles > 0:
+                item = self.random.choice(sorted(bundles)) # Always create 1 copy of each treasure bundle and not more
+                bundles.remove(item)
+                for _ in range(max(0, 1 - exclude.count(item))): # Check here for start_inventory item
+                    loc_itempool.append(self.create_item(item))
+                    n_bundles -= 1
+                if n_bundles <= 0 or len(bundles) <= 0:
+                    break
+
         # Calculate the number of additional filler items to create to fill all locations
         n_locations = len(self.multiworld.get_unfilled_locations(self.player))
         n_items = len(loc_itempool)
@@ -729,7 +795,7 @@ class LMWorld(World):
             if portrait_sphere_worlds:
                 portrait_health_sphere_things(multiworld, portrait_sphere_worlds)
 
-            # Produce values for boo health for worlds the need them
+            # Produce values for boo health for worlds that need them
             def check_boo_players_done() -> None:
                 done_players = set()
                 for player in boo_worlds:
@@ -756,10 +822,7 @@ class LMWorld(World):
 
     # Output options, locations and doors for patcher
     def generate_output(self, output_directory: str):
-        if 'W' in self.multiworld.seed_name:
-            ap_seed: str = str(self.multiworld.seed_name[1:])
-        else:
-            ap_seed: str = str(self.multiworld.seed_name)
+        ap_seed: str = str(self.multiworld.seed_name)[:16]
 
         # Output seed name and slot number to seed RNG in randomizer client
         output_data: dict = {
@@ -852,10 +915,7 @@ class LMWorld(World):
 
     # Fill slot data for LM tracker
     def fill_slot_data(self):
-        if 'W' in self.multiworld.seed_name:
-            ap_seed: str = str(self.multiworld.seed_name[1:])
-        else:
-            ap_seed: str = str(self.multiworld.seed_name)
+        ap_seed: str = str(self.multiworld.seed_name)[:16]
 
         return {
             "rank requirement": self.options.rank_requirement.value,
@@ -907,6 +967,7 @@ class LMWorld(World):
             "portrait_ghost_health_option": self.options.portrait_health_option.value,
             "silver_original_counts": self.silver_original_counts,
             "gold_original_counts": self.gold_original_counts,
+            "furn_any_list": [] if not self.furn_any_list else self.furn_any_list,
         }
 
     def modify_multidata(self, multidata: "MultiData") -> None:

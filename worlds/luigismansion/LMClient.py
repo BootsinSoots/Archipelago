@@ -2,6 +2,7 @@ import asyncio, time
 import copy, sys, re
 import os
 from typing import Any
+from random import Random
 
 # AP related imports
 import NetUtils, Utils
@@ -72,11 +73,11 @@ NON_SAVE_LAST_RECV_ITEM_ADDR = 0x803D5CC0
 
 # These addresses are related to displaying text in game.
 RECV_DEFAULT_TIMER_IN_HEX = "96" # 5 Seconds
-RECV_ITEM_DISPLAY_TIMER_ADDR = 0x804DDA6C
-RECV_ITEM_DISPLAY_VIZ_ADDR = 0x804DDA70
-RECV_ITEM_NAME_ADDR = 0x804DE528
-RECV_ITEM_LOC_ADDR = 0x804DE550
-RECV_ITEM_SENDER_ADDR = 0x804DE570
+#RECV_ITEM_DISPLAY_TIMER_ADDR = 0x804DDA6C
+#RECV_ITEM_DISPLAY_VIZ_ADDR = 0x804DDA70
+#RECV_ITEM_NAME_ADDR = 0x804DE528
+#RECV_ITEM_LOC_ADDR = 0x804DE550
+#RECV_ITEM_SENDER_ADDR = 0x804DE570
 RECV_MAX_STRING_LENGTH = 24
 RECV_LINE_STRING_LENGTH = 26
 FRAME_AVG_COUNT = 30
@@ -87,10 +88,6 @@ EVENT_FLAG_RECV_ADDRR = 0x803D33B1
 
 # This address will monitor when you capture the final boss, King Boo
 KING_BOO_ADDR = 0x803D5DBF
-
-# This address is used to deal with the current display for Captured Boos
-BOO_COUNTER_DISPLAY_ADDR = 0x803A3CC4
-BOO_COUNTER_DISPLAY_OFFSET = 0x77
 
 # These addresses and bits are used to turn on flags for Boo Count related events.
 # BOO_WASHROOM_FLAG_ADDR = 0x803D339C
@@ -238,6 +235,7 @@ class LMContext(BaseContext):
 
         # Useful for displaying various in-game messages
         self.display_class = LMDisplayQueue(self)
+        self.random = Random()
 
     async def disconnect(self, allow_autoreconnect: bool = False):
         """
@@ -400,8 +398,6 @@ class LMContext(BaseContext):
             self.last_map_id = curr_map_id
             self.last_not_ingame = time.time()
             self.already_mentioned_rank_diff = False
-            Utils.async_start(self.lm_update_non_savable_ram(), "LM - Update Non-Saveable RAM - Map Change")
-            Utils.async_start(self.give_progression_again(), "LM - Give Progression Items")
             return False
 
         # These are the only valid maps we want Luigi to have checks with or do health detection with.
@@ -426,12 +422,7 @@ class LMContext(BaseContext):
                             "operations": [{"operation": "replace", "value": current_room_id}]
                         }]), name="Update Luigi Mansion Room ID")
                         self.last_room_id = current_room_id
-                        Utils.async_start(self.lm_update_non_savable_ram(), "LM - Update Non-Saveable RAM - Room Change")
                 return bool_loaded_in_map
-            elif curr_map_id == 3:
-                curr_val = dme.read_byte(MEMORY_CONSTANTS.TRAINING_BUTTON_LAYOUT_SCREEN)
-                if (curr_val & (1 << 0)) > 0:
-                    Utils.async_start(self.lm_update_non_savable_ram(), "LM - Update Non-Saveable RAM - Training Room")
             return True
 
         self.last_not_ingame = time.time()
@@ -672,7 +663,7 @@ class LMContext(BaseContext):
 
             for addr_to_update in lm_item.update_ram_addr:
                 byte_size = 1 if addr_to_update.ram_byte_size is None else addr_to_update.ram_byte_size
-                ram_offset = None if not addr_to_update.pointer_offset else [addr_to_update.pointer_offset]
+                ram_offset = None if addr_to_update.pointer_offset is None else [addr_to_update.pointer_offset]
 
                 if item.item in trap_id_list:
                     curr_val = addr_to_update.item_count
@@ -730,7 +721,7 @@ class LMContext(BaseContext):
             vac_count = self.get_item_count_by_id(8148)
             vac_speed = min(self.get_item_count_by_id(8064), 5)
 
-            vac_timer_addr: int = int(dynamic_addr["Client"]["Player_Weapon_Trap_Timer"], 16)
+            vac_timer_addr: int = int(dynamic_addr["Player_Weapon_Trap_Timer"], 16)
             if not self.trap_link.check_vac_trap_active(vac_timer_addr) and vac_count > 0:
                 for item in [8064, 8148]:
                     lm_item_name = self.item_names.lookup_in_game(item)
@@ -748,11 +739,11 @@ class LMContext(BaseContext):
             # Always adjust Pickup animation issues if the user turned pick up animations off.
             if not self.pickup_anim_on:
                 crown_helper_val = "00000001"
-                pickup_addr: int = int(dynamic_addr["Client"]["Play_King_Boo_Gem_Fast_Pickup"], 16)
+                pickup_addr: int = int(dynamic_addr["Play_King_Boo_Gem_Fast_Pickup"], 16)
                 dme.write_bytes(pickup_addr, bytes.fromhex(crown_helper_val))
 
             # Always update Boolossus difficulty
-            boolossus_diff_addr: int = int(dynamic_addr["Client"]["Boolossus_Mini_Boo_Difficulty"], 16)
+            boolossus_diff_addr: int = int(dynamic_addr["Boolossus_Mini_Boo_Difficulty"], 16)
             dme.write_bytes(boolossus_diff_addr, self.boolossus_difficulty.to_bytes(4,'big'))
 
             # Always update the flower to have the correct amount of flowers in game
@@ -773,9 +764,6 @@ class LMContext(BaseContext):
             # Make it so the displayed Boo counter always appears even if you don't have boo radar or if you haven't caught
             # a boo in-game yet.
             if self.boosanity:
-                # This allows the in-game display to work correctly.
-                dme.write_bytes(0x803D5E0B, bytes.fromhex("01"))
-
                 # Update the in-game counter to reflect how many boos you got.
                 boo_received_list = [item.item for item in self.items_received if item.item in BOO_AP_ID_LIST]
 
@@ -783,9 +771,11 @@ class LMContext(BaseContext):
                     lm_item_name = self.item_names.lookup_in_game(boo_item)
                     lm_item = ALL_ITEMS_TABLE[lm_item_name]
                     for addr_to_update in lm_item.update_ram_addr:
-                        curr_val = dme.read_byte(addr_to_update.ram_addr)
+                        curr_val = int.from_bytes(dme.read_bytes(dme.follow_pointers(addr_to_update.ram_addr,
+                            [addr_to_update.pointer_offset]), 1))
                         curr_val = (curr_val | (1 << addr_to_update.bit_position))
-                        dme.write_byte(addr_to_update.ram_addr, curr_val)
+                        await write_bytes_and_validate(addr_to_update.ram_addr, [addr_to_update.pointer_offset],
+                            curr_val.to_bytes(1, 'big'))
 
                 curr_boo_count = len(set(boo_received_list))
                 if curr_boo_count >= self.boo_balcony_count:
@@ -812,7 +802,8 @@ class LMContext(BaseContext):
         if not self.is_luigi_dead and time.time() >= float(self.last_death_link + (CHECKS_WAIT * LONGER_MODIFIER * 3)):
             self.is_luigi_dead = True
             self.set_luigi_dead()
-            await self.send_death(self.player_names[self.slot] + " scared themselves to death.")
+            death_msg: str = self.random.choice(DEATH_MSGS)
+            await self.send_death(death_msg.format(playername=self.player_names[self.slot]))
 
     async def manage_wallet_async(self):
         try:
@@ -922,7 +913,7 @@ class LMContext(BaseContext):
                             await self.wait_for_next_loop(WAIT_TIMER_LONG_TIMEOUT)
                             continue
 
-                        arg_seed = read_string(0x80000001, len(str(self.arg_seed)))
+                        arg_seed = read_string(0x80000003, len(str(self.arg_seed)))
                         if arg_seed != self.arg_seed:
                             raise Exception(
                                 f"Incorrect Randomized {RANDOMIZER_NAME} ISO file selected. The seed does not match." +
@@ -930,6 +921,14 @@ class LMContext(BaseContext):
 
                         logger.info(CONNECTION_CONNECTED_STATUS)
                         self.dolphin_status = CONNECTION_CONNECTED_STATUS
+
+                        if __debug__:
+                            flower_item_data = ALL_ITEMS_TABLE[self.item_names.lookup_in_game(8140)]
+                            logger.info(f"Flower Addr: {"; ".join([hex(x.ram_addr) for x in flower_item_data.update_ram_addr])}")
+                            speed = ALL_ITEMS_TABLE[self.item_names.lookup_in_game(8148)]
+                            logger.info(f"Vac Speed Addr: {"; ".join([hex(x.ram_addr) for x in speed.update_ram_addr])}")
+                            count = ALL_ITEMS_TABLE[self.item_names.lookup_in_game(8064)]
+                            logger.info(f"Vac Count Addr: {"; ".join([hex(x.ram_addr) for x in count.update_ram_addr])}")
 
                     # At this point, we are verified as connected. Update UI elements in the LMCLient tab.
                     if self.ui:
@@ -952,6 +951,8 @@ class LMContext(BaseContext):
                     # Lastly check any locations and update the non-save able ram stuff
                     await self.lm_check_locations()
                     await self.give_lm_items()
+                    await self.lm_update_non_savable_ram()
+                    await self.give_progression_again()
                     await self.wait_for_next_loop(WAIT_TIMER_SHORT_TIMEOUT)
                 except Exception as ex:
                     dme.un_hook()

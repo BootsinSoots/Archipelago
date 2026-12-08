@@ -4,6 +4,12 @@ import json, os
 from logging import Logger, getLogger
 from random import Random
 from importlib.resources import read_text
+from io import BytesIO
+
+from PIL import Image
+from PIL.Image import Image as pImage
+from gclib.bti import BTI
+from gclib import texture_utils as text_utils
 
 # AP Related Imports
 import Utils
@@ -20,7 +26,8 @@ from .jmp_changes.Randomize_JMP_Tables import RandomizeJMPTables
 from .LM_Map_File import LMMapFile
 from ..client.constants import CLIENT_VERSION, AP_WORLD_VERSION_NAME, RANDOMIZER_NAME, CLIENT_NAME, LM_GC_IDs
 from .LM_GameUSA_Arc import LMGameUSAArc
-from ..Helper_Functions import LMDynamicAddresses
+from ..Helper_Functions import LMDynamicAddresses, get_arc, find_rarc_file_entry
+from ..Helper_Functions import PROJECT_ROOT
 
 class LuigisMansionRandomizer:
 
@@ -93,6 +100,7 @@ class LuigisMansionRandomizer:
 
         # Update the relevant Game RARC archive
         self._load_game_archive(lm_regional_id)
+        self._copy_bti() # TODO Maybe move this elsewhere. May need to check for boosanity, unsure.
 
         # Update all of our items to have their dynamic values.
         self.lm_dynamic_addr.update_item_addresses()
@@ -139,7 +147,7 @@ class LuigisMansionRandomizer:
         self.client_logger.info("Updating the ISO game id with the AP generated seed.")
         bin_data = self.lm_gcm.read_file_data("sys/boot.bin")
         regional_id: str = read_str(bin_data, 0x00, 6)
-        write_str(bin_data, 0x01, str(self._seed), len(str(self._seed))+1)
+        write_str(bin_data, 0x03, str(self._seed), len(str(self._seed))+1)
         self.lm_gcm.changed_files["sys/boot.bin"] = bin_data
 
         return regional_id
@@ -223,3 +231,34 @@ class LuigisMansionRandomizer:
     def _export_files_from_memory(self):
         """Saves the files to export them into their expected output location."""
         yield from self.lm_gcm.export_disc_to_iso_with_changed_files(self.output_file_path)
+
+    def _copy_bti(self):
+        resource_dir: str = "files/resource"
+        self.lm_gcm.add_new_directory(resource_dir)
+        resource_dir += "/Archipelago"
+        self.lm_gcm.add_new_directory(resource_dir)
+
+        game_arc = get_arc(self.lm_gcm, "files/Game/game.szp")
+        icon_bti: BTI = BTI(find_rarc_file_entry(game_arc, "kawano", "teresar.bti"))
+        icon_img = _update_img(icon_bti)
+        icon_bti.replace_image(icon_img)
+        icon_bti.save_changes()
+        self.lm_gcm.add_new_file(resource_dir + "/teresa_local_icon.bti", copy.deepcopy(icon_bti.data))
+
+        online_img: pImage = Image.open(BytesIO(PROJECT_ROOT.joinpath('data', 'archiboolego.png').read_bytes()))
+        icon_bti.replace_image(online_img)
+        icon_bti.save_changes()
+        self.lm_gcm.add_new_file(resource_dir + "/teresa_online_icon.bti", icon_bti.data)
+
+def _update_img(loc_bti: BTI) -> pImage:
+    icon_img: pImage = text_utils.decode_image(loc_bti.image_data, loc_bti.palette_data, loc_bti.image_format,
+        loc_bti.palette_format, loc_bti.num_colors, loc_bti.width, loc_bti.height)
+    icon_img = icon_img.resize([icon_img.width // 2, icon_img.height // 2])
+    img_pix = icon_img.load()
+    width, height = icon_img.size
+
+    for x in range(width // 2):
+        for y in range(height):
+            img_pix[x, y], img_pix[width - x - 1, y] = img_pix[width - x - 1, y], img_pix[x, y]
+
+    return icon_img

@@ -36,7 +36,7 @@ def update_dol_offsets(lm_gen: "LuigisMansionRandomizer"):
     lm_dol.read(dol_data)
 
     # Get the dynamic addresses, which are used for various dol changes
-    dynamic_addr: dict = lm_gen.lm_dynamic_addr.dynamic_addresses["DOL"]
+    dynamic_addr: dict = lm_gen.lm_dynamic_addr.dynamic_addresses
 
     # Walk Speed
     speed_to_use = 16784 if walk_speed == 0 else (16850 if walk_speed == 1 else 16950)
@@ -105,7 +105,7 @@ def update_dol_offsets(lm_gen: "LuigisMansionRandomizer"):
     lm_dol.data.write(struct.pack(">H", king_boo_health))
 
     # Replace section two with our own custom section, which is about 1000 hex bytes long.
-    new_dol_size = 0x4000
+    new_dol_size = 0x5000
     new_dol_sect = DOLSection(CUSTOM_CODE_OFFSET_START, 0x804DD940, new_dol_size)
     lm_dol.sections[2] = new_dol_sect
 
@@ -218,13 +218,13 @@ def read_and_update_hooks(dol_data: DOL, boo_rando_enabled: bool):
     custom_hook_text: str = (PROJECT_ROOT.joinpath("iso_helper").joinpath("dol").joinpath("Codes_Hooks.txt")
         .read_text(encoding="utf-8").lstrip().rstrip())
     custom_hook_lines: list[str] = custom_hook_text.splitlines()
-    if not ("04050E50" in custom_hook_text and "04050EB0" in custom_hook_text):
-        raise Exception("Unable to properly identify the code hooks to exclude regarding boosanity...")
+    #if not ("04050E50" in custom_hook_text and "04050EB0" in custom_hook_text):
+    #    raise Exception("Unable to properly identify the code hooks to exclude regarding boosanity...")
     for hook_line in custom_hook_lines:
         if hook_line.rstrip() == "": # Ignore any whitespace lines.
             continue
-        elif not boo_rando_enabled and ("04050E50" in hook_line or "04050EB0" in hook_line):
-            continue
+        #elif not boo_rando_enabled and ("04050E50" in hook_line or "04050EB0" in hook_line):
+        #    continue
 
         arc_code_line: list[str] = hook_line.split(" ")
         ram_addr: int = int("80" + arc_code_line[0][2:], 16)
@@ -243,5 +243,5 @@ def update_portrait_health(dol_data: DOL, base_portrait_health_addr: int, health
         if portrait_offset is None: # Should only be none for bosses really
             continue
 
-        dol_data.data.seek(portrait_base_offset+portrait_offset)
+        dol_data.data.seek(portrait_base_offset + portrait_offset)
         dol_data.data.write(struct.pack(">H", portrait_health))

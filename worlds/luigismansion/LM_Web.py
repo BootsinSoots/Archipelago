@@ -34,6 +34,7 @@ class LMWeb(WebWorld):
             LuigiOptions.FinalBooCount,
             LuigiOptions.Enemizer,
             LuigiOptions.DoorRando,
+            LuigiOptions.DoorPercentage,
             LuigiOptions.RandomSpawn,
             LuigiOptions.EarlyFirstKey,
         ]),
@@ -78,6 +79,7 @@ class LMWeb(WebWorld):
         ]),
         Options.OptionGroup("Filler Weights", [
             LuigiOptions.FillerWeights,
+            LuigiOptions.TreasureBundles,
             LuigiOptions.TrapPercentage,
             LuigiOptions.TrapWeights,
         ]),

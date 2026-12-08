@@ -1,4 +1,3 @@
-import copy
 from importlib.resources.abc import Traversable
 from typing import NamedTuple, Optional, TYPE_CHECKING
 import importlib.resources as resources
@@ -126,6 +125,7 @@ class LMDynamicAddresses:
 
 
     def __init__(self):
+        self.dynamic_addresses = {}
         self._parse_custom_map()
 
 
@@ -134,59 +134,28 @@ class LMDynamicAddresses:
         are not relevant to the APWorld itself so we only care about the name_list provided."""
         custom_address_list: list[str] = (PROJECT_ROOT.joinpath("iso_helper").joinpath("dol")
             .joinpath("Custom_Addresses.map").read_text(encoding="utf-8").lstrip().rstrip().splitlines())
-        ram_addresses: dict = {
-            "Client": {},
-            "Items": {},
-            "DOL": {}
-        }
-
-        # Weapon_action is used for Client Vac Speed Adjustments
-        name_list: list[str] = ["Generate_Ghost", "Monochrome_Trap_Timer", "Player_Reaction", "gItem_Information",
-            "Weapon_Action", "Mirror_Warp_X", "Mirror_Warp_Y", "Mirror_Warp_Z", "Play_King_Boo_Gem_Fast_Pickup",
-            "gItem_Information_Timer", "Boolossus_Mini_Boo_Difficulty", "Custom_Boo_Counter_Bitfields", "gTsuri_Speed",
-            "Player_Weapon_Trap_Timer", "gPortrait_Ghost_Starting_Health__6KtKagi"]
 
         for custom_line in custom_address_list:
-            if custom_line.rstrip() == "":  # Ignore any whitespace lines.
+            if custom_line.rstrip() == "":
                 continue
+
+            custom_line = custom_line.strip()
+            if custom_line.lower().startswith(".text") or custom_line.startswith("__"):
+                continue
+
             csv_line: list[str] = re.sub(r"[\s ]+", ",", custom_line, 0, flags=0).split(",")
-            if csv_line[2] not in name_list:
+            if not (csv_line[1].startswith("0x") or csv_line[0].startswith("0x")):
                 continue
 
-            updated_addr: str = csv_line[1].replace("0x", "")
-            match csv_line[2]:
-                case "Generate_Ghost":
-                    ram_addresses["Items"][csv_line[2]] = updated_addr
-                case "Monochrome_Trap_Timer":
-                    ram_addresses["Items"][csv_line[2]] = updated_addr
-                case "Player_Reaction":
-                    ram_addresses["Items"][csv_line[2]] = updated_addr
-                case "Custom_Boo_Counter_Bitfields":
-                    ram_addresses["Items"][csv_line[2]] = updated_addr
-                case "Weapon_Action":
-                    ram_addresses["Items"][csv_line[2]] = updated_addr
-                case "gTsuri_Speed":
-                    ram_addresses["Items"][csv_line[2]] = updated_addr
-                case "Mirror_Warp_X":
-                    ram_addresses["DOL"][csv_line[2]] = updated_addr
-                case "Mirror_Warp_Y":
-                    ram_addresses["DOL"][csv_line[2]] = updated_addr
-                case "Mirror_Warp_Z":
-                    ram_addresses["DOL"][csv_line[2]] = updated_addr
-                case "gPortrait_Ghost_Starting_Health__6KtKagi":
-                    ram_addresses["DOL"]["gPortrait_Ghost_Starting_Health"] = updated_addr
-                case "Boolossus_Mini_Boo_Difficulty":
-                    ram_addresses["Client"][csv_line[2]] = updated_addr
-                case "Play_King_Boo_Gem_Fast_Pickup":
-                    ram_addresses["Client"][csv_line[2]] = updated_addr
-                case "gItem_Information_Timer":
-                    ram_addresses["Client"][csv_line[2]] = updated_addr
-                case "gItem_Information":
-                    ram_addresses["Client"][csv_line[2]] = updated_addr
-                case "Player_Weapon_Trap_Timer":
-                    ram_addresses["Client"][csv_line[2]] = updated_addr
+            updated_addr: str = csv_line[1].replace("0x", "") if csv_line[1].startswith("0x") else \
+                csv_line[0].replace("0x", "")
+            updated_name = csv_line[2] if len(csv_line) > 2 else csv_line[1]
+            if updated_name.startswith("__"):
+                continue
+            elif updated_name.startswith("0x"):
+                raise Exception(f"Critical error when patching the Address map: {csv_line}")
 
-        self.dynamic_addresses = ram_addresses
+            self.dynamic_addresses[updated_name] = updated_addr
 
 
     def update_item_addresses(self):
@@ -194,7 +163,7 @@ class LMDynamicAddresses:
         # Since calling the unpacking operator (**) on a dict creates a shallow copy, all copies will have their updated values.
         from .Items import ALL_ITEMS_TABLE, trap_filler_items, BOO_ITEM_TABLE
 
-        for custom_name, custom_addr in self.dynamic_addresses["Items"].items():
+        for custom_name, custom_addr in self.dynamic_addresses.items():
             converted_addr: int = int(custom_addr, 16)
             match custom_name:
                 case "Generate_Ghost":
@@ -221,12 +190,12 @@ class LMDynamicAddresses:
                         curr_ram_data.bit_position, curr_ram_data.ram_byte_size, curr_ram_data.pointer_offset,
                         curr_ram_data.in_game_room_id, curr_ram_data.item_count)
 
-                case "Custom_Boo_Counter_Bitfields":
+                case "gcPlayer_Boo_Fields_Archipelago":
                     for boo_idx, boo_name in enumerate(BOO_ITEM_TABLE.keys(), 0):
                         curr_ram_data: LMRamData = ALL_ITEMS_TABLE[boo_name].update_ram_addr[0]
-                        boo_addr = copy.deepcopy(converted_addr) + int(boo_idx/8)
-                        ALL_ITEMS_TABLE[boo_name].update_ram_addr[0] = LMRamData(boo_addr,
-                            curr_ram_data.bit_position, curr_ram_data.ram_byte_size, curr_ram_data.pointer_offset,
+                        boo_ram_offset: int = int(boo_idx/8)
+                        ALL_ITEMS_TABLE[boo_name].update_ram_addr[0] = LMRamData(converted_addr,
+                            curr_ram_data.bit_position, curr_ram_data.ram_byte_size, boo_ram_offset,
                             curr_ram_data.in_game_room_id, curr_ram_data.item_count)
 
                 case "Weapon_Action":
@@ -241,8 +210,24 @@ class LMDynamicAddresses:
                         curr_ram_data.bit_position, curr_ram_data.ram_byte_size, curr_ram_data.pointer_offset,
                         curr_ram_data.in_game_room_id, curr_ram_data.item_count)
 
-                case _:
-                    raise Exception(f"Unknown custom address with name: '{custom_name}'")
+                case "gPlayer_Is_Training_Trap":
+                    curr_ram_data: LMRamData = ALL_ITEMS_TABLE["Tutorial Trap"].update_ram_addr[0]
+                    ALL_ITEMS_TABLE["Tutorial Trap"].update_ram_addr[0] = LMRamData(converted_addr,
+                        curr_ram_data.bit_position, curr_ram_data.ram_byte_size, curr_ram_data.pointer_offset,
+                        curr_ram_data.in_game_room_id, curr_ram_data.item_count)
+
+                case "gPlayer_Is_Movie_Trap":
+                    curr_ram_data: LMRamData = ALL_ITEMS_TABLE["Pikmin Trap"].update_ram_addr[0]
+                    ALL_ITEMS_TABLE["Pikmin Trap"].update_ram_addr[0] = LMRamData(converted_addr,
+                        curr_ram_data.bit_position, curr_ram_data.ram_byte_size, curr_ram_data.pointer_offset,
+                        curr_ram_data.in_game_room_id, curr_ram_data.item_count)
+
+                case "gPlayer_First_Person_Trap_Timer":
+                    curr_ram_data: LMRamData = ALL_ITEMS_TABLE["First Person Trap"].update_ram_addr[0]
+                    ALL_ITEMS_TABLE["First Person Trap"].update_ram_addr[0] = LMRamData(converted_addr,
+                        curr_ram_data.bit_position, curr_ram_data.ram_byte_size, curr_ram_data.pointer_offset,
+                        curr_ram_data.in_game_room_id, curr_ram_data.item_count)
+
 
         for item_name, item_data in ALL_ITEMS_TABLE.items():
             for ram_details in item_data.update_ram_addr:

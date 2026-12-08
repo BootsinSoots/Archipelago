@@ -1,7 +1,7 @@
 """ Collection of commonly used constants for Luigi's Mansion. """
 from enum import StrEnum
 
-CLIENT_VERSION: str = "V0.6.4"
+CLIENT_VERSION: str = "V0.6.5"
 CLIENT_NAME: str = "Luigi's Mansion Client"
 RANDOMIZER_NAME: str = "Luigi's Mansion"
 
@@ -44,3 +44,26 @@ class MEMORY_CONSTANTS:
 
     TRAINING_BUTTON_LAYOUT_SCREEN: int = 0x803D33AE
     """ Flag 168: Room flag used to determine if the button layout screen during training is present. """
+
+DEATH_MSGS: list[str] = [
+    "{playername} scared themselves to death.",
+    "Boolossus took {playername} on a one way trip to the Bahamas.",
+    "{playername} got walloped by a ghost.",
+    "An icicle fell on {playername}.",
+    "2 spooky 4 {playername}.",
+    "{playername} looked in the wrong mirror.",
+    "{playername} got zoomed by a Boo.",
+    "{playername} ate a bad mushroom.",
+    "{playername} forgot his flashlight.",
+    "Mario is so disappointed in {playername}.",
+    "{playername} opened the wrong chest.",
+    "{playername} got squashed by a chandelier.",
+    "{playername} got squashed by a door.",
+    "{playername} got sent a trap while in a door.",
+    "{playername} died to a ghost mouse.",
+    "{playername} missed the moon.",
+    "A lightning bolt struck {playername} on the roof.",
+    "{playername} fell down the chimney wrong.",
+    "{playername} fell through the floor.",
+    "A toad with a very specific set of skills found {playername}",
+]

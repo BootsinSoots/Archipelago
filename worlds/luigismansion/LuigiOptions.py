@@ -19,7 +19,7 @@ class GameMode(Choice):
 
     Default - Play through the mansion as usual
 
-    Poltergust Hunt - You must first find the Poltergust 3000 inside a piece of furniture before use. Enabling this will
+    Poltergust Hunt - You must first find the Poltergust 3000 or be given it from the multiworld. Enabling this will
     automatically add certain pieces of furniture to the pool of locations even if other furniture options are turned off.
     This will also unlock all doors in the mansion. This is intended as a short form game mode
     """
@@ -110,6 +110,13 @@ class PortraitHints(Toggle):
     """Choose to add hints to the scans of the Portrait Ghosts' Hearts in the mansions"""
     display_name = "Portrait Ghost Hints"
     internal_name = "portrait_hints"
+
+class TreasureBundles(Toggle):
+    """
+    Choose to add vanilla treasure bundles as filler to the item pool
+    """
+    display_name = "Treasure Bundles"
+    internal_name = "treasure_bundles"
 
 
 class HintDistribution(Choice):
@@ -340,6 +347,10 @@ class DoorRando(Choice):
     All Doors Unlocked - Unlocks all doors in the mansion. Without Boo gates, this will make King Boo immediately accessible.
 
     All Doors Locked - Locks all door in the mansion.
+
+    Suit Doors Only - Only the Suit doors (and the 2F Lower stairwell door) will be locked. All other doors will be open.
+
+    Percentage - A percentage of doors will be locked at random, set by the Door Percentage option.
     """
     display_name = "Door Randomization"
     internal_name = "door_rando"
@@ -348,9 +359,19 @@ class DoorRando(Choice):
     option_suit_doors = 2
     option_all_doors_unlocked = 3
     option_all_doors_locked = 4
+    option_suit_doors_only = 5
+    option_percentage = 6
     default = 0
 
-
+class DoorPercentage(Range):
+    """
+    Sets the percentage of doors that will be locked if Percentage is the chosen option in Door Rando
+    """
+    display_name = "Door Percentage"
+    internal_name = "door_percentage"
+    range_start = 0
+    range_end = 100
+    default = 50
 
 class LuigiFearAnim(DefaultOnToggle):
     """Turn on Luigi being scared by ghosts if they spawn close to him.
@@ -706,6 +727,7 @@ class LMOptions(DeathLinkMixin, PerGameCommonOptions):
     door_model_rando: DoorModelRando
     early_first_key: EarlyFirstKey
     door_rando: DoorRando
+    door_percentage: DoorPercentage
     enemizer: Enemizer
     random_spawn: RandomSpawn
     portrait_hints: PortraitHints
@@ -726,6 +748,7 @@ class LMOptions(DeathLinkMixin, PerGameCommonOptions):
     boo_gates: BooGates
     self_item_messages: ShowSelfReceivedItems
     mario_items: MarioItems
+    treasure_bundles: TreasureBundles
     #washroom_boo_count: WashroomBooCount
     balcony_boo_count: BalconyBooCount
     final_boo_count: FinalBooCount
