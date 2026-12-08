@@ -6,10 +6,9 @@ from typing import ClassVar
 # AP Related Imports
 import Options
 from AutoWorld import World
-from BaseClasses import ItemClassification, Item
+from BaseClasses import ItemClassification
 from Utils import visualize_regions, local_path
-from worlds.AutoWorld import World
-from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess, icon_paths
+from LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess, icon_paths
 
 # Relative Imports
 from .Items import LMItem, LMItemData, ALL_ITEMS_TABLE, BOO_ITEM_TABLE, ITEM_TABLE, get_item_names_per_category, \
@@ -17,14 +16,13 @@ from .Items import LMItem, LMItemData, ALL_ITEMS_TABLE, BOO_ITEM_TABLE, ITEM_TAB
 from .LM_Web import LMWeb
 from .Locations import *
 from .LuigiOptions import *
-from .Hints import get_hints_by_option, ALWAYS_HINT, PORTRAIT_HINTS
+from .Hints import get_hints_by_option
 from .Regions import *
 from .Rules import *
 from .Rules import set_element_rules
 from .iso_helper.LM_Rom import LMPlayerContainer
 from .client.luigismansion_settings import LuigisMansionSettings
 from .client.constants import CLIENT_VERSION, AP_WORLD_VERSION_NAME, RANDOMIZER_NAME
-from ..generic.Rules import set_rule
 
 if TYPE_CHECKING:
     from NetUtils import MultiData

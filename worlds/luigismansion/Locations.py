@@ -1,5 +1,4 @@
-from pickle import FALSE
-from typing import NamedTuple, Optional, List
+from typing import NamedTuple, Optional
 from BaseClasses import Location, Region
 from rule_builder.field_resolvers import FromWorldAttr
 from rule_builder.rules import Rule, Has, OptionFilter, True_, CanReachLocation
@@ -263,7 +262,7 @@ ENEMIZER_LOCATION_TABLE: dict[str, LMLocationData] = {
             update_ram_addr=[LMRamData(0x803D5DAC, bit_position=0, in_game_room_id=26)], map_id=[2,10]),
     "Defeat Bogmire": LMLocationData("Graveyard", 923, "Portrait", 0,  remote_only=True,
             update_ram_addr=[LMRamData(0x803D5DBE, bit_position=5, in_game_room_id=15)], map_id=[2,13]),
-    "Defeat Boolossus": LMLocationData("Balcony", 922, "Portrait", 56, CanFstIce,
+    "Defeat Boolossus": LMLocationData("Balcony", 922, "Portrait", 56, VacnIce,
                     remote_only=True, update_ram_addr=[LMRamData(0x803D5DBF, bit_position=4, in_game_room_id=62)], map_id=[2,11]),
     "Storage Room Cage Button": LMLocationData("Storage Room", 712, "Special", 256, remote_only=True,
         update_ram_addr=[LMRamData(0x803D33A2, bit_position=0, in_game_room_id=14)]),
