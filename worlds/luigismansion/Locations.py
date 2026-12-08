@@ -195,7 +195,7 @@ CLEAR_GHOST_LOCATION_TABLE: dict[str, LMLocationData] = {
         update_ram_addr=[LMRamData(0x803CDF82, bit_position=2, in_game_room_id=27, ram_byte_size=2)]),
     "Billiards Room Clear Chest": LMLocationData("Billiards Room", 26, "Chest", 9,
         update_ram_addr=[LMRamData(0x803CDF68, bit_position=2, in_game_room_id=12, ram_byte_size=2)]),
-    "Balcony Clear Chest": LMLocationData("Balcony", 27, "Chest", 31, CanFstIce,
+    "Balcony Clear Chest": LMLocationData("Balcony", 27, "Chest", 31, VacnIce,
         update_ram_addr=[LMRamData(0x803CDFC6, bit_position=2, in_game_room_id=62, ram_byte_size=2)]),
     "Ceramics Studio Clear Chest": LMLocationData("Ceramics Studio", 28, "Chest", 30, CanFstIce,
         update_ram_addr=[LMRamData(0x803CDFBE, bit_position=2, in_game_room_id=58, ram_byte_size=2)]),
