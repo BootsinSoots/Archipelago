@@ -5,7 +5,7 @@ from typing import ClassVar
 
 # AP Related Imports
 import Options
-from AutoWorld import World
+from worlds.AutoWorld import World
 from BaseClasses import ItemClassification
 from Utils import visualize_regions, local_path
 from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess, icon_paths
