@@ -422,15 +422,15 @@ class CometMission(Choice):
 
 class LogicDifficulty(Choice):
     """
-    Set required difficulty for logic. This makes a difference primarily with move randomizations on
+    Set required difficulty for logic. This makes a difference primarily with move randomization on
 
-    Vanilla: Only vanilla expected requirements for jumps and item usage
+    Vanilla: Only vanilla expected requirements are expected for jumps and item usage.
 
-    Medium: Turns on some skips that could be found through repeated gameplay
+    Medium: Requires some skips that could be found through repeated gameplay.
 
-    Hard: Turns on both medium skips and skips used in speedrunning communities
+    Hard: Requires more difficult, obscure, and precise skips.
 
-    Hell: Infinite Flutter could be required for some transitions
+    Hell: Requires time consuming, glitched, and very difficult/obscure tricks.
     """
     display_name = "Logic Difficulty"
     internal_name = "logic_difficulty"

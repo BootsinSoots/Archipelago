@@ -1160,7 +1160,7 @@ def set_rules(world: "SMG2World", player: int):
                                                     rule=RB.CanLaunchStar)
     world.get_region(regname.SPACSTOR1SATELLITE).connect(world.get_region(regname.SPACSTOR1REDCANOUT),
                                                     "Space Storm 1: Satellite Launch Star",
-                                                         rule=RB.CanLaunchStar & (RB.CanLongJump | RB.MediumLogic))
+                                                         rule=RB.CanLaunchStar)
     world.get_region(regname.SPACSTOR1REDCANOUT).connect(world.get_region(regname.SPACSTOR1REDCANIN))
     world.get_region(regname.SPACSTOR1REDCANIN).connect(world.get_region(regname.SPACSTOR1TOPMAN),
                                                     "Space Storm 1: Canister Launch Star",
@@ -1168,18 +1168,19 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.SPACSTOR1TOPMAN).connect(world.get_region(regname.SPACSTOR1PULLPATH),
                                                     "Space Storm 1: Pull Star Path")
     world.get_region(regname.SPACSTOR).connect(world.get_region(regname.SPACSTOR2PULL), "Space Storm Star 2")
-    world.get_region(regname.SPACSTOR2PULL).connect(world.get_region(regname.SPACSTOR2TOPTOWERBASE),
-                                                    "Space Storm 2: Pull to Launch Star")
+    world.get_region(regname.SPACSTOR2PULL).connect(world.get_region(regname.SPACSTOR2TOPTOWERBASE,),
+                                                    "Space Storm 2: Pull to Launch Star",
+                                                    rule=RB.CanPound | RB.MediumLogic)
     world.get_region(regname.SPACSTOR2TOPTOWERBASE).connect(world.get_region(regname.SPACSTOR2TOPTOWER),
                                                     "Space Storm 2: Tower Base Sling Star",
                                                             rule=(RB.CanPound | RB.MediumLogic)
-                                                                 & (RB.CanLaunchStar
-                                                                    | (RB.JumpHeight4 & RB.CanWallSpin & RB.MediumLogic)))
+                                                                 & (RB.CanLaunchStar | (RB.CanWallSpin & RB.MediumLogic)))
     world.get_region(regname.SPACSTOR2TOPTOWERBASE).connect(world.get_region(regname.SPACSTOR2GSTAR2),
                                                             rule=(RB.JumpHeight4 & RB.CanWallSpin & RB.MediumLogic))
     world.get_region(regname.SPACSTOR2TOPTOWER).connect(world.get_region(regname.SPACSTOR2COINROOM),
                                                     "Space Storm 2: Tower Green Pipe",
-                                                        rule=RB.CanPipe)
+                                                        rule=RB.CanPipe & (RB.CanPound | RB.HardLogic | RB.CanAirSpin
+                                                                           | (RB.CanBackflip & RB.MediumLogic)))
     world.get_region(regname.SPACSTOR2TOPTOWER).connect(world.get_region(regname.SPACSTOR2GSTAR2))
     # Boo Moon
     world.get_region(regname.WORLD5).connect(world.get_region(regname.BOOMOON), "World 5 Slot 2 Galaxy")
@@ -1195,7 +1196,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.BOOMOON1MOON).connect(world.get_region(regname.BOOMOON1POPUP),
                                                    "Boo Moon 1: Moon Launch Star",
                                                    rule=RB.CanCollectStarChips & RB.CanLaunchStar
-                                                        & (RB.JumpHeight3 | (RB.CanPound & RB.MediumLogic) | RB.HardLogic))
+                                                        & (RB.JumpHeight3 | RB.HardLogic))
     world.get_region(regname.BOOMOON).connect(world.get_region(regname.BOOMOON2DARK), "Boo Moon Star 2")
     world.get_region(regname.BOOMOON2DARK).connect(world.get_region(regname.BOOMOON2GOOMBONUS),
                                                    "Boo Moon 2: Jack O'Gomba Bonus Teleporter")
@@ -1219,7 +1220,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.UPDOWNINEND).connect(world.get_region(regname.UPDOWNGRAV),
                                                    "Upside Dizzy: Final Green Pipe",
                                                    rule=RB.CanPipe & (RB.CanPound | (RB.HardLogic & RB.CanAirSpin)
-                                                   | (RB.CanBackflip & RB.CanWallJump & RB.HellLogic)))
+                                                   | (RB.CanBackflip & RB.CanWallJump & RB.HardLogic)))
     # Slipsand
     world.get_region(regname.WORLD5).connect(world.get_region(regname.SLIPSAND), "World 5 Slot 4 Galaxy")
     world.get_region(regname.SLIPSAND).connect(world.get_region(regname.SLIPSAND1LONG), "Slipsand Star 1")
@@ -1231,7 +1232,7 @@ def set_rules(world: "SMG2World", player: int):
                                                     rule=RB.CanLaunchStar)
     world.get_region(regname.SLIPSAND1CUBE).connect(world.get_region(regname.SLIPSAND1SLIDE),
                                                     "Slipsand 1: Cube Launch Star",
-                                                    rule=RB.CanLaunchStar)
+                                                    rule=RB.CanLaunchStar & (RB.CanGrabLedge | RB.CanAirSpin))
     world.get_region(regname.SLIPSAND1SLIDE).connect(world.get_region(regname.SLIPSAND1BOSS),
                                                     "Slipsand 1: Slide Launch Star",
                                                      rule=RB.CanLaunchStar)
@@ -1244,7 +1245,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.SLIPSAND2GRAV).connect(world.get_region(regname.SLIPSAND2LONG2),
                                                     "Slipsand 2: Orange Pipe",
                                                     rule=RB.CanPipe & (RB.CanWallJump | RB.CanGrabLedge
-                                                         | RB.JumpHeight3 | (RB.HardLogic & RB.CanDouble)))
+                                                         | RB.JumpHeight3 | (RB.MediumLogic & RB.CanDouble)))
     world.get_region(regname.SLIPSAND2LONG2).connect(world.get_region(regname.SLIPSAND2LONG3))
     world.get_region(regname.SLIPSAND2LONG2).connect(world.get_region(regname.SLIPSAND2BIRD),
                                                     "Slipsand 2: Long Launch Star",
@@ -1277,9 +1278,9 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.SHIVBURN).connect(world.get_region(regname.SHIVBURN1VOLCANO), "Shiverburn Star")
     world.get_region(regname.SHIVBURN1VOLCANO).connect(world.get_region(regname.SHIVBURN3CHIMP),
                                                        "Shiverburn: Green Pipe",
-                                                       rule=(RB.CanPipe & ((RB.CanMakeCloud & (RB.CanPound | RB.CanLongJump | RB.HardLogic))
-                                                       | (RB.HardLogic & RB.CanPound & (RB.CanLongJump | RB.HellLogic))))
-                                                       & RB.HasChimpSkate)
+                                                       rule=(RB.CanPipe & ((RB.CanMakeCloud & (RB.CanPound | RB.CanLongJump | RB.HellLogic))
+                                                                            | (RB.HardLogic & RB.CanPound)))
+                                                            & RB.HasChimpSkate)
     world.get_region(regname.SHIVBURN1VOLCANO).connect(world.get_region(regname.SHIVBURN1LAVA),
                                                        "Shiverburn: Volcano Launch Star",
                                                        rule=RB.CanLaunchStar & ((RB.CanMakeCloud & (RB.CanPound | RB.CanLongJump | RB.HardLogic))
@@ -1322,7 +1323,8 @@ def set_rules(world: "SMG2World", player: int):
                                                      rule=RB.CanCannon)
     world.get_region(regname.BOOMBUNK1PLAT).connect(world.get_region(regname.BOOMBUNK1BOSS),
                                                       "Boom Bunker: Platform Launch Star",
-                                                    rule=RB.CanLaunchStar & RB.CanPound & (RB.CanMakeCloud | RB.HardLogic))
+                                                    rule=RB.CanLaunchStar & RB.CanPound & (RB.CanMakeCloud | RB.HardLogic
+                                                                                           | (RB.MediumLogic & RB.CloudMario)))
     world.get_region(regname.BOWJR3).connect(world.get_region(regname.BOOMBUNK2HAMMER), "Boom Bunker Comet Star",
                                              rule=((RB.Comet1ItemAccess | (
                                                          OptionFilter(CometItems, 2) & Has(itemname.DAREDEVILCOMET)))
@@ -1357,7 +1359,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.MELTY).connect(world.get_region(regname.MELTY1LANDING), "Melty Monster Star 1")
     world.get_region(regname.MELTY1LANDING).connect(world.get_region(regname.MELTY3CHIMP),
                                                     "Melty Monster 1: Green Pipe",
-                                                    rule=RB.CanPipe & RB.HasChimpBowl)
+                                                    rule=RB.CanPipe)
     world.get_region(regname.MELTY1LANDING).connect(world.get_region(regname.MELTY1MAGMAARG),
                                                     "Melty Monster 1: Pull Star Path")
     world.get_region(regname.MELTY1MAGMAARG).connect(world.get_region(regname.MELTY1LAVAWAVE1),
@@ -1372,7 +1374,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.MELTY).connect(world.get_region(regname.MELTY2LANDING), "Melty Monster Star 2")
     world.get_region(regname.MELTY2LANDING).connect(world.get_region(regname.MELTY3CHIMP),
                                                     "Melty Monster 2: Green Pipe",
-                                                    RB.CanPipe & RB.HasChimpBowl)
+                                                    RB.CanPipe)
     world.get_region(regname.MELTY2LANDING).connect(world.get_region(regname.MELTY2BOWLING),
                                                     "Melty Monster 2: Roll to Launch Star",
                                                     rule=RB.ROCKNROLLIN & RB.CanLaunchStar)
@@ -1397,8 +1399,7 @@ def set_rules(world: "SMG2World", player: int):
                                                      & RB.CoinLumaRule(world.options.coin_luma_counts.value["Clockwork Ruins Coin Luma"])))
     world.get_region(regname.CLOCKWORK3HAMMER).connect(world.get_region(regname.CLOCKWORK3HAMMERTOP),
                                                      "Clockwork Ruins Hungry Luma: Hammer Zone Green Pipe",
-                                                       rule=RB.CanPipe | (RB.MediumLogic & RB.JumpHeight6 & RB.CanWallJump)
-                                                       | (RB.HardLogic & RB.JumpHeight5 & RB.CanWallSpin))
+                                                       rule=RB.CanPipe | (RB.MediumLogic & RB.CanWallSpin))
     world.get_region(regname.CLOCKWORK).connect(world.get_region(regname.CLOCKWORK2COGS), "Clockwork Ruins Comet Star",
                                                 rule=((RB.Comet1ItemAccess | (
                                                             OptionFilter(CometItems, 2) & Has(itemname.PURPLECOMET)))
@@ -1416,7 +1417,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.FLASHBLACK).connect(world.get_region(regname.FLASHBLACK1TOWER), "Flash Black Star")
     world.get_region(regname.FLASHBLACK1TOWER).connect(world.get_region(regname.FLASHBLACK1PATH),
                                                        "Flash Black: Tower Launch Star",
-                                                       rule=RB.CanDinoBlimp & RB.CanLaunchStar)
+                                                       rule=(RB.CanDinoBlimp | RB.CanInfiniteFlutter) & RB.CanLaunchStar)
     world.get_region(regname.FLASHBLACK).connect(world.get_region(regname.FLASHBLACK2PATH), "Flash Black Comet Star",
                                                  rule=((RB.Comet1ItemAccess | (
                                                              OptionFilter(CometItems, 2) & Has(itemname.ROMPCOMET)))
@@ -1458,10 +1459,10 @@ def set_rules(world: "SMG2World", player: int):
                                                       rule=RB.CanSwim)
     world.get_region(regname.SLIMSPRI1MOUTH1).connect(world.get_region(regname.SLIMSPRI1CHESTROOM),
                                                       "Slimy Spring: Green Pipe",
-                                                      rule=RB.CanPipe & (RB.CanGrabLedge | RB.JumpHeight3 | (RB.CanDouble & RB.MediumLogic)))
+                                                      rule=RB.CanPipe & (RB.CanGrabLedge | RB.JumpHeight3 | RB.MediumLogic))
     world.get_region(regname.SLIMSPRI1CAVE1).connect(world.get_region(regname.SLIMSPRI1MOUTH2),
                                                      "Slimy Spring: First Cave Launch Star",
-                                                     rule=(RB.CanSwim & (RB.CanShell | RB.HardLogic)))
+                                                     rule=(RB.CanSwim & (RB.CanShell | RB.HardLogic))) #Technically medium logic if this galaxy's green stars are there and no boot out is enabled
     world.get_region(regname.SLIMSPRI1MOUTH2).connect(world.get_region(regname.SLIMSPRI1CAVE2),
                                                       rule=RB.CanSwim)
     world.get_region(regname.SLIMSPRI).connect(world.get_region(regname.SLIMSPRI2MOUTH1), "Slimy Spring Chimp Star",
@@ -1486,7 +1487,8 @@ def set_rules(world: "SMG2World", player: int):
                                                     rule=RB.CanLaunchStar)
     world.get_region(regname.BATTBELT1URCH).connect(world.get_region(regname.BATTBELT1CRAB),
                                                     "Battle Belt: Urchin Sling Star",
-                                                    rule=RB.CanLaunchStar & (RB.FireMario | (RB.JumpHeight6 & RB.HardLogic)))
+                                                    rule=(RB.CanLaunchStar & RB.FireMario)
+                                                         | (RB.JumpHeight6 & RB.HardLogic))
     world.get_region(regname.BATTBELT1CRAB).connect(world.get_region(regname.BATTBELT1PTOA),
                                                     "Battle Belt: Crabber Sling Star",
                                                     rule=RB.CanLaunchStar)
@@ -1539,7 +1541,7 @@ def set_rules(world: "SMG2World", player: int):
                                                     rule=RB.CanLaunchStar)
     world.get_region(regname.BATTBELT2URCH).connect(world.get_region(regname.BATTBELT2CRAB),
                                                     "Battle Belt Comet: Urchin Sling Star",
-                                                    rule=RB.CanLaunchStar & (RB.FireMario | (RB.JumpHeight6 & RB.HardLogic)))
+                                                    rule=(RB.CanLaunchStar & RB.FireMario) | (RB.JumpHeight6 & RB.HardLogic))
     world.get_region(regname.BATTBELT2CRAB).connect(world.get_region(regname.BATTBELT2PTOA),
                                                     "Battle Belt Comet: Crabber Sling Star",
                                                     rule=RB.CanLaunchStar)
@@ -1582,7 +1584,8 @@ def set_rules(world: "SMG2World", player: int):
                                                                             | (RB.CanAirSpin & RB.MediumLogic)))
     world.get_region(regname.GALGEN1YOSHI).connect(world.get_region(regname.GALGEN1DASHCAS),
                                                    rule=(RB.CanDinoSwing
-                                                         | (RB.CanMakeCloud & RB.CanLongJump & RB.CanWallJump & RB.HardLogic)))
+                                                         | (RB.CanMakeCloud & RB.CanLongJump & RB.CanWallJump & RB.HardLogic)
+                                                         | RB.CanInfiniteFlutter))
     world.get_region(regname.GALGEN1DASHCAS).connect(world.get_region(regname.GALGEN1LAVASNA),
                                                      "Galaxy Generator: Dash Castle Sling Star",
                                                      rule=RB.CanLaunchStar & (RB.CanDinoRun
@@ -1621,7 +1624,8 @@ def set_rules(world: "SMG2World", player: int):
                                                          | (RB.CanAirSpin & RB.MediumLogic)))
     world.get_region(regname.GALGEN2YOSHI).connect(world.get_region(regname.GALGEN2DASHCAS),
                                                    rule=(RB.CanDinoSwing
-                                                         | (RB.CanMakeCloud & RB.CanLongJump & RB.CanWallJump & RB.HellLogic))
+                                                         | (RB.CanMakeCloud & RB.CanLongJump & RB.CanWallJump & RB.HellLogic)
+                                                         | RB.CanInfiniteFlutter)
                                                    )
     world.get_region(regname.GALGEN2DASHCAS).connect(world.get_region(regname.GALGEN2LAVASNA),
                                                      "Galaxy Generator Comet: Dash Castle Sling Star",
@@ -1671,11 +1675,8 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.WORLD7).connect(world.get_region(regname.TWISTTRI), "World 7 Slot 3 Galaxy")
     world.get_region(regname.TWISTTRI).connect(world.get_region(regname.TWISTY1PLAT1), "Twisty Trials Star")
     world.get_region(regname.TWISTY1PLAT1).connect(world.get_region(regname.TWISTY1PLAT2),
-                                                   rule=(RB.CanLongJump | RB.CanAirSpin | RB.MediumLogic ))
-    world.get_region(regname.TWISTY1PLAT2).connect(world.get_region(regname.TWISTY1PLAT3),
-                                                   rule=((RB.CanAirSpin & RB.CanRideDino)
-                                                         | RB.MediumLogic)
-                                                   )
+                                                   rule=(RB.CanLongJump | RB.CanAirSpin | RB.MediumLogic))
+    world.get_region(regname.TWISTY1PLAT2).connect(world.get_region(regname.TWISTY1PLAT3))
     world.get_region(regname.TWISTY1PLAT3).connect(world.get_region(regname.TWISTY1PLAT4))
     world.get_region(regname.TWISTTRI).connect(world.get_region(regname.TWISTY2PLAT1), "Twisty Trials Comet Star",
                                                rule=((RB.Comet1ItemAccess | (
@@ -1692,8 +1693,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.TWISTY2PLAT1).connect(world.get_region(regname.TWISTY2PLAT2),
                                                    rule=(RB.CanLongJump | RB.CanAirSpin | RB.MediumLogic))
     world.get_region(regname.TWISTY2PLAT2).connect(world.get_region(regname.TWISTY2PLAT3),
-                                                   rule=((RB.CanAirSpin&RB.CanRideDino)
-                                                         | RB.MediumLogic))
+                                                   rule=(RB.CanAirSpin | RB.CanRideDino | RB.HardLogic))
     world.get_region(regname.TWISTY2PLAT3).connect(world.get_region(regname.TWISTY2PLAT4))
     # Stone Cyclone
     world.get_region(regname.WORLD7).connect(world.get_region(regname.STONECYC), "World 7 Slot 4 Galaxy")
@@ -1788,7 +1788,7 @@ def set_rules(world: "SMG2World", player: int):
                                                         rule=RB.CanMakeCloud & RB.CanLaunchStar)
     world.get_region(regname.GRANDMASTER1SWAP).connect(world.get_region(regname.GRANDMASTER1PULL),
                                                         "Grandmaster: Flip-Swap Launch Star",
-                                                       rule=RB.CanLaunchStar & (RB.JumpHeight4 | RB.MediumLogic))
+                                                       rule=RB.CanLaunchStar & (RB.CanBackflip | RB.MediumLogic))
     world.get_region(regname.GRANDMASTER1PULL).connect(world.get_region(regname.GRANDMASTER1BROS1),
                                                         "Grandmaster: Pull Star Launch Star",
                                                        rule=RB.CanLaunchStar)
@@ -1818,7 +1818,8 @@ def set_rules(world: "SMG2World", player: int):
                                                          rule=RB.CanMakeCloud & RB.CanLaunchStar)
     world.get_region(regname.GRANDMASTER2SWAP).connect(world.get_region(regname.GRANDMASTER2PULL),
                                                         "Grandmaster Comet: Flip-Swap Launch Star",
-                                                       rule=RB.CanLaunchStar & (RB.JumpHeight4 | RB.MediumLogic))
+                                                       rule=RB.CanLaunchStar & (RB.CanBackflip | RB.HardLogic
+                                                                                | (RB.JumpHeight4 & RB.MediumLogic)))
     world.get_region(regname.GRANDMASTER2PULL).connect(world.get_region(regname.GRANDMASTER2BROS1),
                                                         "Grandmaster Comet: Pull Star Launch Star",
                                                        rule=RB.CanLaunchStar)
