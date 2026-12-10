@@ -7,7 +7,7 @@ from .Constants.Names import item_names as itemname
 class SMG2ItemData(NamedTuple):
     type: list[str]
     classification: IC
-    default_count: int = 1
+    item_id: int
     default_weight: int = 0
 
 class SMG2Item(Item):
@@ -273,7 +273,7 @@ all_items_table: dict[str, SMG2ItemData] = {**keyed_grand_stars, **item_table, *
                                             **trap_filler_items, **pipe_all, **launch_star_all}
 
 ITEM_NAME_TO_ID: dict[str, int] =  {
-    name: list(all_items_table.keys()).index(name)+1 for name in list(all_items_table.keys()) }
+    name: all_items_table[name].item_id for name in list(all_items_table.keys())}
 
 def get_item_names_per_category() -> Dict[str, Set[str]]:
     categories: Dict[str, Set[str]] = {}

@@ -29,6 +29,7 @@ class SMG2LocationData(NamedTuple):
     default_access: Optional[Rule[Any]] = None
     game_address: Optional[int] = 0
     locked_item: Optional[str] = None
+    location_id: Optional[int] = None
 
 
 # Sky Station Stars
@@ -2339,7 +2340,7 @@ all_location_table = {**base_stars_locations, **green_star_locations, **COMETMED
                       **first_powerup_locations}
 
 LOCATION_NAME_TO_ID: dict[str, int] =  {
-    name: list(all_location_table.keys()).index(name)+1 for name in all_location_table.keys() }
+    name: all_location_table[name].location_id for name in list(all_location_table.keys())}
 
 def get_location_names_per_category() -> Dict[str, Set[str]]:
     categories: Dict[str, Set[str]] = {}
