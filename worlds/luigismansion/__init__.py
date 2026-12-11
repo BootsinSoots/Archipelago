@@ -5,9 +5,9 @@ from typing import ClassVar
 
 # AP Related Imports
 import Options
-from BaseClasses import ItemClassification, Item
-from Utils import visualize_regions, local_path
 from worlds.AutoWorld import World
+from BaseClasses import ItemClassification
+from Utils import visualize_regions, local_path
 from worlds.LauncherComponents import Component, SuffixIdentifier, Type, components, launch_subprocess, icon_paths
 
 # Relative Imports
@@ -16,14 +16,13 @@ from .Items import LMItem, LMItemData, ALL_ITEMS_TABLE, BOO_ITEM_TABLE, ITEM_TAB
 from .LM_Web import LMWeb
 from .Locations import *
 from .LuigiOptions import *
-from .Hints import get_hints_by_option, ALWAYS_HINT, PORTRAIT_HINTS
+from .Hints import get_hints_by_option
 from .Regions import *
 from .Rules import *
 from .Rules import set_element_rules
 from .iso_helper.LM_Rom import LMPlayerContainer
 from .client.luigismansion_settings import LuigisMansionSettings
 from .client.constants import CLIENT_VERSION, AP_WORLD_VERSION_NAME, RANDOMIZER_NAME
-from ..generic.Rules import set_rule
 
 if TYPE_CHECKING:
     from NetUtils import MultiData
@@ -59,7 +58,7 @@ class LMWorld(World):
     }
     settings: ClassVar[LuigisMansionSettings]
     item_name_groups = get_item_names_per_category()
-    required_client_version = (0, 6, 6)
+    required_client_version = (0, 6, 8)
     web = LMWeb()
 
     ut_can_gen_without_yaml = True  # class var that tells it to ignore the player yaml
@@ -107,16 +106,22 @@ class LMWorld(World):
         self.other_filler_dict = {}
         self.furn_any_list = None
 
+    @staticmethod
+    def interpret_slot_data(slot_data):
+        # There are more clever ways to do this, but all would require much larger changes
+        return slot_data  # Tell UT that we have logic to fix
+
+    def _create_loc_from_dict(self, locations: dict, use_enemizer: bool):
+        for location, data in locations.items():
+            region = self.get_region(data.region)
+            entry = LMLocation(self.player, location, data.code,  parent=region)
+            set_element_rules(self, entry, use_enemizer)
+            region.locations.append(entry)
+
     def _set_optional_locations(self):
         # Set the flags for progression location by checking player's settings
         if self.options.WDYM_checks:
-            for location, data in WDYM_LOCATION_TABLE.items():
-                region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                if data.require_poltergust:
-                    add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                set_element_rules(self, entry, False)
-                region.locations.append(entry)
+            self._create_loc_from_dict(WDYM_LOCATION_TABLE, False)
         if self.options.toadsanity:
             for location, data in TOAD_LOCATION_TABLE.items():
                 # If location is starting room toad, assign to starting room. Otherwise proceed as normal
@@ -124,7 +129,7 @@ class LMWorld(World):
                     region = self.get_region(self.origin_region_name)
                 else:
                     region = self.get_region(data.region)
-                entry: LMLocation = LMLocation(self.player, location, region, data)
+                entry: LMLocation = LMLocation(self.player, location, data.code, region)
                 set_element_rules(self, entry, True)
                 region.locations.append(entry)
 
@@ -132,9 +137,7 @@ class LMWorld(World):
         if "Full" in self.options.furnisanity.value:
             for location, data in FURNITURE_LOCATION_TABLE.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                if data.require_poltergust:
-                    add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
+                entry = LMLocation(self.player, location, data.code, region)
                 if data.code in (603,604,605,606,607,608,609): #Specifically the Artist's Easels require element rules
                     set_element_rules(self, entry, True)
                 else:
@@ -152,9 +155,7 @@ class LMWorld(World):
                 elif self.random.choice([0,1]) == 0:
                     continue
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                if data.require_poltergust:
-                    add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
+                entry = LMLocation(self.player, location, data.code, region)
                 if data.code in (603,604,605,606,607,608,609): #Specifically the Artist's Easels require element rules
                     set_element_rules(self, entry, True)
                 else:
@@ -260,62 +261,24 @@ class LMWorld(World):
 
             for location, data in location_dict.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                if data.require_poltergust or region.name == self.origin_region_name:
-                    add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
+                entry = LMLocation(self.player, location, data.code, region)
                 if data.code in (603,604,605,606,607,608,609): #Specifically the Artist's Easels require element rules
                     set_element_rules(self, entry, True)
                 else:
                     set_element_rules(self, entry, False)
                 region.locations.append(entry)
         if self.options.gold_mice:
-            for location, data in GOLD_MICE_LOCATION_TABLE.items():
-                region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                add_rule(entry, lambda state: state.has("Blackout", self.player), "and")
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                region.locations.append(entry)
+            self._create_loc_from_dict(GOLD_MICE_LOCATION_TABLE, False)
         if self.options.speedy_spirits:
-            for location, data in SPEEDY_LOCATION_TABLE.items():
-                region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                add_rule(entry, lambda state: state.has("Blackout", self.player), "and")
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                region.locations.append(entry)
+            self._create_loc_from_dict(SPEEDY_LOCATION_TABLE, False)
         if self.options.portrification:
-            for location, data in PORTRAIT_LOCATION_TABLE.items():
-                region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                if entry.region == "Twins' Room" and self.open_doors.get(28) == 0:
-                    add_rule(entry, lambda state: state.has("Twins Bedroom Key", self.player), "and")
-                if data.region == "Fortune-Teller's Room": # If it's Clairvoya's room, should match Mario item count
-                    add_rule(entry,
-                             lambda state: state.has_group_unique("Mario Item", self.player, self.options.mario_items.value),
-                             "and")
-                set_element_rules(self, entry, True)
-                if location == "Boolossus, the Jumbo Ghost":
-                    set_rule(entry, lambda state: state.has("Ice Element Medal", self.player)
-                                                  and state.has("Poltergust 3000", self.player))
-                region.locations.append(entry)
+            self._create_loc_from_dict(PORTRAIT_LOCATION_TABLE, True)
         else:
             for location, data in PORTRAIT_LOCATION_TABLE.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                entry.address = None
-                entry.place_locked_item(Item("Portrait_Ghost", ItemClassification.progression, None, self.player))
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                if entry.region == "Twins' Room" and self.open_doors.get(28) == 0:
-                    add_rule(entry, lambda state: state.has("Twins Bedroom Key", self.player), "and")
-                if data.region == "Fortune-Teller's Room": # If it's Clairvoya's room, should match Mario item count
-                    add_rule(entry,
-                             lambda state: state.has_group_unique("Mario Item", self.player, self.options.mario_items.value),
-                             "and")
+                region.add_event(location, "Portrait_Ghost", location_type=LMLocation, item_type=LMItem)
+                entry = self.get_location(location)
                 set_element_rules(self, entry, True)
-                if location == "Boolossus, the Jumbo Ghost":
-                    set_rule(entry, lambda state: state.has("Ice Element Medal", self.player)
-                                                  and state.has("Poltergust 3000", self.player))
-                region.locations.append(entry)
         if self.options.silver_ghosts:
             # Set max required upgrades based on chosen max health value
             # @200, 350, 500, 650, 800 +1 upgrade
@@ -325,31 +288,25 @@ class LMWorld(World):
             self.silver_original_counts = copy.deepcopy(number_list)
             for location, data in SILVER_PORTRAIT_TABLE.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                if entry.code == 978 and self.open_doors.get(28) == 0:
-                    add_rule(entry, lambda state: state.has("Twins Bedroom Key", self.player), "and")
-                if entry.code == 981:
-                    add_rule(entry,
-                             lambda state: state.has_group_unique("Mario Item", self.player, self.options.mario_items.value),
-                             "and")
+                entry = LMLocation(self.player, location, data.code, region)
                 portrait_short_name = location.split("-")[0].split(" ", 1)[1].strip()
                 location_name = [name for name in PORTRAIT_LOCATION_TABLE.keys() if portrait_short_name in name]
+                extra_rule = None
                 if self.options.portrait_health_option.value == 2:
-                    if entry.code not in (977, 985, 992):
+                    if data.code not in (977, 985, 992):
                         upgrade_count = number_list.pop()
                         if upgrade_count > 0:
-                            add_rule(entry, lambda state, up_count=upgrade_count: state.has("Vacuum Upgrade", self.player, up_count))
+                            extra_rule = Has("Vacuum Upgrade", upgrade_count)
                         self.silver_portrait_upgrades.update({location_name[0]: upgrade_count})
                 elif self.options.portrait_health_option.value < 2:
-                    if entry.code not in (977, 985, 992):
+                    if data.code not in (977, 985, 992):
                         portrait_short_name = location.split("-")[0].split(" ", 1)[1].strip()
                         location_name = [name for name in PORTRAIT_LOCATION_TABLE.keys() if portrait_short_name in name]
                         health = self.portrait_ghost_health[location_name[0]]
                         upgrade_count = math.floor(health / 200)
                         if upgrade_count > 0:
-                            add_rule(entry, lambda state, up_count=upgrade_count: state.has("Vacuum Upgrade", self.player, up_count))
-                set_element_rules(self, entry, True)
+                            extra_rule = Has("Vacuum Upgrade", upgrade_count)
+                set_element_rules(self, entry, True, rule=extra_rule)
                 region.locations.append(entry)
         if self.options.gold_ghosts:
             # Set max required upgrades based on chosen max health value
@@ -360,133 +317,50 @@ class LMWorld(World):
             self.gold_original_counts = copy.deepcopy(number_list)
             for location, data in GOLD_PORTRAIT_TABLE.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                if entry.code == 953 and self.open_doors.get(28) == 0: # Special logic for twins
-                    add_rule(entry, lambda state: state.has("Twins Bedroom Key", self.player), "and")
-                if entry.code == 956: # Special logic for Clairvoya
-                    add_rule(entry,
-                             lambda state: state.has_group_unique("Mario Item", self.player, self.options.mario_items.value),
-                             "and")
-                # Choose number of upgrades for each portrasit ghost if by sphere is on
+                entry = LMLocation(self.player, location, data.code, region)
+                # Choose number of upgrades for each portrait ghost if by sphere is on
                 portrait_short_name = location.split("-")[0].split(" ", 1)[1].strip()
                 location_name = [name for name in PORTRAIT_LOCATION_TABLE.keys() if portrait_short_name in name]
+                extra_rule = None
                 if self.options.portrait_health_option.value == 2:
-                    if entry.code not in (952, 960, 967):
+                    if data.code not in (952, 960, 967):
                         upgrade_count = number_list.pop()
                         if entry.code in (962, 971): # Gold borders requiring Vac Upgrade
                             min_vac_count = min(5, upgrade_count+1, self.options.vacuum_upgrades.value)
-                            add_rule(entry, lambda state, up_count=min_vac_count: state.has("Vacuum Upgrade", self.player, up_count))
+                            extra_rule = Has("Vacuum Upgrade", min_vac_count)
                             self.gold_portrait_upgrades.update({location_name[0]: min_vac_count})
                         else:
                             if upgrade_count > 0:
-                                add_rule(entry, lambda state, up_count=upgrade_count: state.has("Vacuum Upgrade", self.player, up_count))
+                                extra_rule = Has("Vacuum Upgrade", upgrade_count)
                             self.gold_portrait_upgrades.update({location_name[0]: upgrade_count})
                 elif self.options.portrait_health_option.value < 2:
-                    if entry.code not in (952, 960, 967):
+                    if data.code not in (952, 960, 967):
                         health = self.portrait_ghost_health[location_name[0]]
                         upgrade_count = math.floor(health/130)
                         if upgrade_count > 0:
-                            add_rule(entry, lambda state, up_count=upgrade_count: state.has("Vacuum Upgrade", self.player, up_count))
-                set_element_rules(self, entry, True)
+                            extra_rule = Has("Vacuum Upgrade", upgrade_count)
+                set_element_rules(self, entry, True, rule=extra_rule)
                 region.locations.append(entry)
         if self.options.lightsanity:
-            for location, data in LIGHT_LOCATION_TABLE.items():
-                region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                if data.require_poltergust:
-                    add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                if entry.region == "Twins' Room" and self.open_doors.get(28) == 0:
-                    add_rule(entry, lambda state: state.has("Twins Bedroom Key", self.player), "and")
-                if data.region == "Fortune-Teller's Room": # If it's Clairvoya's room, should match Mario item count
-                    add_rule(entry,
-                             lambda state: state.has_group_unique("Mario Item", self.player, self.options.mario_items.value),
-                             "and")
-                elif entry.code == 772: # If family hallway light
-                    add_rule(entry, lambda state: state.can_reach_location("Nursery Clear Chest", self.player))
-                elif entry.code == 773: # If 1F Hallway light
-                    add_rule(entry, lambda state: state.can_reach_location("Graveyard Clear Chest", self.player))
-                elif entry.code in (778, 782, 784, 789, 790, 851): # If any other hallway light
-                    add_rule(entry, lambda state: state.can_reach_location("Balcony Clear Chest", self.player))
-                elif entry.code == 757 and self.options.enemizer.value != 2: # If sitting room light
-                    add_rule(entry, lambda state: Rules.can_fst_water(state, self.player), "and")
-                set_element_rules(self, entry, True)
-                region.locations.append(entry)
+            self._create_loc_from_dict(LIGHT_LOCATION_TABLE, True)
         if self.options.walksanity:
-            for location, data in WALK_LOCATION_TABLE.items():
-                region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                if data.require_poltergust:
-                    add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                set_element_rules(self, entry, False)
-                region.locations.append(entry)
+            self._create_loc_from_dict(WALK_LOCATION_TABLE, False)
         if self.options.grassanity:
-            for location, data in MEME_LOCATION_TABLE.items():
-                region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                if data.require_poltergust:
-                    add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                set_element_rules(self, entry, False)
-                region.locations.append(entry)
+            self._create_loc_from_dict(MEME_LOCATION_TABLE, False)
         if self.options.boosanity:
-            for location, data in ROOM_BOO_LOCATION_TABLE.items():
-                region: Region = self.get_region(data.region)
-                entry: LMLocation = LMLocation(self.player, location, region, data)
-                add_rule(entry, lambda state: state.has("Boo Radar", self.player), "and")
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                if entry.region == "Twins' Room" and self.open_doors.get(28) == 0:
-                    add_rule(entry, lambda state: state.has("Twins Bedroom Key", self.player), "and")
-                elif data.region == "Nursery" and self.open_doors.get(27) == 0:
-                    add_rule(entry, lambda state: state.has("Nursery Key", self.player), "and")
-                elif data.region == "Fortune-Teller's Room": # If it's Clairvoya's room, should match Mario item count
-                    add_rule(entry,
-                             lambda state: state.has_group_unique("Mario Item", self.player, self.options.mario_items.value),
-                             "and")
-                if entry.parent_region.name == self.origin_region_name:
-                    if self.spawn_full_locked:
-                        keys = REGION_LIST[self.origin_region_name].door_keys
-                        add_rule(entry, lambda state: state.has_any(keys, self.player), "and")
-                set_element_rules(self, entry, True)
-                region.locations.append(entry)
-            for location, data in BOOLOSSUS_LOCATION_TABLE.items():
-                region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                add_rule(entry, lambda state: state.has("Ice Element Medal", self.player), "and")
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                region.locations.append(entry)
-        else:
+            self._create_loc_from_dict(ROOM_BOO_LOCATION_TABLE, True)
+            self._create_loc_from_dict(BOOLOSSUS_LOCATION_TABLE, False)
+        elif self.options.boo_gates:
             for location, data in ROOM_BOO_LOCATION_TABLE.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                entry.address = None
-                entry.place_locked_item(Item("Boo", ItemClassification.progression, None, self.player))
-                if self.options.boo_gates:
-                    add_rule(entry, lambda state: state.has("Boo Radar", self.player), "and")
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                if entry.region == "Twins' Room" and self.open_doors.get(28) == 0:
-                    add_rule(entry, lambda state: state.has("Twins Bedroom Key", self.player), "and")
-                elif data.region == "Nursery" and self.open_doors.get(27) == 0:
-                    add_rule(entry, lambda state: state.has("Nursery Key", self.player), "and")
-                elif data.region == "Fortune-Teller's Room": # If it's Clairvoya's room, should match Mario item count
-                    add_rule(entry,
-                             lambda state: state.has_group_unique("Mario Item", self.player, self.options.mario_items.value),
-                             "and")
-                if entry.parent_region.name == self.origin_region_name:
-                    if self.spawn_full_locked:
-                        keys = REGION_LIST[self.origin_region_name].door_keys
-                        add_rule(entry, lambda state: state.has_any(keys, self.player), "and")
-                entry.code = None
+                region.add_event(location, "Boo", location_type=LMLocation, item_type=LMItem)
+                entry = self.get_location(location)
                 set_element_rules(self, entry, True)
-                region.locations.append(entry)
             for location, data in BOOLOSSUS_LOCATION_TABLE.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
-                entry.address = None
-                entry.code = None
-                entry.place_locked_item(Item("Boo", ItemClassification.progression, None, self.player))
-                add_rule(entry, lambda state: state.has("Ice Element Medal", self.player), "and")
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-                region.locations.append(entry)
+                region.add_event(location, "Boo", location_type=LMLocation, item_type=LMItem)
+                entry = self.get_location(location)
+                set_element_rules(self, entry, False)
 
         rankcalc = 0
         if self.options.rank_requirement == 0:
@@ -502,10 +376,9 @@ class LMWorld(World):
         else:
             rankcalc = 5
         loc = self.get_location("King Boo")
-        if rankcalc != 0 :
-            add_rule(loc, lambda state: state.has("Gold Diamond", self.player, rankcalc), "and")
-        add_rule(loc, lambda state: state.has("Poltergust 3000", self.player), "and")
+        self.set_rule(loc, HasVac & Has("Gold Diamond", count=rankcalc))
 
+        # 19 total ghosts
     def portrait_health_by_sphere(self) -> list[int]:
         amount_per_group = math.floor(19 / (self.options.vacuum_upgrades.value + 1))
         remainder = math.ceil(19 % (self.options.vacuum_upgrades.value + 1))
@@ -591,7 +464,7 @@ class LMWorld(World):
                                       f"This error was found in {self.player_name}'s {RANDOMIZER_NAME} world."
                                       f"Their YAML must be fixed")
 
-        if (self.options.boosanity == 1 or self.options.boo_gates == 1) and self.options.boo_radar == 2:
+        if (self.options.boosanity.value == 1 or self.options.boo_gates.value == 1) and self.options.boo_radar.value == 2:
             raise Options.OptionError(f"When Boo Radar is excluded, neither Boosanity nor Boo Gates can be active.\n"
                                       f"This error was found in {self.player_name}'s {RANDOMIZER_NAME} world."
                                       f"Their YAML must be fixed")
@@ -755,50 +628,29 @@ class LMWorld(World):
                 region = self.get_region(self.origin_region_name)
             else:
                 region = self.get_region(data.region)
-            entry = LMLocation(self.player, location, region, data)
-            if data.require_poltergust:
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
+            entry = LMLocation(self.player, location, data.code, region)
             set_element_rules(self, entry, False)
-            if location == "Huge Flower (Boneyard)":
-                add_rule(entry, lambda state: state.has("Progressive Flower", self.player, 3))
-            if entry.code is None:
-                entry.place_locked_item(Item(entry.locked_item, ItemClassification.progression, None, self.player))
             region.locations.append(entry)
-        for location, data in ENEMIZER_LOCATION_TABLE.items():
+        for location, data in event_locations.items():
             region = self.get_region(data.region)
-            entry = LMLocation(self.player, location, region, data)
-            add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-            set_element_rules(self, entry, True)
-            if location == "Defeat Boolossus":
-                set_rule(entry, lambda state: state.has("Ice Element Medal", self.player)
-                                              and state.has("Poltergust 3000", self.player))
-            region.locations.append(entry)
-        for location, data in CLEAR_LOCATION_TABLE.items():
-            region = self.get_region(data.region)
-            entry = LMLocation(self.player, location, region, data)
-            if data.require_poltergust:
-                add_rule(entry, lambda state: state.has("Poltergust 3000", self.player), "and")
-            # If it's Clairvoya's room chest, should match Mario item count.
-            # Do not compare to region to keep rule correct for the Candles Key
-            if data.code == 5:
-                add_rule(entry,
-                         lambda state: state.has_group_unique("Mario Item", self.player, self.options.mario_items.value))
-            if entry.region == "Twins' Room" and self.open_doors.get(28) == 0:
-                add_rule(entry, lambda state: state.has("Twins Bedroom Key", self.player), "and")
-            set_element_rules(self, entry, True)
-            region.locations.append(entry)
+            region.add_event(location, data.locked_item, location_type=LMLocation, item_type=LMItem)
+            entry = self.get_location(location)
+            set_element_rules(self, entry, False)
+        self._create_loc_from_dict(ENEMIZER_LOCATION_TABLE, True)
+        self._create_loc_from_dict(CLEAR_LOCATION_TABLE, True)
         self._set_optional_locations()
-        connect_regions(self)
 
-    def create_item(self, item: str) -> LMItem:
-        if (self.options.gold_ghosts.value == 1 or self.options.silver_ghosts.value == 1) and item == "Vacuum Upgrade":
-            set_progress = True
+    def create_item(self, name: str) -> LMItem:
+        if (self.options.gold_ghosts.value == 1 or self.options.silver_ghosts.value == 1) and name == "Vacuum Upgrade":
+            if name in ALL_ITEMS_TABLE.keys():
+                return LMItem(name, ItemClassification.progression, ALL_ITEMS_TABLE[name].code, self.player)
+            raise Exception(f"Invalid item name: {name}")
         else:
-            set_progress = False
+            if name in ALL_ITEMS_TABLE.keys():
+                return LMItem(name, ALL_ITEMS_TABLE[name].classification, ALL_ITEMS_TABLE[name].code, self.player)
+            raise Exception(f"Invalid item name: {name}")
 
-        if item in ALL_ITEMS_TABLE.keys():
-            return LMItem(item, self.player, ALL_ITEMS_TABLE[item], set_progress)
-        raise Exception(f"Invalid item name: {item}")
+
 
     # def post_fill(self):
     #     visualize_regions(self.multiworld.get_region(self.origin_region_name, self.player), "luigiregions.puml", linetype_ortho=False)
@@ -897,6 +749,9 @@ class LMWorld(World):
 
     def set_rules(self):
         self.multiworld.completion_condition[self.player] = lambda state: state.has("Mario's Painting", self.player)
+
+    def connect_entrances(self) -> None:
+        connect_regions(self)
 
     def post_fill(self) -> None:
         if self.options.boosanity:
