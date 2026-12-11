@@ -50,7 +50,7 @@ class LMLocation(Location):
                 rule = rule & HasVac
         elif data.require_poltergust:
             rule = HasVac
-        if rule:
+        if rule is not None:
             self.access = rule
         else:
             self.access = True_()
