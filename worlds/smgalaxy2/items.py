@@ -14,10 +14,7 @@ class SMG2Item(Item):
     game: str = "Super Mario Galaxy 2"
 
     def __init__(self, name: str, classification: IC, code: Optional[int], player: int):
-        super(SMG2Item, self).__init__(name, classification,
-                                       list(all_items_table.keys()).index(name)
-                                       if name in all_items_table.keys() else None
-                                       , player)
+        super(SMG2Item, self).__init__(name, classification, all_items_table[name].item_id, player)
         self.data = all_items_table[name] if name in all_items_table.keys() else None
 
 # TODO Replace this item table
