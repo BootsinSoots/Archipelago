@@ -631,7 +631,7 @@ class LMWorld(World):
             entry = LMLocation(self.player, location, region, data)
             set_element_rules(self, entry, False)
             region.locations.append(entry)
-        for location, data in event_locations:
+        for location, data in event_locations.items():
             region = self.get_region(data.region)
             region.add_event(location, data.locked_item, location_type=LMLocation, item_type=LMItem)
             entry = self.get_location(location)
