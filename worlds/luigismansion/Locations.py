@@ -35,6 +35,8 @@ class LMLocation(Location):
 
     def __init__(self, player: int, name: str, address: Optional[int], parent: Region):
         self.data = ALL_LOCATION_TABLE[name]
+        if address is not None:
+            address = LMLocation.get_apid(address)
         super(LMLocation, self).__init__(player, name, address=address, parent=parent)
 
         self.code = address
