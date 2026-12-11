@@ -218,7 +218,7 @@ class EarlyFirstKey(Toggle):
     internal_name = "early_first_key"
 
 
-class BooGates(Toggle):
+class BooGates(DefaultOnToggle):
     """
     Toggle the events that prevent progress unless a certain number of boos have been caught
 
@@ -226,7 +226,6 @@ class BooGates(Toggle):
     """
     display_name = "Boo Gates"
     internal_name = "boo_gates"
-    default = 1
 
 
 class MarioItems(Range):
