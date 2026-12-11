@@ -289,11 +289,11 @@ trap_filler_items: Dict[str, LMItemData] = {
         update_ram_addr=[LMRamData(0, ram_byte_size=4, item_count=9)], default_weight=5),
     "Tutorial Trap": LMItemData("Trap", 200, IC.trap,
         update_ram_addr=[LMRamData(0, ram_byte_size=4, item_count=1)], default_weight=10),
-    "First Person Trap": LMItemData("Trap", 147, IC.trap,
+    "First Person Trap": LMItemData("Trap", 201, IC.trap,
         update_ram_addr=[LMRamData(0, ram_byte_size=4, item_count=90)], default_weight=10),
-    "Pikmin Trap": LMItemData("Trap", 147, IC.trap,
+    "Pikmin Trap": LMItemData("Trap", 202, IC.trap,
         update_ram_addr=[LMRamData(0, ram_byte_size=4, item_count=1)], default_weight=20),
-    "E. Gadd Ramblings": LMItemData("Trap", 147, IC.trap,
+    "E. Gadd Ramblings": LMItemData("Trap", 203, IC.trap,
         update_ram_addr=[LMRamData(0, ram_byte_size=4, item_count=1)], default_weight=15),
 }
 
