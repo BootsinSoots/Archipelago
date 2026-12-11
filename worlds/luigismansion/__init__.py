@@ -293,13 +293,13 @@ class LMWorld(World):
                 location_name = [name for name in PORTRAIT_LOCATION_TABLE.keys() if portrait_short_name in name]
                 extra_rule = None
                 if self.options.portrait_health_option.value == 2:
-                    if entry.code not in (977, 985, 992):
+                    if entry.code not in (977, 985, 992, 952, 960, 967):
                         upgrade_count = number_list.pop()
                         if upgrade_count > 0:
                             extra_rule = Has("Vacuum Upgrade", upgrade_count)
                         self.silver_portrait_upgrades.update({location_name[0]: upgrade_count})
                 elif self.options.portrait_health_option.value < 2:
-                    if entry.code not in (977, 985, 992):
+                    if entry.code not in (977, 985, 992, 952, 960, 967):
                         portrait_short_name = location.split("-")[0].split(" ", 1)[1].strip()
                         location_name = [name for name in PORTRAIT_LOCATION_TABLE.keys() if portrait_short_name in name]
                         health = self.portrait_ghost_health[location_name[0]]
