@@ -33,22 +33,24 @@ class LMLocation(Location):
     rule_def: str = ""
     locked_item: Optional[str]
 
-    def __init__(self, player: int, name: str, parent: Region, data: LMLocationData):
-        address = None if data.code is None else LMLocation.get_apid(data.code)
+    def __init__(self, player: int, name: str, address: Optional[int], parent: Region):
+        self.data = ALL_LOCATION_TABLE[name]
+        address = None if self.data.code is None else LMLocation.get_apid(self.data.code)
+
         super(LMLocation, self).__init__(player, name, address=address, parent=parent)
 
-        self.code = data.code
-        self.region = data.region
-        self.type = data.type
-        self.jmpentry = data.jmpentry
+        self.code = self.data.code
+        self.region = self.data.region
+        self.type = self.data.type
+        self.jmpentry = self.data.jmpentry
         self.address = self.address
-        self.locked_item = data.locked_item
+        self.locked_item = self.data.locked_item
         rule = None
-        if data.access is not None:
-            rule = data.access
-            if data.require_poltergust:
+        if self.data.access is not None:
+            rule = self.data.access
+            if self.data.require_poltergust:
                 rule = rule & HasVac
-        elif data.require_poltergust:
+        elif self.data.require_poltergust:
             rule = HasVac
         if rule is not None:
             self.access = rule

@@ -114,7 +114,7 @@ class LMWorld(World):
     def _create_loc_from_dict(self, locations: dict, use_enemizer: bool):
         for location, data in locations.items():
             region = self.get_region(data.region)
-            entry = LMLocation(self.player, location, region, data)
+            entry = LMLocation(self.player, location, data.code,  parent=region)
             set_element_rules(self, entry, use_enemizer)
             region.locations.append(entry)
 
@@ -129,7 +129,7 @@ class LMWorld(World):
                     region = self.get_region(self.origin_region_name)
                 else:
                     region = self.get_region(data.region)
-                entry: LMLocation = LMLocation(self.player, location, region, data)
+                entry: LMLocation = LMLocation(self.player, location, data.code, region)
                 set_element_rules(self, entry, True)
                 region.locations.append(entry)
 
@@ -137,7 +137,7 @@ class LMWorld(World):
         if "Full" in self.options.furnisanity.value:
             for location, data in FURNITURE_LOCATION_TABLE.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
+                entry = LMLocation(self.player, location, data.code, region)
                 if data.code in (603,604,605,606,607,608,609): #Specifically the Artist's Easels require element rules
                     set_element_rules(self, entry, True)
                 else:
@@ -155,7 +155,7 @@ class LMWorld(World):
                 elif self.random.choice([0,1]) == 0:
                     continue
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
+                entry = LMLocation(self.player, location, data.code, region)
                 if data.code in (603,604,605,606,607,608,609): #Specifically the Artist's Easels require element rules
                     set_element_rules(self, entry, True)
                 else:
@@ -261,7 +261,7 @@ class LMWorld(World):
 
             for location, data in location_dict.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
+                entry = LMLocation(self.player, location, data.code, region)
                 if data.code in (603,604,605,606,607,608,609): #Specifically the Artist's Easels require element rules
                     set_element_rules(self, entry, True)
                 else:
@@ -288,7 +288,7 @@ class LMWorld(World):
             self.silver_original_counts = copy.deepcopy(number_list)
             for location, data in SILVER_PORTRAIT_TABLE.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
+                entry = LMLocation(self.player, location, data.code, region)
                 portrait_short_name = location.split("-")[0].split(" ", 1)[1].strip()
                 location_name = [name for name in PORTRAIT_LOCATION_TABLE.keys() if portrait_short_name in name]
                 extra_rule = None
@@ -317,7 +317,7 @@ class LMWorld(World):
             self.gold_original_counts = copy.deepcopy(number_list)
             for location, data in GOLD_PORTRAIT_TABLE.items():
                 region = self.get_region(data.region)
-                entry = LMLocation(self.player, location, region, data)
+                entry = LMLocation(self.player, location, data.code, region)
                 # Choose number of upgrades for each portrait ghost if by sphere is on
                 portrait_short_name = location.split("-")[0].split(" ", 1)[1].strip()
                 location_name = [name for name in PORTRAIT_LOCATION_TABLE.keys() if portrait_short_name in name]
@@ -628,7 +628,7 @@ class LMWorld(World):
                 region = self.get_region(self.origin_region_name)
             else:
                 region = self.get_region(data.region)
-            entry = LMLocation(self.player, location, region, data)
+            entry = LMLocation(self.player, location, data.code, region)
             set_element_rules(self, entry, False)
             region.locations.append(entry)
         for location, data in event_locations.items():
