@@ -249,7 +249,7 @@ def connect_regions(world: "LMWorld"):
     lmconnect(world, "Kitchen", "Boneyard", "Boneyard Key", 10,
             Rules.CanFstWater)
     lmconnect(world, "Boneyard", "Graveyard",
-            rule=CanReachLocation("Spooky, the Guard Dog"))
+            rule=CanReachLocation("Spooky, the Guard Dog", "Boneyard"))
     lmconnect(world, "Billiards Room", "Projection Room", "Projection Room Key", 18)
     lmconnect(world, "Fortune-Teller's Room", "Mirror Room", "Mirror Room Key", 5)
     lmconnect(world, "Laundry Room", "Butler's Room", "Butler's Room Key", 1)
