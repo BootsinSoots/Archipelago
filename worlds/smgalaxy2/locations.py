@@ -1,4 +1,7 @@
 from typing import Dict, NamedTuple, Optional, Set, Any
+
+from win32comext.ifilter import ifilter
+
 from BaseClasses import Location, Region
 from rule_builder.options import OptionFilter
 from rule_builder.rules import Rule, Has, True_, CanReachRegion, CanReachLocation, HasFromList, HasGroup, \
@@ -16,10 +19,9 @@ class SMG2Location(Location):
 
     def __init__(self, player: int, name: str, address: Optional[int], parent: Optional[Region]):
         super(SMG2Location, self).__init__(player, name,
-                                           list(all_location_table.keys()).index(name)
-                                           if name in all_location_table.keys() else None,
+                                           all_location_table[name].location_id if name in all_location_table.keys() else None,
                                            parent)
-        self.data = all_location_table[name] if name in all_location_table else \
+        self.data = all_location_table[name] if name in all_location_table.keys() else \
             event_locations[name] if name in event_locations else None
 
 class SMG2LocationData(NamedTuple):
