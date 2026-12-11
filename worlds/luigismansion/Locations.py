@@ -35,15 +35,12 @@ class LMLocation(Location):
 
     def __init__(self, player: int, name: str, address: Optional[int], parent: Region):
         self.data = ALL_LOCATION_TABLE[name]
-        address = None if self.data.code is None else LMLocation.get_apid(self.data.code)
-
         super(LMLocation, self).__init__(player, name, address=address, parent=parent)
 
-        self.code = self.data.code
+        self.code = address
         self.region = self.data.region
         self.type = self.data.type
         self.jmpentry = self.data.jmpentry
-        self.address = self.address
         self.locked_item = self.data.locked_item
         rule = None
         if self.data.access is not None:

@@ -72,15 +72,15 @@ HasMarioItems: Rule[Any] = HasGroupUnique("Mario Item", count=FromOption(MarioIt
 # Require correct key for the provided door number
 @dataclasses.dataclass()
 class HasKey(Rule[Any], game=RANDOMIZER_NAME):
-    door_id: int
+    doorid: int
     @override
     def _instantiate(self, world: "LMWorld") -> Rule.Resolved:
-        if world.open_doors.get(self.door_id) == 1:
+        if world.open_doors.get(self.doorid) == 1:
             return True_().resolve(world)
         else:
-            key: str = next((k for k, v in ALL_ITEMS_TABLE.items() if v.door_id == self.door_id), None)
+            key: str = next((k for k, v in ALL_ITEMS_TABLE.items() if v.doorid == self.doorid), None)
             if key is None:
-                raise ValueError(f"Luigi's Mansion Rules Line 79 HasKey: Provided door ID:{self.door_id} has no matching Key")
+                raise ValueError(f"Luigi's Mansion Rules Line 79 HasKey: Provided door ID:{self.doorid} has no matching Key")
             return Has(key).resolve(world)
 
 def BooCount(boo_count: int) -> Rule[Any]:     

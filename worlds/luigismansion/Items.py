@@ -17,6 +17,7 @@ class CurrencyItemData(LMItemData):
     currencies: dict[str, int]
 
     def __new__(cls, code, currencies: dict[str, int], item_type="Money", classification: IC=IC.filler):
+
         instance = super().__new__(cls, item_type, code, classification, update_ram_addr=[])
         instance.currencies = currencies
         return instance
@@ -25,13 +26,17 @@ class LMItem(Item):
     game: str = "Luigi's Mansion"
     doorid: Optional[int] = None
 
-    def __init__(self, name: str, player: int, data: LMItemData, force_progress: bool = False):
-        adjusted_classification = IC.progression if force_progress else data.classification
-        super(LMItem, self).__init__(name, adjusted_classification, LMItem.get_apid(data.code), player)
+    def __init__(self, name: str, classification: IC, code: int, player: int):
+        if name in list(ALL_ITEMS_TABLE.keys()):
+            self.data = ALL_ITEMS_TABLE[name]
+        else:
+            self.data = LMItemData("Event", None, IC.progression, None)
+        self.code = None if self.data.code is None else LMItem.get_apid(self.data.code)
+        super(LMItem, self).__init__(name, classification, LMItem.get_apid(self.data.code), player)
 
-        self.type = data.type
-        self.item_id = data.code
-        self.doorid = data.doorid
+        self.type = self.data.type
+        self.item_id = self.data.code
+        self.doorid = self.data.doorid
 
     @staticmethod
     def get_apid(code: int):

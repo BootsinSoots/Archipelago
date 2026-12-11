@@ -640,15 +640,17 @@ class LMWorld(World):
         self._create_loc_from_dict(CLEAR_LOCATION_TABLE, True)
         self._set_optional_locations()
 
-    def create_item(self, item: str) -> LMItem:
-        if (self.options.gold_ghosts.value == 1 or self.options.silver_ghosts.value == 1) and item == "Vacuum Upgrade":
-            set_progress = True
+    def create_item(self, name: str) -> LMItem:
+        if (self.options.gold_ghosts.value == 1 or self.options.silver_ghosts.value == 1) and name == "Vacuum Upgrade":
+            if name in ALL_ITEMS_TABLE.keys():
+                return LMItem(name, ItemClassification.progression, ALL_ITEMS_TABLE[name].code, self.player)
+            raise Exception(f"Invalid item name: {name}")
         else:
-            set_progress = False
+            if name in ALL_ITEMS_TABLE.keys():
+                return LMItem(name, ALL_ITEMS_TABLE[name].classification, ALL_ITEMS_TABLE[name].code, self.player)
+            raise Exception(f"Invalid item name: {name}")
 
-        if item in ALL_ITEMS_TABLE.keys():
-            return LMItem(item, self.player, ALL_ITEMS_TABLE[item], set_progress)
-        raise Exception(f"Invalid item name: {item}")
+
 
     # def post_fill(self):
     #     visualize_regions(self.multiworld.get_region(self.origin_region_name, self.player), "luigiregions.puml", linetype_ortho=False)
