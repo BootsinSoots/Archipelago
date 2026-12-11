@@ -350,7 +350,7 @@ class LMWorld(World):
         if self.options.boosanity:
             self._create_loc_from_dict(ROOM_BOO_LOCATION_TABLE, True)
             self._create_loc_from_dict(BOOLOSSUS_LOCATION_TABLE, False)
-        else:
+        elif self.options.boo_gates:
             for location, data in ROOM_BOO_LOCATION_TABLE.items():
                 region = self.get_region(data.region)
                 region.add_event(location, "Boo", location_type=LMLocation, item_type=LMItem)
@@ -464,7 +464,7 @@ class LMWorld(World):
                                       f"This error was found in {self.player_name}'s {RANDOMIZER_NAME} world."
                                       f"Their YAML must be fixed")
 
-        if (self.options.boosanity == 1 or self.options.boo_gates == 1) and self.options.boo_radar == 2:
+        if (self.options.boosanity.value == 1 or self.options.boo_gates.value == 1) and self.options.boo_radar.value == 2:
             raise Options.OptionError(f"When Boo Radar is excluded, neither Boosanity nor Boo Gates can be active.\n"
                                       f"This error was found in {self.player_name}'s {RANDOMIZER_NAME} world."
                                       f"Their YAML must be fixed")
