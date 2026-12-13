@@ -41,7 +41,7 @@ REGION_LIST: dict[str, LMRegionInfo] = {
     "Anteroom": LMRegionInfo(2, 2, 39, 42, ["Wardrobe Key", "Anteroom Key", "Parlor Key"],
         ["Wardrobe Key", "Anteroom Key"], [43, 38], True, -1.503195, 550.000000, -3087.626950, "No Element"),
     "The Well": LMRegionInfo(2, 0, 69, 72, []),
-    "Wardrobe": LMRegionInfo(2, 2, 38, 40, ["Wardrobe Key", "Anteroom Key", "Parlor Key", "Heart Key"],
+    "Wardrobe": LMRegionInfo(2, 2, 38, 41, ["Wardrobe Key", "Anteroom Key", "Parlor Key", "Heart Key"],
         ["Wardrobe Key", "Wardrobe Balcony Key"], [43, 41], True, -1789.859250, 550.000000, -3303.123780, "No Element"),
     "Wardrobe Balcony": LMRegionInfo(2, 2, 37, 40, []),
     "Study": LMRegionInfo(2, 2, 34, 35, ["Study Key", "Family Hallway Key"],  ["Study Key"], [32],
