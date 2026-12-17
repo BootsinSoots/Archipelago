@@ -4,7 +4,7 @@ from collections import Counter
 
 
 from Options import Choice, Range, PerGameCommonOptions, OptionSet, Toggle, OptionCounter, OptionDict, OptionGroup, \
-    DefaultOnToggle
+    DefaultOnToggle, DeathLinkMixin
 from .items import trap_filler_items, powerup_consumables
 
 
@@ -574,7 +574,7 @@ class ScaleGalaxyModels(DefaultOnToggle):
 
 # this defines all the options.
 @dataclass
-class SMG2Options(PerGameCommonOptions):
+class SMG2Options(PerGameCommonOptions, DeathLinkMixin):
     goal: Goal
     enable_green_stars: EnableGreenStars
     green_star_behavior: GreenStarBehavior
