@@ -710,6 +710,7 @@ FREEFLAK1CABLS = "Freezy Flake 1: Log Cabin Launch Star"
 FREEFLAK2CABLS = "Freezy Flake 2: Log Cabin Launch Star"
 FREEFLAK2SNOLS = "Freezy Flake 2: Snowy Hill Launch Star"
 FREEFLAK2WHILS = "Freezy Flake 2: Whiteout Launch Star"
+FREEFLAK2WHISS = "Freezy Flake 2: Whiteout Sling Star"
 FREEFLAK2SORSS = "Freezy Flake 2: Sorbetti's Head Sling Star"
 
 # Fearsome Fleet Galaxy

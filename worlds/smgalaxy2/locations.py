@@ -1426,6 +1426,7 @@ launch_star_locs: dict[str, SMG2LocationData] = {
                                              CanReachEntrance(locname.FREEFLAK2CABLS, parent_region_name=regname.FREEFLAK2LOGCABI)),
     locname.FREEFLAK2SNOLS: SMG2LocationData(["Launch Stars"], regname.FREEFLAKE, regname.FREEFLAK2SNOWBYH,
                                              CanReachEntrance(locname.FREEFLAK2SNOLS, parent_region_name=regname.FREEFLAK2SNOWBYH)),
+    locname.FREEFLAK2WHISS: SMG2LocationData(["Launch Stars"], regname.FREEFLAKE, regname.FREEFLAK2WHITOUT, RB.CanLaunchStar),
     locname.FREEFLAK2WHILS: SMG2LocationData(["Launch Stars"], regname.FREEFLAKE, regname.FREEFLAK2WHITOUT, RB.CanLaunchStar),
     locname.FREEFLAK2SORSS: SMG2LocationData(["Launch Stars"], regname.FREEFLAKE, regname.FREEFLAK2SORBHEA, RB.CanLaunchStar),
 
