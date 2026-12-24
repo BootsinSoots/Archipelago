@@ -55,23 +55,23 @@ YOSHTAR_loc: dict[str, SMG2LocationData] = {
                                             location_id=0x01010000),
     locname.YOSHSTARSTAR2: SMG2LocationData([regname.GOODEGG, "Power Star Location"], regname.GOODEGG,
                                             regname.GOODEGG2BOSS,
-                                            (RB.CanDinoSwing | RB.CanInfiniteFlutter | RB.CanBackOrSideflip), 
+                                            (RB.CanDinoSwing | RB.CanInfiniteFlutter | RB.CanBackOrSideflip),
                                             location_id=0x01020000),
     locname.YOSHSTARSTAR3: SMG2LocationData([regname.GOODEGG, "Power Star Location"], regname.GOODEGG,
-                                            regname.GOODEGG3MUDDY , RB.SUPAPOWA, 
+                                            regname.GOODEGG3MUDDY , RB.SUPAPOWA,
                                             location_id=0x01030000),
 }
 
 # Spin-Dig Stars
 SPINDIG_loc: dict[str, SMG2LocationData] = {
     locname.SPINDIGSTAR1: SMG2LocationData([regname.SPINDIG, "Power Star Location"],regname.SPINDIG,
-                                            regname.SPINDIG1BOSS, RB.DRILLMASTER, 
+                                            regname.SPINDIG1BOSS, RB.DRILLMASTER,
                                             location_id=0x02010000),
     locname.SPINDIGSTAR2: SMG2LocationData([regname.SPINDIG, "Power Star Location"],regname.SPINDIG,
-                                            regname.SPINDIG2SQUARE, RB.DRILLMASTER, 
+                                            regname.SPINDIG2SQUARE, RB.DRILLMASTER,
                                             location_id=0x02020000),
     locname.SPINDIGSTAR3: SMG2LocationData([regname.SPINDIG, "Power Star Location"],regname.SPINDIG,
-                                            regname.SPINDIG3BOSS, RB.DRILLMASTER, 
+                                            regname.SPINDIG3BOSS, RB.DRILLMASTER,
                                             location_id=0x02030000),
 }
 
@@ -79,15 +79,15 @@ SPINDIG_loc: dict[str, SMG2LocationData] = {
 FLUFBLUF_loc: dict[str, SMG2LocationData] = {
     locname.FLUFBLUFSTAR1: SMG2LocationData(["Power Star Location",regname.FLUFFBLUFF],regname.FLUFFBLUFF,
                                             regname.FLUFFBLUFF1TREECLIMB,
-                                            RB.CanMakeCloud | (RB.JumpHeight6 & RB.CanLongJump & RB.HellLogic), 
+                                            RB.CanMakeCloud | (RB.JumpHeight6 & RB.CanLongJump & RB.HellLogic),
                                             location_id=0x03010000),
     locname.FLUFBLUFSTAR2: SMG2LocationData(["Power Star Location",regname.FLUFFBLUFF],regname.FLUFFBLUFF,
                                             regname.FLUFFBLUFF2LANDING, CanReachRegion(regname.FLUFFBLUFF2CLIFF)
-                                            & (RB.CanAirSpin | RB.MediumLogic), 
+                                            & (RB.CanAirSpin | RB.MediumLogic),
                                             location_id=0x03020000),
     locname.FLUFBLUFSTAR3: SMG2LocationData(["Power Star Location",regname.FLUFFBLUFF],regname.FLUFFBLUFF,
                                             regname.FLUFFBLUFF3TOWER, RB.CanMakeCloud
-                                            | (RB.CloudMario & RB.HardLogic), 
+                                            | (RB.CloudMario & RB.HardLogic),
                                             location_id=0x03030000)
 }
 
@@ -95,31 +95,31 @@ FLUFBLUF_loc: dict[str, SMG2LocationData] = {
 FLIPSWAP_loc: dict[str, SMG2LocationData] = {
     locname.FLIPSWAPSTAR1: SMG2LocationData(["Power Star Location",regname.FLIPSWAP],regname.FLIPSWAP,
                                             regname.FLIPSWAP1STAR,
-                                            (RB.CanAirSpin | RB.CanLongJump | RB.HardLogic), 
+                                            (RB.CanAirSpin | RB.CanLongJump | RB.HardLogic),
                                             location_id=0x04010000),
     locname.FLIPSWAPSTAR2: SMG2LocationData(["Power Star Location",regname.FLIPSWAP],regname.FLIPSWAP,
                                             regname.FLIPSWAP2STAR,
-                                            RB.CanAirSpin | RB.HardLogic, 
+                                            RB.CanAirSpin | RB.HardLogic,
                                             location_id=0x04020000),
 }
 
 # Rightside Down Stars
 RIGHTDOWN_loc: dict[str, SMG2LocationData] = {
     locname.RIGHTDOWNSTAR1: SMG2LocationData(["Power Star Location",regname.RIGHTDOWN],regname.RIGHTDOWN,
-                                             regname.RIGHTDOWNFINAL, 
+                                             regname.RIGHTDOWNFINAL,
                                             location_id=0x05010000),
     locname.RIGHTDOWNSTAR2: SMG2LocationData(["Power Star Location",regname.RIGHTDOWN],regname.RIGHTDOWN,
-                                             regname.RIGHTDOWNBREAKER, RB.FireMario, 
+                                             regname.RIGHTDOWNBREAKER, RB.FireMario,
                                             location_id=0x05020000),
 }
 
 # Bowser Jr.s Firey Flotilla Stars
 FIREFLOT_loc: dict[str, SMG2LocationData] = {
 locname.FIREFLOTSTAR1:  SMG2LocationData(["Power Star Location", regname.BOWJR1], regname.BOWJR1,
-                                         regname.FIREFLOT1BOSS, 
+                                         regname.FIREFLOT1BOSS,
                                          location_id=0x06010000),
 locname.FIREFLOTSTAR2:  SMG2LocationData(["Power Star Location", regname.BOWJR1], regname.BOWJR1,
-                                         regname.FIREFLOT2BOSS, 
+                                         regname.FIREFLOT2BOSS,
                                          location_id=0x06020000),
 }
 
@@ -127,86 +127,86 @@ locname.FIREFLOTSTAR2:  SMG2LocationData(["Power Star Location", regname.BOWJR1]
 # Puzzle Plank Stars
 PUZZPLANK_loc: dict[str, SMG2LocationData] = {
     locname.PUZZPLANKSTAR1:  SMG2LocationData(["Power Star Location", regname.PUZZPLAN], regname.PUZZPLAN,
-                                              regname.PUZZPLAN1MANDIB, RB.CanPound, 
+                                              regname.PUZZPLAN1MANDIB, RB.CanPound,
                                               location_id=0x07010000),
     locname.PUZZPLANKSTAR2:  SMG2LocationData(["Power Star Location", regname.PUZZPLAN], regname.PUZZPLAN,
-                                              regname.PUZZPLAN2COINRO, 
+                                              regname.PUZZPLAN2COINRO,
                                               location_id=0x07020000),
     locname.PUZZPLANKSTAR3:  SMG2LocationData(["Power Star Location", regname.PUZZPLAN], regname.PUZZPLAN,
-                                              regname.PUZZPLAN3BUGABO, RB.CanPound & (RB.CanMakeCloud | RB.HardLogic), 
+                                              regname.PUZZPLAN3BUGABO, RB.CanPound & (RB.CanMakeCloud | RB.HardLogic),
                                               location_id=0x07030000),
 }
 
 # Hightail Falls Stars
 HIGHFALL_loc: dict[str, SMG2LocationData] = {
     locname.HIGHFALLSTAR1:  SMG2LocationData(["Power Star Location", regname.HIGHTAIL], regname.HIGHTAIL,
-                                              regname.HIGHTAIL1DASHWAL2, 
+                                              regname.HIGHTAIL1DASHWAL2,
                                               location_id=0x08010000),
     locname.HIGHFALLSTAR2:  SMG2LocationData(["Power Star Location", regname.HIGHTAIL], regname.HIGHTAIL,
-                                              regname.HIGHTAIL2DASHWAL2, 
+                                              regname.HIGHTAIL2DASHWAL2,
                                               location_id=0x08020000),
     locname.HIGHFALLSTAR3:  SMG2LocationData(["Power Star Location", regname.HIGHTAIL], regname.HIGHTAIL,
-                                              regname.HIGHTAIL3SILVERS, 
+                                              regname.HIGHTAIL3SILVERS,
                                               location_id=0x08030000),
 }
 
 # Boulder Bowl Stars
 ROCKBOWL_loc: dict[str, SMG2LocationData] = {
     locname.ROCKBOWLSTAR1:  SMG2LocationData(["Power Star Location", regname.BOULBOWL], regname.BOULBOWL,
-                                             regname.BOULBOWL1BOSS, RB.ROCKNROLLIN, 
+                                             regname.BOULBOWL1BOSS, RB.ROCKNROLLIN,
                                               location_id=0x09010000),
     locname.ROCKBOWLSTAR2:  SMG2LocationData(["Power Star Location", regname.BOULBOWL], regname.BOULBOWL,
-                                             regname.BOULBOWL2CAGEPLA, RB.ROCKNROLLIN, 
+                                             regname.BOULBOWL2CAGEPLA, RB.ROCKNROLLIN,
                                               location_id=0x09020000),
     locname.ROCKBOWLSTAR3:  SMG2LocationData(["Power Star Location", regname.BOULBOWL], regname.BOULBOWL,
                                              regname.BOULBOWL1BOULDER, (RB.ROCKNROLLIN
                                                                         & CanReachLocation(locname.CHOMPWORKSTAR1,
                                                                                            parent_region_name=regname.CHOMWORK1LAVA)
                                                                         & CanReachLocation(locname.ROCKBOWLSTAR1)
-                                                                        & RB.MailtoadOpen), 
+                                                                        & RB.MailtoadOpen),
                                               location_id=0x09030000),
 }
 
 # Cosmic Cove Stars
 COSCCOVE_loc: dict[str, SMG2LocationData] = {
     locname.COSCCOVESTAR1:  SMG2LocationData(["Power Star Location", regname.COSMICO], regname.COSMICO,
-                                             regname.COSMIC1WATERFA, 
+                                             regname.COSMIC1WATERFA,
                                               location_id=0x0A010000),
     locname.COSCCOVESTAR2:  SMG2LocationData(["Power Star Location", regname.COSMICO], regname.COSMICO,
-                                             regname.COSMIC2WATERPL2, RB.CanSwim, 
+                                             regname.COSMIC2WATERPL2, RB.CanSwim,
                                               location_id=0x0A020000),
     locname.COSCCOVESTAR3:  SMG2LocationData(["Power Star Location", regname.COSMICO], regname.COSMICO,
-                                             regname.COSMIC3WATER, RB.CanPound | (RB.CanStarbitShoot & RB.HardLogic), 
+                                             regname.COSMIC3WATER, RB.CanPound | (RB.CanStarbitShoot & RB.HardLogic),
                                               location_id=0x0A030000),
 }
 
 # Wild Glide Stars
 WILDGLIDE_loc: dict[str, SMG2LocationData] = {
     locname.WILDGLIDESTAR1: SMG2LocationData(["Power Star Location", regname.WILDGLIDE], regname.WILDGLIDE,
-                                             regname.WILDGLIDE1COURSE, 
+                                             regname.WILDGLIDE1COURSE,
                                               location_id=0x0B010000),
     locname.WILDGLIDESTAR2: SMG2LocationData(["Power Star Location", regname.WILDGLIDE], regname.WILDGLIDE,
-                                             regname.WILDGLIDE2COURSE, 
+                                             regname.WILDGLIDE2COURSE,
                                               location_id=0x0B020000),
 }
 
 # Honeybloom Stars
 BEEBLOOM_loc: dict[str, SMG2LocationData] = {
     locname.BEEBLOOMSTAR1: SMG2LocationData(["Power Star Location", regname.HONEYBLOOM], regname.HONEYBLOOM,
-                                            regname.HONEYBLOOM1HONELOG, RB.BeeFlight, 
+                                            regname.HONEYBLOOM1HONELOG, RB.BeeFlight,
                                               location_id=0x0C010000),
     locname.BEEBLOOMSTAR2: SMG2LocationData(["Power Star Location", regname.HONEYBLOOM], regname.HONEYBLOOM,
-                                            regname.HONEYBLOOM1SECRET, 
+                                            regname.HONEYBLOOM1SECRET,
                                               location_id=0x0C020000),
 }
 
 # Bowser's Lava Lair Stars
 LAVALAIR_loc: dict[str, SMG2LocationData] = {
     locname.LAVALAIRSTAR1: SMG2LocationData(["Power Star Location", regname.BOWSER1], regname.BOWSER1,
-                                            regname.LAVALAIR1BOSSPLA, RB.CanPound, 
+                                            regname.LAVALAIR1BOSSPLA, RB.CanPound,
                                               location_id=0x0D010000),
     locname.LAVALAIRSTAR2: SMG2LocationData(["Power Star Location", regname.BOWSER1], regname.BOWSER1,
-                                            regname.LAVALAIR2LAVAPLA2S, 
+                                            regname.LAVALAIR2LAVAPLA2S,
                                               location_id=0x0D020000),
 }
 
@@ -214,82 +214,82 @@ LAVALAIR_loc: dict[str, SMG2LocationData] = {
 # Tall Trunk Stars
 TALLTREE_loc: dict[str, SMG2LocationData] = {
     locname.TALLTREESTAR1: SMG2LocationData(["Power Star Location", regname.TALLTRUNK], regname.TALLTRUNK,
-                                            regname.TALLTRUNK1WOODCIRCLE, RB.CanDinoBlimp, 
+                                            regname.TALLTRUNK1WOODCIRCLE, RB.CanDinoBlimp,
                                               location_id=0x0E010000),
     locname.TALLTREESTAR2: SMG2LocationData(["Power Star Location", regname.TALLTRUNK], regname.TALLTRUNK,
-                                            regname.TALLTRUNK2SLIDEND, 
+                                            regname.TALLTRUNK2SLIDEND,
                                               location_id=0x0E020000),
     locname.TALLTREESTAR3: SMG2LocationData(["Power Star Location", regname.TALLTRUNK], regname.TALLTRUNK,
-                                            regname.TALLTRUNK3PCOINEND, 
+                                            regname.TALLTRUNK3PCOINEND,
                                               location_id=0x0E030000),
 }
 
 # Cloudy Court Stars
 CLOUDCOURT_loc: dict[str, SMG2LocationData] = {
     locname.CLOUDCOURTSTAR1: SMG2LocationData(["Power Star Location", regname.CLOUCOUR], regname.CLOUCOUR,
-                                              regname.CLOUCOUR1CASTLE, RB.CanMakeCloud, 
+                                              regname.CLOUCOUR1CASTLE, RB.CanMakeCloud,
                                               location_id=0x0F010000),
     locname.CLOUDCOURTSTAR2: SMG2LocationData(["Power Star Location", regname.CLOUCOUR], regname.CLOUCOUR,
-                                              regname.CLOUCOUR2FINAL, 
+                                              regname.CLOUCOUR2FINAL,
                                               location_id=0x0F020000),
     locname.CLOUDCOURTSTAR3: SMG2LocationData(["Power Star Location", regname.CLOUCOUR], regname.CLOUCOUR,
-                                              regname.CLOUCOUR3PCOINS, RB.CloudMario, 
+                                              regname.CLOUCOUR3PCOINS, RB.CloudMario,
                                               location_id=0x0F030000),
 }
 
 # Haunty Halls Stars
 HAUNTHALL_loc: dict[str, SMG2LocationData] = {
     locname.HAUNTHALLSTAR1: SMG2LocationData(["Power Star Location", regname.HAUNHALL], regname.HAUNHALL,
-                                             regname.HAUNHALL1BULBBER, RB.CanDinoGlow, 
+                                             regname.HAUNHALL1BULBBER, RB.CanDinoGlow,
                                               location_id=0x10010000),
     locname.HAUNTHALLSTAR2: SMG2LocationData(["Power Star Location", regname.HAUNHALL], regname.HAUNHALL,
-                                             regname.HAUNHALL2CREEPYH, 
+                                             regname.HAUNHALL2CREEPYH,
                                               location_id=0x10020000),
     locname.HAUNTHALLSTAR3: SMG2LocationData(["Power Star Location", regname.HAUNHALL], regname.HAUNHALL,
-                                             regname.HAUNHALL3CREEPYH, 
+                                             regname.HAUNHALL3CREEPYH,
                                               location_id=0x10030000),
 }
 
 # Freezy Flake Stars
 SNOWFLAKE_loc: dict[str, SMG2LocationData] = {
     locname.SNOWFLAKESTAR1: SMG2LocationData(["Power Star Location", regname.FREEFLAKE], regname.FREEFLAKE,
-                                             regname.FREEFLAK1LAVASNO, RB.FireMario, 
+                                             regname.FREEFLAK1LAVASNO, RB.FireMario,
                                               location_id=0x11010000),
     locname.SNOWFLAKESTAR2: SMG2LocationData(["Power Star Location", regname.FREEFLAKE], regname.FREEFLAKE,
-                                             regname.FREEFLAK2SORBETT, 
+                                             regname.FREEFLAK2SORBETT,
                                               location_id=0x11020000),
     locname.SNOWFLAKESTAR3: SMG2LocationData(["Power Star Location", regname.FREEFLAKE], regname.FREEFLAKE,
-                                             regname.FREEFLAK3CHIMP, 
+                                             regname.FREEFLAK3CHIMP,
                                               location_id=0x11030000),
 }
 
 # Rolling Masterpiece Stars
 ROLLMAST_loc: dict[str, SMG2LocationData] = {
     locname.ROLLMASTERSTAR1: SMG2LocationData(["Power Star Location", regname.ROLLMAST], regname.ROLLMAST,
-                                              regname.ROLLMAST1SILVERC, RB.CanClimbPole, 
+                                              regname.ROLLMAST1SILVERC, RB.CanClimbPole,
                                               location_id=0x12010000),
     locname.ROLLMASTERSTAR2: SMG2LocationData(["Power Star Location", regname.ROLLMAST], regname.ROLLMAST,
-                                              regname.ROLLMAST2SILVERC, RB.CanClimbPole, 
+                                              regname.ROLLMAST2SILVERC, RB.CanClimbPole,
                                               location_id=0x12020000),
 }
 
 # Beat Block Stars
 BEATBLOCK_loc: dict[str, SMG2LocationData] = {
     locname.BEATBLOCKSTAR1: SMG2LocationData(["Power Star Location", regname.BEATBLOCK], regname.BEATBLOCK,
-                                             regname.BEATBLOK1, 
+                                             regname.BEATBLOK1,
                                               location_id=0x13010000),
     locname.BEATBLOCKSTAR2: SMG2LocationData(["Power Star Location", regname.BEATBLOCK], regname.BEATBLOCK,
-                                             regname.BEATBLOK2, 
+                                             regname.BEATBLOK2,
                                               location_id=0x13020000),
 }
 
 # Bowser Jr.'s Fearsome Fleet Stars
 FEARFLET_loc: dict[str, SMG2LocationData] = {
     locname.FEARFLETSTAR1: SMG2LocationData(["Power Star Location", regname.BOWJR2], regname.BOWJR2,
-                                            regname.FEARFLET1MEGAHAM, RB.CanRideDino, 
+                                            regname.FEARFLET1MEGAHAM, RB.CanRideDino,
                                               location_id=0x14010000),
     locname.FEARFLETSTAR2: SMG2LocationData(["Power Star Location", regname.BOWJR2], regname.BOWJR2,
-                                            regname.FEARFLET2MEGAHAM, RB.CanRideDino, 
+                                            regname.FEARFLET2MEGAHAM, RB.CanRideDino,
                                               location_id=0x14020000),
 }
 
@@ -297,27 +297,27 @@ FEARFLET_loc: dict[str, SMG2LocationData] = {
 # Supermassive Stars
 SUPMASS_loc: dict[str, SMG2LocationData] = {
     locname.SUPERMASSSTAR1: SMG2LocationData(["Power Star Location", regname.SUPMASS], regname.SUPMASS,
-                                             regname.SUPMASS1WIGGLERS, RB.CanClimbPole, 
+                                             regname.SUPMASS1WIGGLERS, RB.CanClimbPole,
                                               location_id=0x15010000),
     locname.SUPERMASSSTAR2: SMG2LocationData(["Power Star Location", regname.SUPMASS], regname.SUPMASS,
                                              regname.SUPMASS2WIGGLERS, RB.CanClimbPole
-                                             & (RB.CanLongJump | RB.HardLogic), 
+                                             & (RB.CanLongJump | RB.HardLogic),
                                               location_id=0x15020000),
     locname.SUPERMASSSTAR3: SMG2LocationData(["Power Star Location", regname.SUPMASS], regname.SUPMASS,
-                                             regname.SUPMASS1GARDEN, 
+                                             regname.SUPMASS1GARDEN,
                                               location_id=0x15030000),
 }
 
 # Flipsville Stars
 FLIPVILL_loc: dict[str, SMG2LocationData] = {
     locname.FLIPVILLESTAR1: SMG2LocationData(["Power Star Location", regname.FLIPVILL], regname.FLIPVILL,
-                                             regname.FLIPVILL1STAR, 
+                                             regname.FLIPVILL1STAR,
                                               location_id=0x16010000),
     locname.FLIPVILLESTAR2: SMG2LocationData(["Power Star Location", regname.FLIPVILL], regname.FLIPVILL,
-                                             regname.FLIPVILL2GRAVITYMAIN, RB.DRILLMASTER, 
+                                             regname.FLIPVILL2GRAVITYMAIN, RB.DRILLMASTER,
                                               location_id=0x16020000),
     locname.FLIPVILLESTAR3: SMG2LocationData(["Power Star Location", regname.FLIPVILL], regname.FLIPVILL,
-                                             regname.FLIPVILL3GRAVITY, RB.DRILLMASTER & (RB.CanWallJump | RB.MediumLogic), 
+                                             regname.FLIPVILL3GRAVITY, RB.DRILLMASTER & (RB.CanWallJump | RB.MediumLogic),
                                               location_id=0x16030000),
 }
 
@@ -325,41 +325,41 @@ FLIPVILL_loc: dict[str, SMG2LocationData] = {
 STARBEACH_loc: dict[str, SMG2LocationData] = {
     locname.STARBEACHSTAR1: SMG2LocationData(["Power Star Location", regname.STARBEACH], regname.STARBEACH,
                                              regname.STARBEACH1MAIN,
-                                             (RB.CanDinoSwing & RB.CanDinoBlimp) | RB.CanInfiniteFlutter, 
+                                             (RB.CanDinoSwing & RB.CanDinoBlimp) | RB.CanInfiniteFlutter,
                                               location_id=0x17010000),
     locname.STARBEACHSTAR2: SMG2LocationData(["Power Star Location", regname.STARBEACH], regname.STARBEACH,
                                              regname.STARBEACH2MAIN, ((RB.CanMakeCloud | (RB.CloudMario & RB.CanBackOrSideflip
                                                                                          & RB.CanWallJump & RB.MediumLogic))
                                              & RB.CanSwim & RB.CanPound)
                                              | (RB.CanWallSpin & RB.HardLogic & (RB.JumpHeight5 | RB.CloudMario
-                                                                                 | (RB.JumpHeight4 & RB.CanPound & RB.HellLogic))), 
+                                                                                 | (RB.JumpHeight4 & RB.CanPound & RB.HellLogic))),
                                               location_id=0x17020000),
     locname.STARBEACHSTAR3: SMG2LocationData(["Power Star Location", regname.STARBEACH], regname.STARBEACH,
-                                             regname.STARBEACH3MAIN, RB.CanDinoRun, 
+                                             regname.STARBEACH3MAIN, RB.CanDinoRun,
                                               location_id=0x17030000),
 }
 
 # Chompworks Stars
 CHOMWORK_loc: dict[str, SMG2LocationData] = {
     locname.CHOMPWORKSTAR1: SMG2LocationData(["Power Star Location", regname.CHOMWORK], regname.CHOMWORK,
-                                             regname.CHOMWORK1LAVA, RB.CanPound, 
+                                             regname.CHOMWORK1LAVA, RB.CanPound,
                                               location_id=0x18010000),
     locname.CHOMPWORKSTAR2: SMG2LocationData(["Power Star Location", regname.CHOMWORK], regname.CHOMWORK,
                                              regname.CHOMWORK2TOWER, RB.SPRONGIN
-                                             | (RB.HardLogic & RB.CanWallSpin & RB.CanBackOrSideflip), 
+                                             | (RB.HardLogic & RB.CanWallSpin & RB.CanBackOrSideflip),
                                               location_id=0x18020000),
     locname.CHOMPWORKSTAR3: SMG2LocationData(["Power Star Location", regname.CHOMWORK], regname.CHOMWORK,
-                                             regname.CHOMWORK3LAVA, RB.CanPound, 
+                                             regname.CHOMWORK3LAVA, RB.CanPound,
                                               location_id=0x18030000),
 }
 
 # Sweet Mystery Stars
 SWEETMYS_loc: dict[str, SMG2LocationData] = {
     locname.SWEETMYSTSTAR1: SMG2LocationData(["Power Star Location", regname.SWEETMYS], regname.SWEETMYS,
-                                             regname.SWEETMYS1CAKE, RB.CanDinoGlow, 
+                                             regname.SWEETMYS1CAKE, RB.CanDinoGlow,
                                               location_id=0x19010000),
     locname.SWEETMYSTSTAR2: SMG2LocationData(["Power Star Location", regname.SWEETMYS], regname.SWEETMYS,
-                                             regname.SWEETMYS2END, RB.CanDinoGlow, 
+                                             regname.SWEETMYS2END, RB.CanDinoGlow,
                                               location_id=0x19020000),
 }
 
@@ -367,24 +367,24 @@ SWEETMYS_loc: dict[str, SMG2LocationData] = {
 HONEYHOP_loc: dict[str, SMG2LocationData] = {
     locname.HONEYHOPSTAR1: SMG2LocationData(["Power Star Location", regname.HONEYHOP], regname.HONEYHOP,
                                             regname.HONEYHOP1QBTOP,
-                                            RB.JumpHeight5 | (RB.HardLogic & RB.JumpHeight5 & RB.CanWallJump), 
+                                            RB.JumpHeight5 | (RB.HardLogic & RB.JumpHeight5 & RB.CanWallJump),
                                               location_id=0x1A010000),
     locname.HONEYHOPSTAR2: SMG2LocationData(["Power Star Location", regname.HONEYHOP], regname.HONEYHOP,
                                             regname.HONEYHOP1QBBASE,
                                             (CanReachRegion(regname.HONEYHOP2QBBUBBLE)
                                              & CanReachRegion(regname.HONEYHOP2QBTOP)
-                                             & (RB.CanAirSpin | RB.HardLogic) & (RB.CanLongJump | RB.MediumLogic)), 
+                                             & (RB.CanAirSpin | RB.HardLogic) & (RB.CanLongJump | RB.MediumLogic)),
                                               location_id=0x1A020000),
 }
 
 # Bowser's Gravity Gauntlet Stars
 GRAVGAUN_loc: dict[str, SMG2LocationData] = {
     locname.GRAVGAUNSTAR1: SMG2LocationData(["Power Star Location", regname.BOWSER2], regname.BOWSER2,
-                                            regname.GRAVGAUN1BOSSARE, RB.CanPound, 
+                                            regname.GRAVGAUN1BOSSARE, RB.CanPound,
                                               location_id=0x1B010000),
     locname.GRAVGAUNSTAR2: SMG2LocationData(["Power Star Location", regname.BOWSER2], regname.BOWSER2,
                                             regname.GRAVGAUN2WHOMPWA, (RB.CanBackOrSideflip & (RB.CanWallJump | RB.CanAirSpin))
-                                            | RB.CanWallSpin | RB.MediumLogic, 
+                                            | RB.CanWallSpin | RB.MediumLogic,
                                               location_id=0x1B020000),
 }
 
@@ -392,87 +392,87 @@ GRAVGAUN_loc: dict[str, SMG2LocationData] = {
 # Space Storm Stars
 SPACSTOR_loc: dict[str, SMG2LocationData] = {
     locname.SPACESTORMSTAR1: SMG2LocationData(["Power Star Location", regname.SPACSTOR], regname.SPACSTOR,
-                                              regname.SPACSTOR1PULLPATH, 
+                                              regname.SPACSTOR1PULLPATH,
                                               location_id=0x1C010000),
     locname.SPACESTORMSTAR2: SMG2LocationData(["Power Star Location", regname.SPACSTOR], regname.SPACSTOR,
                                               regname.SPACSTOR2TOPTOWER, (RB.CanPound | RB.HardLogic)
                                               & (RB.CanGrabLedge | RB.NarrowJumpHeight3)
-                                              & (RB.CanPound | RB.HardLogic | RB.CanAirSpin | (RB.CanBackflip & RB.MediumLogic)), 
+                                              & (RB.CanPound | RB.HardLogic | RB.CanAirSpin | (RB.CanBackflip & RB.MediumLogic)),
                                               location_id=0x1C020000),
     locname.SPACESTORMSTAR3: SMG2LocationData(["Power Star Location", regname.SPACSTOR], regname.SPACSTOR,
                                               regname.SPACSTOR1TOPMAN, (CanReachLocation(locname.BOOMOONSTAR1,
                                                                                          parent_region_name=regname.BOOMOON1POPUP)
                                                                         & CanReachLocation(locname.SPACESTORMSTAR2)
-                                                                        & RB.MailtoadOpen), 
+                                                                        & RB.MailtoadOpen),
                                               location_id=0x1C030000),
 }
 
 # Slipsand Stars
 SLIPSAND_loc: dict[str, SMG2LocationData] = {
     locname.SLIPSANDSTAR1: SMG2LocationData(["Power Star Location", regname.SLIPSAND], regname.SLIPSAND,
-                                            regname.SLIPSAND1BOSS, RB.FireMario, 
+                                            regname.SLIPSAND1BOSS, RB.FireMario,
                                               location_id=0x1D010000),
     locname.SLIPSANDSTAR2: SMG2LocationData(["Power Star Location", regname.SLIPSAND], regname.SLIPSAND,
-                                            regname.SLIPSAND2BIRD, 
+                                            regname.SLIPSAND2BIRD,
                                               location_id=0x1D020000),
     locname.SLIPSANDSTAR3: SMG2LocationData(["Power Star Location", regname.SLIPSAND], regname.SLIPSAND,
-                                            regname.SLIPSAND3BOSS, RB.FireMario, 
+                                            regname.SLIPSAND3BOSS, RB.FireMario,
                                               location_id=0x1D030000),
 }
 
 # Shiverburn Stars
 COLDFIRE_loc: dict[str, SMG2LocationData] = {
     locname.COLDFIRESTAR1: SMG2LocationData(["Power Star Location", regname.SHIVBURN], regname.SHIVBURN,
-                                            regname.SHIVBURN1BOSS, 
+                                            regname.SHIVBURN1BOSS,
                                               location_id=0x1E010000),
     locname.COLDFIRESTAR2: SMG2LocationData(["Power Star Location", regname.SHIVBURN], regname.SHIVBURN,
-                                            regname.SHIVBURN2ROMP, RB.SUPAPOWA | RB.HellLogic, 
+                                            regname.SHIVBURN2ROMP, RB.SUPAPOWA | RB.HellLogic,
                                               location_id=0x1E020000),
     locname.COLDFIRESTAR3: SMG2LocationData(["Power Star Location", regname.SHIVBURN], regname.SHIVBURN,
-                                            regname.SHIVBURN3CHIMP, 
+                                            regname.SHIVBURN3CHIMP,
                                               location_id=0x1E030000),
 }
 
 # Boo Moon Stars
 BOOMOON_loc: dict[str, SMG2LocationData] = {
     locname.BOOMOONSTAR1: SMG2LocationData(["Power Star Location", regname.BOOMOON], regname.BOOMOON,
-                                           regname.BOOMOON1POPUP, RB.CanPound, 
+                                           regname.BOOMOON1POPUP, RB.CanPound,
                                               location_id=0x1F010000),
     locname.BOOMOONSTAR2: SMG2LocationData(["Power Star Location", regname.BOOMOON], regname.BOOMOON,
-                                           regname.BOOMOON2TOWER, RB.BooMario, 
+                                           regname.BOOMOON2TOWER, RB.BooMario,
                                               location_id=0x1F020000),
     locname.BOOMOONSTAR3: SMG2LocationData(["Power Star Location", regname.BOOMOON], regname.BOOMOON,
-                                           regname.BOOMOON1POISON, 
+                                           regname.BOOMOON1POISON,
                                               location_id=0x1F030000),
 }
 
 # Upside Dizzy Stars
 UPDIZZY_loc: dict[str, SMG2LocationData] = {
     locname.UPDIZZYSTAR1: SMG2LocationData(["Power Star Location", regname.UPDOWN], regname.UPDOWN,
-                                           regname.UPDOWNGRAV, 
+                                           regname.UPDOWNGRAV,
                                            location_id=0x20010000),
     locname.UPDIZZYSTAR2: SMG2LocationData(["Power Star Location", regname.UPDOWN], regname.UPDOWN,
-                                           regname.UPDOWNBREAKER, RB.FireMario, 
+                                           regname.UPDOWNBREAKER, RB.FireMario,
                                            location_id=0x20020000),
 }
 
 # Fleet Glide Stars
 FLETGLIDE_loc: dict[str, SMG2LocationData] = {
     locname.FLEETFLYSTAR1: SMG2LocationData(["Power Star Location", regname.FLEETGLIDE], regname.FLEETGLIDE,
-                                            regname.FLEETGLIDE1COURSE, RB.CanRideBird, 
+                                            regname.FLEETGLIDE1COURSE, RB.CanRideBird,
                                            location_id=0x21010000),
     locname.FLEETFLYSTAR2: SMG2LocationData(["Power Star Location", regname.FLEETGLIDE], regname.FLEETGLIDE,
-                                            regname.FLEETGLIDE2COURSE, RB.CanRideBird, 
+                                            regname.FLEETGLIDE2COURSE, RB.CanRideBird,
                                            location_id=0x21020000),
 }
 
 # Bowser Jr.'s Boom Bunker Stars
 BOOMBUNK_loc: dict[str, SMG2LocationData] = {
     locname.BOOMBUNKSTAR1: SMG2LocationData(["Power Star Location", regname.BOWJR3], regname.BOWJR3,
-                                            regname.BOOMBUNK1BOSS, RB.CanMakeCloud, 
+                                            regname.BOOMBUNK1BOSS, RB.CanMakeCloud,
                                            location_id=0x22010000),
     locname.BOOMBUNKSTAR2: SMG2LocationData(["Power Star Location", regname.BOWJR3], regname.BOWJR3,
-                                            regname.BOOMBUNK2BOSS, RB.CanMakeCloud, 
+                                            regname.BOOMBUNK2BOSS, RB.CanMakeCloud,
                                            location_id=0x22020000),
 }
 
@@ -480,13 +480,13 @@ BOOMBUNK_loc: dict[str, SMG2LocationData] = {
 # Melty Monster Stars
 MELTMONS_loc: dict[str, SMG2LocationData] = {
     locname.MELTMONSSTAR1: SMG2LocationData(["Power Star Location", regname.MELTY], regname.MELTY,
-                                            regname.MELTY1MAGMAW, 
+                                            regname.MELTY1MAGMAW,
                                            location_id=0x23010000),
     locname.MELTMONSSTAR2: SMG2LocationData(["Power Star Location", regname.MELTY], regname.MELTY,
-                                            regname.MELTY2BOWLING, RB.ROCKNROLLIN, 
+                                            regname.MELTY2BOWLING, RB.ROCKNROLLIN,
                                            location_id=0x23020000),
     locname.MELTMONSSTAR3: SMG2LocationData(["Power Star Location", regname.MELTY], regname.MELTY,
-                                            regname.MELTY3CHIMP, RB.ROCKNROLLIN & RB.HasChimpBowl, 
+                                            regname.MELTY3CHIMP, RB.ROCKNROLLIN & RB.HasChimpBowl,
                                            location_id=0x23030000),
 }
 
@@ -494,70 +494,70 @@ MELTMONS_loc: dict[str, SMG2LocationData] = {
 CLOCKRUIN_loc: dict[str, SMG2LocationData] = {
     locname.CLOCKRUINSTAR1: SMG2LocationData(["Power Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
                                              regname.CLOCKWORK1WHEELST, RB.CanPound & RB.CanWallJump
-                                                                        & (RB.CanAirSpin | RB.HellLogic), 
+                                                                        & (RB.CanAirSpin | RB.HellLogic),
                                            location_id=0x24010000),
     locname.CLOCKRUINSTAR2: SMG2LocationData(["Power Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
-                                             regname.CLOCKWORK2COGS, 
+                                             regname.CLOCKWORK2COGS,
                                            location_id=0x24020000),
     locname.CLOCKRUINSTAR3: SMG2LocationData(["Power Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
-                                             regname.CLOCKWORK3HAMMERTOP, 
+                                             regname.CLOCKWORK3HAMMERTOP,
                                            location_id=0x24030000),
 }
 
 # Throwback Stars
 THROWBACK_loc: dict[str, SMG2LocationData] = {
     locname.THROWBACKSTAR1: SMG2LocationData(["Power Star Location", regname.WHOMPFORT], regname.WHOMPFORT,
-                                             regname.WHOMP1UNDER, RB.CanPound, 
+                                             regname.WHOMP1UNDER, RB.CanPound,
                                            location_id=0x25010000),
     locname.THROWBACKSTAR2: SMG2LocationData(["Power Star Location", regname.WHOMPFORT], regname.WHOMPFORT,
-                                             regname.WHOMP2FORT, RB.CanMakeCloud, 
+                                             regname.WHOMP2FORT, RB.CanMakeCloud,
                                            location_id=0x25020000),
     locname.THROWBACKSTAR3: SMG2LocationData(["Power Star Location", regname.WHOMPFORT], regname.WHOMPFORT,
-                                             regname.WHOMP3FORT, RB.CanMakeCloud, 
+                                             regname.WHOMP3FORT, RB.CanMakeCloud,
                                            location_id=0x25030000),
 }
 
 # Battle Belt Stars
 BATTBELT_loc: dict[str, SMG2LocationData] = {
     locname.BATTBELTSTAR1: SMG2LocationData(["Power Star Location", regname.BATTLEBELT], regname.BATTLEBELT,
-                                            regname.BATTBELT1CHOM, 
+                                            regname.BATTBELT1CHOM,
                                            location_id=0x26010000),
     locname.BATTBELTSTAR2: SMG2LocationData(["Power Star Location", regname.BATTLEBELT], regname.BATTLEBELT,
-                                            regname.BATTBELT2CHOM, 
+                                            regname.BATTBELT2CHOM,
                                            location_id=0x26020000),
     locname.BATTBELTSTAR3: SMG2LocationData(["Power Star Location", regname.BATTLEBELT], regname.BATTLEBELT,
-                                            regname.BATTBELT3BOSS, 
+                                            regname.BATTBELT3BOSS,
                                            location_id=0x26030000),
 }
 
 # Flash Black Stars
 FLASHBLACK_loc: dict[str, SMG2LocationData] = {
     locname.FLASHBLACKSTAR1: SMG2LocationData(["Power Star Location", regname.FLASHBLACK], regname.FLASHBLACK,
-                                              regname.FLASHBLACK1PATH, 
+                                              regname.FLASHBLACK1PATH,
                                            location_id=0x27010000),
     locname.FLASHBLACKSTAR2: SMG2LocationData(["Power Star Location", regname.FLASHBLACK], regname.FLASHBLACK,
-                                              regname.FLASHBLACK2PATH, RB.CanRideDino, 
+                                              regname.FLASHBLACK2PATH, RB.CanRideDino,
                                            location_id=0x27020000),
 }
 
 # Slimy Spring Stars
 SLIMSPRI_loc: dict[str, SMG2LocationData] = {
     locname.SLIMYSPRISTAR1: SMG2LocationData(["Power Star Location", regname.SLIMSPRI], regname.SLIMSPRI,
-                                             regname.SLIMSPRI1CAVE2, RB.CanShell, 
+                                             regname.SLIMSPRI1CAVE2, RB.CanShell,
                                            location_id=0x28010000),
     locname.SLIMYSPRISTAR2: SMG2LocationData(["Power Star Location", regname.SLIMSPRI], regname.SLIMSPRI,
                                              regname.SLIMSPRI2MOUTH1, CanReachRegion(regname.SLIMSPRI2CAVE2)
-                                                                      & RB.CanShell, 
+                                                                      & RB.CanShell,
                                            location_id=0x28020000),
 }
 
 # Bowser's Galaxy Generator Stars
 GALGEN_loc: dict[str, SMG2LocationData] = {
     locname.GALAXYGENSTAR1: SMG2LocationData(["Power Star Location", regname.BOWSER3], regname.BOWSER3,
-                                             regname.GALGEN1BOSS, RB.CanPound, 
+                                             regname.GALGEN1BOSS, RB.CanPound,
                                            location_id=0x29010000),
     locname.GALAXYGENSTAR2: SMG2LocationData(["Power Star Location", regname.BOWSER3], regname.BOWSER3,
-                                             regname.GALGEN2STATUE, 
+                                             regname.GALGEN2STATUE,
                                            location_id=0x29020000),
 }
 
@@ -565,479 +565,479 @@ GALGEN_loc: dict[str, SMG2LocationData] = {
 # Mario Squared Stars
 MARIOSQ_loc: dict[str, SMG2LocationData] = {
     locname.MARIOSQRSTAR1: SMG2LocationData(["Power Star Location", regname.MARIO], regname.MARIO,
-                                            regname.MARIOSQ1RIGHT, 
+                                            regname.MARIOSQ1RIGHT,
                                            location_id=0x2A010000),
     locname.MARIOSQRSTAR2: SMG2LocationData(["Power Star Location", regname.MARIO], regname.MARIO,
-                                            regname.MARIOSQ2LEFT, RB.CanLongJump, 
+                                            regname.MARIOSQ2LEFT, RB.CanLongJump,
                                            location_id=0x2A020000),
 }
 
 # Rolling Coaster Stars
 ROLLSLIDE_loc: dict[str, SMG2LocationData] = {
     locname.ROLLSLIDESTAR1: SMG2LocationData(["Power Star Location", regname.ROLLCOAST], regname.ROLLCOAST,
-                                             regname.ROLLCOAST1, RB.CanBalance, 
+                                             regname.ROLLCOAST1, RB.CanBalance,
                                            location_id=0x2B010000),
     locname.ROLLSLIDESTAR2: SMG2LocationData(["Power Star Location", regname.ROLLCOAST], regname.ROLLCOAST,
-                                             regname.ROLLCOAST2, RB.CanBalance, 
+                                             regname.ROLLCOAST2, RB.CanBalance,
                                            location_id=0x2B020000),
 }
 
 # Twisty Trials Stars
 TWISTTRI_loc: dict[str, SMG2LocationData] = {
     locname.TWISTTRIALSTAR1: SMG2LocationData(["Power Star Location", regname.TWISTTRI], regname.TWISTTRI,
-                                              regname.TWISTY1PLAT4, 
+                                              regname.TWISTY1PLAT4,
                                            location_id=0x2C010000),
     locname.TWISTTRIALSTAR2: SMG2LocationData(["Power Star Location", regname.TWISTTRI], regname.TWISTTRI,
-                                              regname.TWISTY2PLAT4, (RB.CanLongSpin | RB.MediumLogic), 
+                                              regname.TWISTY2PLAT4, (RB.CanLongSpin | RB.MediumLogic),
                                            location_id=0x2C020000),
 }
 
 # Stone Cyclone Stars
 STONECYC_loc: dict[str, SMG2LocationData] = {
     locname.STONECYCLOSTAR1: SMG2LocationData(["Power Star Location", regname.STONECYC], regname.STONECYC,
-                                              regname.STONECYC1, RB.CanPound | RB.MediumLogic, 
+                                              regname.STONECYC1, RB.CanPound | RB.MediumLogic,
                                            location_id=0x2D010000),
     locname.STONECYCLOSTAR2: SMG2LocationData(["Power Star Location", regname.STONECYC], regname.STONECYC,
-                                              regname.STONECYC2, RB.CanLongJump | RB.MediumLogic, 
+                                              regname.STONECYC2, RB.CanLongJump | RB.MediumLogic,
                                            location_id=0x2D020000),
 }
 
 # Boss Blitz Stars
 BOSSBLITZ_loc: dict[str, SMG2LocationData] = {
     locname.BOSSBLITSTAR1: SMG2LocationData(["Power Star Location", regname.BOSSBLITZ], regname.BOSSBLITZ,
-                                            regname.BOSSBLITZ1FIREDIN, 
+                                            regname.BOSSBLITZ1FIREDIN,
                                            location_id=0x2E010000),
     locname.BOSSBLITSTAR2: SMG2LocationData(["Power Star Location", regname.BOSSBLITZ], regname.BOSSBLITZ,
-                                            regname.BOSSBLITZ2FIREDIN, 
+                                            regname.BOSSBLITZ2FIREDIN,
                                            location_id=0x2E020000),
 }
 
 # Flip-Out Stars
 FLIPOUT_loc: dict[str, SMG2LocationData] = {
     locname.FLIPOUTSTAR1: SMG2LocationData(["Power Star Location", regname.FLIPOUT], regname.FLIPOUT,
-                                           regname.FLIPOUT1CLIMB, RB.CanWallSpin, 
+                                           regname.FLIPOUT1CLIMB, RB.CanWallSpin,
                                            location_id=0x2F010000),
     locname.FLIPOUTSTAR2: SMG2LocationData(["Power Star Location", regname.FLIPOUT], regname.FLIPOUT,
-                                           regname.FLIPOUT2CLIMB, RB.CanWallSpin, 
+                                           regname.FLIPOUT2CLIMB, RB.CanWallSpin,
                                            location_id=0x2F020000),
 }
 
 # Grandmaster Stars
 GRANDMASTER_loc: dict[str, SMG2LocationData] = {
     locname.GRANDMASTSTAR1: SMG2LocationData(["Power Star Location", regname.GRANDMASTER], regname.GRANDMASTER,
-                                             regname.GRANDMASTER1BROS2, 
+                                             regname.GRANDMASTER1BROS2,
                                            location_id=0x30010000),
     locname.GRANDMASTSTAR2: SMG2LocationData(["Power Star Location", regname.GRANDMASTER], regname.GRANDMASTER,
-                                             regname.GRANDMASTER2ROSA, 
+                                             regname.GRANDMASTER2ROSA,
                                            location_id=0x30020000),
 }
 
 green_star_locations: dict[str, SMG2LocationData]  = {
     locname.SKYSTASTARG1:       SMG2LocationData(["Green Star Location", regname.SKYOBS], regname.SKYOBS,
-                                                 regname.SKYOBS1GSTAR1, 
+                                                 regname.SKYOBS1GSTAR1,
                                                  location_id=0x00040100),
     locname.SKYSTASTARG2:       SMG2LocationData(["Green Star Location", regname.SKYOBS], regname.SKYOBS,
-                                                 regname.SKYOBS1GREENHILL, 
+                                                 regname.SKYOBS1GREENHILL,
                                                  location_id=0x00050100),
     locname.SKYSTASTARG3:       SMG2LocationData(["Green Star Location", regname.SKYOBS], regname.SKYOBS,
-                                                 regname.SKYOBS2SKYFLEET, 
+                                                 regname.SKYOBS2SKYFLEET,
                                                  location_id=0x00060100),
     locname.YOSHSTARSTARG1:     SMG2LocationData(["Green Star Location", regname.GOODEGG], regname.GOODEGG, 
                                                  regname.GOODEGGGSTAR1,
-                                                 RB.NarrowJumpHeight5 | RB.CanRideDino, 
+                                                 RB.NarrowJumpHeight5 | RB.CanRideDino,
                                                  location_id=0x01040100),
     locname.YOSHSTARSTARG2:     SMG2LocationData(["Green Star Location", regname.GOODEGG], regname.GOODEGG, 
-                                                 regname.GOODEGGGSTAR2, 
+                                                 regname.GOODEGGGSTAR2,
                                                  location_id=0x01050100),
     locname.YOSHSTARSTARG3:     SMG2LocationData(["Green Star Location", regname.GOODEGG], regname.GOODEGG, 
                                                  regname.GOODEGG1FOSSIL,
-                                                 (RB.CanDinoSwing  | RB.CanInfiniteFlutter), 
+                                                 (RB.CanDinoSwing  | RB.CanInfiniteFlutter),
                                                  location_id=0x01060100),
     locname.SPINDIGSTARG1:      SMG2LocationData(["Green Star Location", regname.SPINDIG], regname.SPINDIG,
                                                  regname.SPINDIG1DRILL,
-                                                 RB.NarrowJumpHeight3 | (RB.CanTriple & RB.MediumLogic), 
+                                                 RB.NarrowJumpHeight3 | (RB.CanTriple & RB.MediumLogic),
                                                  location_id=0x02040100),
     locname.SPINDIGSTARG2:      SMG2LocationData(["Green Star Location", regname.SPINDIG], regname.SPINDIG,
                                                  regname.SPINDIG1STEEL,
-                                                 RB.JumpHeight6 | (RB.NarrowJumpHeight5 & RB.MediumLogic), 
+                                                 RB.JumpHeight6 | (RB.NarrowJumpHeight5 & RB.MediumLogic),
                                                  location_id=0x02050100),
     locname.SPINDIGSTARG3:      SMG2LocationData(["Green Star Location", regname.SPINDIG], regname.SPINDIG,
                                                  regname.SPINDIG2DARKIN1,
                                                  (RB.DRILLMASTER & ((RB.CanWallJump & (RB.CanSideflip | RB.CanTriple))
                                                                     | (RB.MediumLogic & RB.CanBackflip & RB.CanWallJump)
-                                                                    | (RB.HardLogic & RB.JumpHeight6))), 
+                                                                    | (RB.HardLogic & RB.JumpHeight6))),
                                                  location_id=0x02060100),
     locname.FLUFBLUFSTARG1:     SMG2LocationData(["Green Star Location", regname.FLUFFBLUFF], regname.FLUFFBLUFF,
                                                  regname.FLUFFBLUFF1LANDING,
-                                                 RB.CanMakeCloud & RB.JumpHeight5, 
+                                                 RB.CanMakeCloud & RB.JumpHeight5,
                                                  location_id=0x03040100),
     locname.FLUFBLUFSTARG2:     SMG2LocationData(["Green Star Location", regname.FLUFFBLUFF], regname.FLUFFBLUFF,
                                                  regname.FLUFFBLUFF1CLIFF1,
-                                                 RB.CanMakeCloud, 
+                                                 RB.CanMakeCloud,
                                                  location_id=0x03050100),
     locname.FLUFBLUFSTARG3:     SMG2LocationData(["Green Star Location", regname.FLUFFBLUFF], regname.FLUFFBLUFF,
                                                  regname.FLUFFBLUFF1TREECLIMB,
-                                                 RB.CanMakeCloud, 
+                                                 RB.CanMakeCloud,
                                                  location_id=0x03060100),
     locname.FLIPSWAPSTARG1:     SMG2LocationData(["Green Star Location", regname.FLIPSWAP], regname.FLIPSWAP,
                                                  regname.FLIPSWAP1ELECF, (RB.JumpHeight6 | (RB.HardLogic & RB.CanAirSpin)
-                                                                          | (RB.MediumLogic & RB.NarrowJumpHeight5)), 
+                                                                          | (RB.MediumLogic & RB.NarrowJumpHeight5)),
                                                  location_id=0x04030100),
     locname.FLIPSWAPSTARG2:     SMG2LocationData(["Green Star Location", regname.FLIPSWAP], regname.FLIPSWAP,
-                                                 regname.FLIPSWAP1CHOMP, (RB.JumpHeight6 | (RB.HardLogic & RB.CanAirSpin)), 
+                                                 regname.FLIPSWAP1CHOMP, (RB.JumpHeight6 | (RB.HardLogic & RB.CanAirSpin)),
                                                  location_id=0x04040100),
     locname.RIGHTDOWNSTARG1:    SMG2LocationData(["Green Star Location", regname.RIGHTDOWN], regname.RIGHTDOWN,
                                                  regname.RIGHTDOWNTOPVIEW,
-                                                 RB.CanAirSpin, 
+                                                 RB.CanAirSpin,
                                                  location_id=0x05030100),
     locname.RIGHTDOWNSTARG2:    SMG2LocationData(["Green Star Location", regname.RIGHTDOWN], regname.RIGHTDOWN,
                                                  regname.RIGHTDOWNFINAL,
-                                                 RB.CanWallSpin, 
+                                                 RB.CanWallSpin,
                                                  location_id=0x05040100),
     locname.FIREFLOTSTARG1:     SMG2LocationData(["Green Star Location", regname.BOWJR1], regname.BOWJR1,
-                                                 regname.FIREFLOT1CASTLE, 
+                                                 regname.FIREFLOT1CASTLE,
                                                  location_id=0x06030100),
     locname.FIREFLOTSTARG2:     SMG2LocationData(["Green Star Location", regname.BOWJR1], regname.BOWJR1,
                                                  regname.FIREFLOT1LAVA,
-                                                 RB.CanLongSpin | RB.MediumLogic, 
+                                                 RB.CanLongSpin | RB.MediumLogic,
                                                  location_id=0x06040100),
     locname.PUZZPLANKSTARG1:    SMG2LocationData(["Green Star Location", regname.PUZZPLAN], regname.PUZZPLAN,
                                                  regname.PUZZPLAN1BLOCK,
-                                                 (RB.CanPound & (RB.CanWallSpin | (RB.MediumLogic & RB.CanAirSpin)) & RB.CanBackOrSideflip), 
+                                                 (RB.CanPound & (RB.CanWallSpin | (RB.MediumLogic & RB.CanAirSpin)) & RB.CanBackOrSideflip),
                                                  location_id=0x07040100),
     locname.PUZZPLANKSTARG2:    SMG2LocationData(["Green Star Location", regname.PUZZPLAN], regname.PUZZPLAN,
                                                  regname.PUZZPLAN1SAWBLA,
                                                  (RB.CanWallSpin | (RB.CanBackflip & RB.CanAirSpin)
-                                                  | (RB.JumpHeight6 & RB.MediumLogic)), 
+                                                  | (RB.JumpHeight6 & RB.MediumLogic)),
                                                  location_id=0x07050100),
     locname.PUZZPLANKSTARG3:    SMG2LocationData(["Green Star Location", regname.PUZZPLAN], regname.PUZZPLAN,
                                                  regname.PUZZPLAN1SAWBLA,
-                                                 RB.CanWallJump | (RB.HellLogic & RB.JumpHeight6), 
+                                                 RB.CanWallJump | (RB.HellLogic & RB.JumpHeight6),
                                                  location_id=0x07060100),
     locname.HIGHFALLSTARG1:     SMG2LocationData(["Green Star Location", regname.HIGHTAIL], regname.HIGHTAIL,
-                                                 regname.HIGHTAILGSTAR1, 
+                                                 regname.HIGHTAILGSTAR1,
                                                  location_id=0x08040100),
     locname.HIGHFALLSTARG2:     SMG2LocationData(["Green Star Location", regname.HIGHTAIL], regname.HIGHTAIL,
-                                                 regname.HIGHTAILGSTAR2, 
+                                                 regname.HIGHTAILGSTAR2,
                                                  location_id=0x08050100),
     locname.HIGHFALLSTARG3:     SMG2LocationData(["Green Star Location", regname.HIGHTAIL], regname.HIGHTAIL,
-                                                 regname.HIGHTAILGSTAR3, 
+                                                 regname.HIGHTAILGSTAR3,
                                                  location_id=0x08060100),
     locname.ROCKBOWLSTARG1:     SMG2LocationData(["Green Star Location", regname.BOULBOWL], regname.BOULBOWL,
-                                                 regname.BOULBOWL1CRYSTAL, RB.CanWallSpin&RB.NarrowJumpHeight5, 
+                                                 regname.BOULBOWL1CRYSTAL, RB.CanWallSpin&RB.NarrowJumpHeight5,
                                                  location_id=0x09040100),
     locname.ROCKBOWLSTARG2:     SMG2LocationData(["Green Star Location", regname.BOULBOWL], regname.BOULBOWL,
                                                  regname.BOULBOWL1CRYSTAL, RB.ROCKNROLLIN
-                                                 | (RB.CanWallSpin & RB.CanLongJump & RB.HardLogic), 
+                                                 | (RB.CanWallSpin & RB.CanLongJump & RB.HardLogic),
                                                  location_id=0x09050100),
     locname.ROCKBOWLSTARG3:     SMG2LocationData(["Green Star Location", regname.BOULBOWL], regname.BOULBOWL,
-                                                 regname.BOULBOWL1FALLING, 
+                                                 regname.BOULBOWL1FALLING,
                                                  location_id=0x09060100),
     locname.COSCCOVESTARG1:     SMG2LocationData(["Green Star Location", regname.COSMICO], regname.COSMICO,
-                                                 regname.COSMIC1WATERFA, 
+                                                 regname.COSMIC1WATERFA,
                                                  location_id=0x0A040100),
     locname.COSCCOVESTARG2:     SMG2LocationData(["Green Star Location", regname.COSMICO], regname.COSMICO,
-                                                 regname.COSMIC2WATERPA, RB.CanSwim, 
+                                                 regname.COSMIC2WATERPA, RB.CanSwim,
                                                  location_id=0x0A050100),
     locname.COSCCOVESTARG3:     SMG2LocationData(["Green Star Location", regname.COSMICO], regname.COSMICO,
                                                  regname.COSMIC2WATERPA,
-                                                 (RB.CanSwim&RB.CanLongSpin), 
+                                                 (RB.CanSwim&RB.CanLongSpin),
                                                  location_id=0x0A060100),
     locname.WILDGLIDESTARG1:    SMG2LocationData(["Green Star Location", regname.WILDGLIDE], regname.WILDGLIDE,
-                                                 regname.WILDGLIDE1COURSE, 
+                                                 regname.WILDGLIDE1COURSE,
                                                  location_id=0x0B030100),
     locname.WILDGLIDESTARG2:    SMG2LocationData(["Green Star Location", regname.WILDGLIDE], regname.WILDGLIDE,
-                                                 regname.WILDGLIDE1COURSE, 
+                                                 regname.WILDGLIDE1COURSE,
                                                  location_id=0x0B040100),
     locname.BEEBLOOMSTARG1:     SMG2LocationData(["Green Star Location", regname.HONEYBLOOM], regname.HONEYBLOOM,
-                                                 regname.HONEYBLOOM1WALL3, 
+                                                 regname.HONEYBLOOM1WALL3,
                                                  location_id=0x0C030100),
     locname.BEEBLOOMSTARG2:     SMG2LocationData(["Green Star Location", regname.HONEYBLOOM], regname.HONEYBLOOM,
-                                                 regname.HONEYBLOOM1WALL3, RB.CanSwing & RB.BeeFlight, 
+                                                 regname.HONEYBLOOM1WALL3, RB.CanSwing & RB.BeeFlight,
                                                  location_id=0x0C040100),
     locname.LAVALAIRSTARG1:     SMG2LocationData(["Green Star Location", regname.BOWSER1], regname.BOWSER1,
-                                                 regname.LAVALAIR1LAVAPLA1W, RB.CanLongSpin | RB.MediumLogic, 
+                                                 regname.LAVALAIR1LAVAPLA1W, RB.CanLongSpin | RB.MediumLogic,
                                                  location_id=0x0D030100),
     locname.LAVALAIRSTARG2:     SMG2LocationData(["Green Star Location", regname.BOWSER1], regname.BOWSER1,
-                                                 regname.LAVALAIR1LAVAPLA2C, 
+                                                 regname.LAVALAIR1LAVAPLA2C,
                                                  location_id=0x0D040100),
     locname.TALLTREESTARG1:     SMG2LocationData(["Green Star Location", regname.TALLTRUNK], regname.TALLTRUNK,
                                                  regname.TALLTRUNK1BIGTREE, (RB.CanDinoBlimp
                                                                              | (RB.CanBackflip & RB.CanWallSpin & RB.HardLogic)
-                                                                             | RB.CanInfiniteFlutter), 
+                                                                             | RB.CanInfiniteFlutter),
                                                  location_id=0x0E040100),
     locname.TALLTREESTARG2:     SMG2LocationData(["Green Star Location", regname.TALLTRUNK], regname.TALLTRUNK,
-                                                 regname.TALLTRUNK1LOG, RB.CanDinoBlimp | (RB.CanRideDino & RB.MediumLogic), 
+                                                 regname.TALLTRUNK1LOG, RB.CanDinoBlimp | (RB.CanRideDino & RB.MediumLogic),
                                                  location_id=0x0E050100),
     locname.TALLTREESTARG3:     SMG2LocationData(["Green Star Location", regname.TALLTRUNK], regname.TALLTRUNK,
-                                                 regname.TALLTRUNK2SLIDE, RB.CanSlide, 
+                                                 regname.TALLTRUNK2SLIDE, RB.CanSlide,
                                                  location_id=0x0E060100),
     locname.CLOUDCOURTSTARG1:   SMG2LocationData(["Green Star Location", regname.CLOUCOUR], regname.CLOUCOUR,
                                                  regname.CLOUCOUR1LANDING, (RB.CanMakeCloud
-                                                                            | (RB.CloudMario & RB.CanBackflip & RB.CanSideflip & RB.HellLogic)), 
+                                                                            | (RB.CloudMario & RB.CanBackflip & RB.CanSideflip & RB.HellLogic)),
                                                  location_id=0x0F040100),
     locname.CLOUDCOURTSTARG2:   SMG2LocationData(["Green Star Location", regname.CLOUCOUR], regname.CLOUCOUR,
-                                                 regname.CLOUCOUR1CYMBAL, RB.CanMakeCloud & (RB.CanLongJump | RB.MediumLogic), 
+                                                 regname.CLOUCOUR1CYMBAL, RB.CanMakeCloud & (RB.CanLongJump | RB.MediumLogic),
                                                  location_id=0x0F050100),
     locname.CLOUDCOURTSTARG3:   SMG2LocationData(["Green Star Location", regname.CLOUCOUR], regname.CLOUCOUR,
                                                  regname.CLOUCOUR1CASTLE,
-                                                 RB.CanMakeCloud, 
+                                                 RB.CanMakeCloud,
                                                  location_id=0x0F060100),
     locname.HAUNTHALLSTARG1:    SMG2LocationData(["Green Star Location",regname.HAUNHALL],regname.HAUNHALL,
-                                                 regname.HAUNHALL1HALLWAY, RB.CanAirSpin, 
+                                                 regname.HAUNHALL1HALLWAY, RB.CanAirSpin,
                                                  location_id=0x10040100),
     locname.HAUNTHALLSTARG2:    SMG2LocationData(["Green Star Location",regname.HAUNHALL],regname.HAUNHALL,
-                                                 regname.HAUNHALL1DISAPPE, RB.JumpHeight5 & RB.CanAirSpin, 
+                                                 regname.HAUNHALL1DISAPPE, RB.JumpHeight5 & RB.CanAirSpin,
                                                  location_id=0x10050100),
     locname.HAUNTHALLSTARG3:    SMG2LocationData(["Green Star Location",regname.HAUNHALL],regname.HAUNHALL,
-                                                 regname.HAUNHALL2CREEPYH, RB.JumpHeight4, 
+                                                 regname.HAUNHALL2CREEPYH, RB.JumpHeight4,
                                                  location_id=0x10060100),
     locname.SNOWFLAKESTARG1:    SMG2LocationData(["Green Star Location", regname.FREEFLAKE], regname.FREEFLAKE,
-                                                 regname.FREEFLAK1SLIDELA, RB.CanSlide, 
+                                                 regname.FREEFLAK1SLIDELA, RB.CanSlide,
                                                  location_id=0x11040100),
     locname.SNOWFLAKESTARG2:    SMG2LocationData(["Green Star Location", regname.FREEFLAKE], regname.FREEFLAKE,
-                                                 regname.FREEFLAK1LAVASNO, 
+                                                 regname.FREEFLAK1LAVASNO,
                                                  location_id=0x11050100),
     locname.SNOWFLAKESTARG3:    SMG2LocationData(["Green Star Location", regname.FREEFLAKE], regname.FREEFLAKE,
-                                                 regname.FREEFLAK2WHITOUT, 
+                                                 regname.FREEFLAK2WHITOUT,
                                                  location_id=0x11060100),
     locname.ROLLMASTERSTARG1:   SMG2LocationData(["Green Star Location", regname.ROLLMAST], regname.ROLLMAST,
-                                                 regname.ROLLMAST1ELEVATO, 
+                                                 regname.ROLLMAST1ELEVATO,
                                                  location_id=0x12030100),
     locname.ROLLMASTERSTARG2:   SMG2LocationData(["Green Star Location", regname.ROLLMAST], regname.ROLLMAST,
-                                                 regname.ROLLMAST1SILVERC, 
+                                                 regname.ROLLMAST1SILVERC,
                                                  location_id=0x12040100),
     locname.BEATBLOCKSTARG1:    SMG2LocationData(["Green Star Location", regname.BEATBLOCK], regname.BEATBLOCK,
                                                  regname.BEATBLOK1, RB.JumpHeight6 | (RB.CanBackflip & RB.CanAirSpin)
-                                                 | (RB.CanAirSpin & RB.CanSideflip & RB.HardLogic), 
+                                                 | (RB.CanAirSpin & RB.CanSideflip & RB.HardLogic),
                                                  location_id=0x13030100),
     locname.BEATBLOCKSTARG2:    SMG2LocationData(["Green Star Location", regname.BEATBLOCK], regname.BEATBLOCK,
                                                  regname.BEATBLOK1, (RB.CanAirSpin & (RB.HardLogic | RB.CanBackOrSideflip
                                                                                       | RB.CanLongJump)
-                                                                     | (RB.CanTriple & RB.MediumLogic)), 
+                                                                     | (RB.CanTriple & RB.MediumLogic)),
                                                  location_id=0x13040100),
     locname.FEARFLETSTARG1:     SMG2LocationData(["Green Star Location", regname.BOWJR2], regname.BOWJR2,
-                                                 regname.FEARFLET1UNDERGR, RB.CanRideDino, 
+                                                 regname.FEARFLET1UNDERGR, RB.CanRideDino,
                                                  location_id=0x14030100),
     locname.FEARFLETSTARG2:     SMG2LocationData(["Green Star Location", regname.BOWJR2], regname.BOWJR2,
-                                                 regname.FEARFLET1AIRSHIP, RB.CanRideDino, 
+                                                 regname.FEARFLET1AIRSHIP, RB.CanRideDino,
                                                  location_id=0x14040100),
     locname.SUPERMASSSTARG1:    SMG2LocationData(["Green Star Location", regname.SUPMASS], regname.SUPMASS,
-                                                 regname.SUPMASS1PIPES, RB.JumpHeight6, 
+                                                 regname.SUPMASS1PIPES, RB.JumpHeight6,
                                                  location_id=0x15040100),
     locname.SUPERMASSSTARG2:    SMG2LocationData(["Green Star Location", regname.SUPMASS], regname.SUPMASS,
-                                                 regname.SUPMASS1GSTAR2, 
+                                                 regname.SUPMASS1GSTAR2,
                                                  location_id=0x15050100),
     locname.SUPERMASSSTARG3:    SMG2LocationData(["Green Star Location", regname.SUPMASS], regname.SUPMASS,
                                                  regname.SUPMASS1KOOPAS,
-                                                 (RB.JumpHeight5 | RB.CanLongJump | RB.MediumLogic), 
+                                                 (RB.JumpHeight5 | RB.CanLongJump | RB.MediumLogic),
                                                  location_id=0x15060100),
     locname.FLIPVILLESTARG1:    SMG2LocationData(["Green Star Location", regname.FLIPVILL], regname.FLIPVILL,
-                                                 regname.FLIPVILL1MAZETOP, 
+                                                 regname.FLIPVILL1MAZETOP,
                                                  location_id=0x16040100),
     locname.FLIPVILLESTARG2:    SMG2LocationData(["Green Star Location", regname.FLIPVILL], regname.FLIPVILL,
-                                                 regname.FLIPVILL1WANWANLANE, RB.CanWallSpin, 
+                                                 regname.FLIPVILL1WANWANLANE, RB.CanWallSpin,
                                                  location_id=0x16050100),
     locname.FLIPVILLESTARG3:    SMG2LocationData(["Green Star Location", regname.FLIPVILL], regname.FLIPVILL,
-                                                 regname.FLIPVILL1LIFTBELOW, RB.CanHomingPound | RB.HardLogic, 
+                                                 regname.FLIPVILL1LIFTBELOW, RB.CanHomingPound | RB.HardLogic,
                                                  location_id=0x16060100),
     locname.STARBEACHSTARG1:    SMG2LocationData(["Green Star Location", regname.STARBEACH], regname.STARBEACH,
                                                  regname.STARBEACH1MAIN, RB.CanDinoBlimp | RB.NarrowJumpHeight5
-                                                 | RB.CanInfiniteFlutter, 
+                                                 | RB.CanInfiniteFlutter,
                                                  location_id=0x17040100),
     locname.STARBEACHSTARG2:    SMG2LocationData(["Green Star Location", regname.STARBEACH], regname.STARBEACH,
-                                                 regname.STARBEACH1MAIN, RB.CanDinoRun | (RB.CanRideDino & RB.MediumLogic), 
+                                                 regname.STARBEACH1MAIN, RB.CanDinoRun | (RB.CanRideDino & RB.MediumLogic),
                                                  location_id=0x17050100),
     locname.STARBEACHSTARG3:    SMG2LocationData(["Green Star Location", regname.STARBEACH], regname.STARBEACH,
                                                  regname.STARBEACH2MAIN, RB.CanMakeCloud & RB.CanBackOrSideflip
-                                                 & ((RB.CanSwim & RB.CanPound) | (RB.CanWallSpin & RB.HellLogic)), 
+                                                 & ((RB.CanSwim & RB.CanPound) | (RB.CanWallSpin & RB.HellLogic)),
                                                  location_id=0x17060100),
     locname.CHOMPWORKSTARG1:    SMG2LocationData(["Green Star Location", regname.CHOMWORK], regname.CHOMWORK,
-                                                 regname.CHOMWORK1START, RB.CanLongSpin & (RB.CanBackflip | RB.HardLogic), 
+                                                 regname.CHOMWORK1START, RB.CanLongSpin & (RB.CanBackflip | RB.HardLogic),
                                                  location_id=0x18040100),
     locname.CHOMPWORKSTARG2:    SMG2LocationData(["Green Star Location", regname.CHOMWORK], regname.CHOMWORK,
                                                  regname.CHOMWORK1FLIPSWAP, RB.CanWallSpin | RB.NarrowJumpHeight5
                                                  | (RB.MediumLogic & RB.CanTriple)
-                                                 | (RB.JumpHeight4 & RB.CanGrabLedge & RB.HardLogic), 
+                                                 | (RB.JumpHeight4 & RB.CanGrabLedge & RB.HardLogic),
                                                  location_id=0x18050100),
     locname.CHOMPWORKSTARG3:    SMG2LocationData(["Green Star Location", regname.CHOMWORK], regname.CHOMWORK,
                                                  regname.CHOMWORK2TOWER, RB.SPRONGIN
                                                  | (RB.HardLogic & RB.CanWallSpin & RB.CanBackOrSideflip
-                                                    & (RB.CanLongJump | (RB.CanBackflip & RB.CanAirSpin))), 
+                                                    & (RB.CanLongJump | (RB.CanBackflip & RB.CanAirSpin))),
                                                  location_id=0x18060100),
     locname.SWEETMYSTSTARG1:    SMG2LocationData(["Green Star Location", regname.SWEETMYS], regname.SWEETMYS,
-                                                 regname.SWEETMYS1CHOCO, RB.CanDinoGlow | RB.CanInfiniteFlutter, 
+                                                 regname.SWEETMYS1CHOCO, RB.CanDinoGlow | RB.CanInfiniteFlutter,
                                                  location_id=0x1A030100),
     locname.SWEETMYSTSTARG2:    SMG2LocationData(["Green Star Location", regname.SWEETMYS], regname.SWEETMYS,
-                                                 regname.SWEETMYS1CHOCO, RB.CanDinoGlow | RB.CanInfiniteFlutter, 
+                                                 regname.SWEETMYS1CHOCO, RB.CanDinoGlow | RB.CanInfiniteFlutter,
                                                  location_id=0x1A040100),
     locname.HONEYHOPSTARG1:     SMG2LocationData(["Green Star Location", regname.HONEYHOP], regname.HONEYHOP,
-                                                 regname.HONEYHOP1CLOUDS, 
+                                                 regname.HONEYHOP1CLOUDS,
                                                  location_id=0x19030100),
     locname.HONEYHOPSTARG2:     SMG2LocationData(["Green Star Location", regname.HONEYHOP], regname.HONEYHOP,
-                                                 regname.HONEYHOP1QBTOP, RB.BeeFlight, 
+                                                 regname.HONEYHOP1QBTOP, RB.BeeFlight,
                                                  location_id=0x19040100),
-        
+
     locname.GRAVGAUNSTARG1:     SMG2LocationData(["Green Star Location", regname.BOWSER2], regname.BOWSER2,
-                                                 regname.GRAVGAUNGSTAR1, 
+                                                 regname.GRAVGAUNGSTAR1,
                                                  location_id=0x1B030100),
     locname.GRAVGAUNSTARG2:     SMG2LocationData(["Green Star Location", regname.BOWSER2], regname.BOWSER2,
-                                                 regname.GRAVGAUNGSTAR2, 
+                                                 regname.GRAVGAUNGSTAR2,
                                                  location_id=0x1B040100),
     locname.SPACESTORMSTARG1:   SMG2LocationData(["Green Star Location", regname.SPACSTOR], regname.SPACSTOR,
-                                                 regname.SPACSTOR1PULL, RB.CanAirSpin | RB.HardLogic, 
+                                                 regname.SPACSTOR1PULL, RB.CanAirSpin | RB.HardLogic,
                                                  location_id=0x1C040100),
     locname.SPACESTORMSTARG2:   SMG2LocationData(["Green Star Location", regname.SPACSTOR], regname.SPACSTOR,
-                                                 regname.SPACSTOR2GSTAR2, 
+                                                 regname.SPACSTOR2GSTAR2,
                                                  location_id=0x1C050100),
     locname.SPACESTORMSTARG3:   SMG2LocationData(["Green Star Location", regname.SPACSTOR], regname.SPACSTOR,
-                                                 regname.SPACSTOR2TOPTOWERBASE, 
+                                                 regname.SPACSTOR2TOPTOWERBASE,
                                                  location_id=0x1C050100),
     locname.SLIPSANDSTARG1:     SMG2LocationData(["Green Star Location", regname.SLIPSAND], regname.SLIPSAND,
-                                                 regname.SLIPSAND1CUBE, 
+                                                 regname.SLIPSAND1CUBE,
                                                  location_id=0x1D040100),
     locname.SLIPSANDSTARG2:     SMG2LocationData(["Green Star Location", regname.SLIPSAND], regname.SLIPSAND,
-                                                 regname.SLIPSAND1SLIDE, 
+                                                 regname.SLIPSAND1SLIDE,
                                                  location_id=0x1D050100),
     locname.SLIPSANDSTARG3:     SMG2LocationData(["Green Star Location", regname.SLIPSAND], regname.SLIPSAND,
-                                                 regname.SLIPSAND1SLIDE, 
+                                                 regname.SLIPSAND1SLIDE,
                                                  location_id=0x1D060100),
     locname.COLDFIRESTARG1:     SMG2LocationData(["Green Star Location", regname.SHIVBURN], regname.SHIVBURN,
-                                                 regname.SHIVBURN1VOLCANO , RB.CanMakeCloud & RB.CanPound, 
+                                                 regname.SHIVBURN1VOLCANO , RB.CanMakeCloud & RB.CanPound,
                                                  location_id=0x1E040100),
     locname.COLDFIRESTARG2:     SMG2LocationData(["Green Star Location", regname.SHIVBURN], regname.SHIVBURN,
-                                                 regname.SHIVBURN1LAVA, 
+                                                 regname.SHIVBURN1LAVA,
                                                  location_id=0x1E050100),
     locname.COLDFIRESTARG3:     SMG2LocationData(["Green Star Location", regname.SHIVBURN], regname.SHIVBURN,
                                                  regname.SHIVBURN1FIREICE, (RB.CanMakeCloud&RB.CanPound
                                                   & (RB.JumpHeight3 | RB.MediumLogic))
-                                                 | (RB.CloudMario & RB.CanSideflip & RB.HellLogic), 
+                                                 | (RB.CloudMario & RB.CanSideflip & RB.HellLogic),
                                                  location_id=0x1E060100),
     locname.BOOMOONSTARG1:      SMG2LocationData(["Green Star Location", regname.BOOMOON], regname.BOOMOON,
-                                                 regname.BOOMOON1POISON, RB.CanLongSpin, 
+                                                 regname.BOOMOON1POISON, RB.CanLongSpin,
                                                  location_id=0x1F040100),
     locname.BOOMOONSTARG2:      SMG2LocationData(["Green Star Location", regname.BOOMOON], regname.BOOMOON,
-                                                 regname.BOOMOON1MOON, RB.HardLogic | RB.CanBackflip | RB.CanAirSpin, 
+                                                 regname.BOOMOON1MOON, RB.HardLogic | RB.CanBackflip | RB.CanAirSpin,
                                                  location_id=0x1F050100),
     locname.BOOMOONSTARG3:      SMG2LocationData(["Green Star Location", regname.BOOMOON], regname.BOOMOON,
                                                  regname.BOOMOON1POPUP, RB.CanLongSpin & (RB.CanWallSpin | RB.NarrowJumpHeight5
-                                                                                          | RB.MediumLogic), 
+                                                                                          | RB.MediumLogic),
                                                  location_id=0x1F060100),
     locname.UPDIZZYSTARG1:      SMG2LocationData(["Green Star Location", regname.UPDOWN], regname.UPDOWN,
                                                  regname.UPDOWNINSTART, RB.CanAirSpin | RB.CanBackflip
-                                                 | (RB.CanTriple & RB.MediumLogic) | (RB.CanLongJump & RB.HardLogic), 
+                                                 | (RB.CanTriple & RB.MediumLogic) | (RB.CanLongJump & RB.HardLogic),
                                                  location_id=0x20030100),
     locname.UPDIZZYSTARG2:      SMG2LocationData(["Green Star Location", regname.UPDOWN], regname.UPDOWN,
                                                  regname.UPDOWNINEND,
                                                  (RB.HardLogic | RB.CanWallSpin | (RB.MediumLogic & RB.CanAirSpin))
-                                                 & (RB.CanWallJump | RB.NarrowJumpHeight3 | RB.CanDouble), 
+                                                 & (RB.CanWallJump | RB.NarrowJumpHeight3 | RB.CanDouble),
                                                  location_id=0x20040100),
     locname.FLEETFLYSTARG1:     SMG2LocationData(["Green Star Location", regname.FLEETGLIDE], regname.FLEETGLIDE,
-                                                 regname.FLEETGLIDE1COURSE, RB.CanRideBird, 
+                                                 regname.FLEETGLIDE1COURSE, RB.CanRideBird,
                                                  location_id=0x21030100),
     locname.FLEETFLYSTARG2:     SMG2LocationData(["Green Star Location", regname.FLEETGLIDE], regname.FLEETGLIDE,
-                                                 regname.FLEETGLIDE1COURSE, RB.CanRideBird, 
+                                                 regname.FLEETGLIDE1COURSE, RB.CanRideBird,
                                                  location_id=0x21040100),
     locname.BOOMBUNKSTARG1:     SMG2LocationData(["Green Star Location", regname.BOWJR3], regname.BOWJR3,
-                                                 regname.BOOMBUNK1BOOMER, RB.CanCannon, 
+                                                 regname.BOOMBUNK1BOOMER, RB.CanCannon,
                                                  location_id=0x22030100),
     locname.BOOMBUNKSTARG2:     SMG2LocationData(["Green Star Location", regname.BOWJR3], regname.BOWJR3,
-                                                 regname.BOOMBUNK1CHECK, RB.CanCannon, 
+                                                 regname.BOOMBUNK1CHECK, RB.CanCannon,
                                                  location_id=0x22040100),
     locname.MELTMONSSTARG1:     SMG2LocationData(["Green Star Location", regname.MELTY], regname.MELTY,
-                                                 regname.MELTY1MAGMAARG, 
+                                                 regname.MELTY1MAGMAARG,
                                                  location_id=0x23040100),
     locname.MELTMONSSTARG2:     SMG2LocationData(["Green Star Location", regname.MELTY], regname.MELTY,
-                                                 regname.MELTY1LAVAWAVE3, 
+                                                 regname.MELTY1LAVAWAVE3,
                                                  location_id=0x23050100),
     locname.MELTMONSSTARG3:     SMG2LocationData(["Green Star Location", regname.MELTY], regname.MELTY,
-                                                 regname.MELTY2BOWLING, RB.ROCKNROLLIN, 
+                                                 regname.MELTY2BOWLING, RB.ROCKNROLLIN,
                                                  location_id=0x23060100),
     locname.CLOCKRUINSTARG1:    SMG2LocationData(["Green Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
                                                  regname.CLOCKWORK1COGS, (RB.CanBackOrSideflip & (RB.CanAirSpin | RB.CanWallJump))
-                                                 | (RB.HardLogic & RB.CanDouble & RB.CanWallJump) | RB.CanWallSpin, 
+                                                 | (RB.HardLogic & RB.CanDouble & RB.CanWallJump) | RB.CanWallSpin,
                                                  location_id=0x24040100),
     locname.CLOCKRUINSTARG2:    SMG2LocationData(["Green Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
-                                                 regname.CLOCKWORK1PUSH, 
+                                                 regname.CLOCKWORK1PUSH,
                                                  location_id=0x24050100),
     locname.CLOCKRUINSTARG3:    SMG2LocationData(["Green Star Location", regname.CLOCKWORK], regname.CLOCKWORK,
-                                                 regname.CLOCKWORK1WHEELST, 
+                                                 regname.CLOCKWORK1WHEELST,
                                                  location_id=0x24060100),
     locname.THROWBACKSTARG1:    SMG2LocationData(["Green Star Location", regname.WHOMPFORT], regname.WHOMPFORT,
-                                                 regname.WHOMP1FORT, RB.CanAirSpin | RB.MediumLogic, 
+                                                 regname.WHOMP1FORT, RB.CanAirSpin | RB.MediumLogic,
                                                  location_id=0x25040100),
     locname.THROWBACKSTARG2:    SMG2LocationData(["Green Star Location", regname.WHOMPFORT], regname.WHOMPFORT,
                                                  regname.WHOMP1FORT, RB.JumpHeight4 | RB.CanWallSpin
-                                                 | (RB.MediumLogic & RB.CanAirSpin) | RB.HellLogic, 
+                                                 | (RB.MediumLogic & RB.CanAirSpin) | RB.HellLogic,
                                                  location_id=0x25050100),
     locname.THROWBACKSTARG3:    SMG2LocationData(["Green Star Location", regname.WHOMPFORT], regname.WHOMPFORT,
-                                                 regname.WHOMP2FORT, RB.CanMakeCloud & RB.CanLongJump, 
+                                                 regname.WHOMP2FORT, RB.CanMakeCloud & RB.CanLongJump,
                                                  location_id=0x25060100),
     locname.BATTBELTSTARG1:     SMG2LocationData(["Green Star Location", regname.BATTLEBELT],regname.BATTLEBELT,
-                                                 regname.BATTBELT1PUMP, RB.JumpHeight3 | (RB.CanDouble & RB.HardLogic), 
+                                                 regname.BATTBELT1PUMP, RB.JumpHeight3 | (RB.CanDouble & RB.HardLogic),
                                                  location_id=0x26040100),
     locname.BATTBELTSTARG2:     SMG2LocationData(["Green Star Location", regname.BATTLEBELT], regname.BATTLEBELT,
-                                                 regname.BATTBELT1MOLE, RB.NarrowJumpHeight5 | (RB.HardLogic & RB.JumpHeight6), 
+                                                 regname.BATTBELT1MOLE, RB.NarrowJumpHeight5 | (RB.HardLogic & RB.JumpHeight6),
                                                  location_id=0x26050100),
     locname.BATTBELTSTARG3:     SMG2LocationData(["Green Star Location", regname.BATTLEBELT], regname.BATTLEBELT,
-                                                 regname.BATTBELT1CHOM, RB.JumpHeight3, 
+                                                 regname.BATTBELT1CHOM, RB.JumpHeight3,
                                                  location_id=0x26060100),
     locname.FLASHBLACKSTARG1:   SMG2LocationData(["Green Star Location", regname.FLASHBLACK], regname.FLASHBLACK,
-                                                 regname.FLASHBLACK1TOWER, RB.CanDinoBlimp | RB.CanInfiniteFlutter, 
+                                                 regname.FLASHBLACK1TOWER, RB.CanDinoBlimp | RB.CanInfiniteFlutter,
                                                  location_id=0x27030100),
     locname.FLASHBLACKSTARG2:   SMG2LocationData(["Green Star Location", regname.FLASHBLACK], regname.FLASHBLACK,
-                                                 regname.FLASHBLACK1PATH, 
+                                                 regname.FLASHBLACK1PATH,
                                                  location_id=0x27040100),
     locname.SLIMYSPRISTARG1:    SMG2LocationData(["Green Star Location", regname.SLIMSPRI], regname.SLIMSPRI,
-                                                 regname.SLIMSPRI1CAVE1, RB.CanShell | RB.MediumLogic, 
+                                                 regname.SLIMSPRI1CAVE1, RB.CanShell | RB.MediumLogic,
                                                  location_id=0x28030100),
     locname.SLIMYSPIRSTARG2:    SMG2LocationData(["Green Star Location", regname.SLIMSPRI], regname.SLIMSPRI,
-                                                 regname.SLIMSPRI1CAVE1, RB.CanShell | RB.HardLogic, 
+                                                 regname.SLIMSPRI1CAVE1, RB.CanShell | RB.HardLogic,
                                                  location_id=0x28040100),
     locname.GALAXYGENSTARG1:    SMG2LocationData(["Green Star Location", regname.BOWSER3], regname.BOWSER3,
-                                                 regname.GALGEN1VOLCANO, 
+                                                 regname.GALGEN1VOLCANO,
                                                  location_id=0x29030100),
     locname.GALAXYGENSTARG2:    SMG2LocationData(["Green Star Location", regname.BOWSER3], regname.BOWSER3,
                                                  regname.GALGEN1DASHCAS, ((RB.CanMakeCloud & (RB.CanLongJump | (RB.MediumLogic & RB.CanWallJump)))
-                                                                           | (RB.CanRideDino & RB.HellLogic)), 
+                                                                           | (RB.CanRideDino & RB.HellLogic)),
                                                  location_id=0x29040100), #This will need more testing
     locname.MARIOSQRSTARG1:     SMG2LocationData(["Green Star Location", regname.MARIO], regname.MARIO,
-                                                 regname.MARIOSQ1MAIN, 
+                                                 regname.MARIOSQ1MAIN,
                                                  location_id=0x2A030100),
     locname.MARIOSQRSTARG2:     SMG2LocationData(["Green Star Location", regname.MARIO], regname.MARIO,
-                                                 regname.MARIOSQ1MAIN, 
+                                                 regname.MARIOSQ1MAIN,
                                                  location_id=0x2A040100),
     locname.ROLLSLIDESTARG1:    SMG2LocationData(["Green Star Location", regname.ROLLCOAST], regname.ROLLCOAST,
-                                                 regname.ROLLCOAST1, RB.CanBalance, 
+                                                 regname.ROLLCOAST1, RB.CanBalance,
                                                  location_id=0x2B030100),
     locname.ROLLSLIDESTARG2:    SMG2LocationData(["Green Star Location", regname.ROLLCOAST], regname.ROLLCOAST,
-                                                 regname.ROLLCOAST1, RB.CanBalance, 
+                                                 regname.ROLLCOAST1, RB.CanBalance,
                                                  location_id=0x2B040100),
     locname.TWISTTRIALSTARG1:   SMG2LocationData(["Green Star Location", regname.TWISTTRI], regname.TWISTTRI,
                                                  regname.TWISTY1PLAT2, (RB.CanMakeCloud & (RB.CanLongJump | RB.MediumLogic))
-                                                 | (RB.HardLogic & RB.CloudMario & RB.CanLongJump), 
+                                                 | (RB.HardLogic & RB.CloudMario & RB.CanLongJump),
                                                  location_id=0x2C030100),
     locname.TWISTTRIALSTARG2:   SMG2LocationData(["Green Star Location", regname.TWISTTRI], regname.TWISTTRI,
                                                  regname.TWISTY1PLAT4, (RB.CanMakeCloud & (RB.CanLongJump | RB.MediumLogic))
-                                                 | (RB.HellLogic & RB.CloudMario & RB.CanLongJump), 
+                                                 | (RB.HellLogic & RB.CloudMario & RB.CanLongJump),
                                                  location_id=0x2C040100),
     locname.STONECYCLOSTARG1:   SMG2LocationData(["Green Star Location", regname.STONECYC], regname.STONECYC,
-                                                 regname.STONECYC1, RB.JumpHeight6, 
+                                                 regname.STONECYC1, RB.JumpHeight6,
                                                  location_id=0x2D030100),
     locname.STONECYCLOSTARG2:   SMG2LocationData(["Green Star Location", regname.STONECYC], regname.STONECYC,
-                                                 regname.STONECYC1, RB.CanLongSpin | (RB.CanLongJump & RB.HardLogic), 
+                                                 regname.STONECYC1, RB.CanLongSpin | (RB.CanLongJump & RB.HardLogic),
                                                  location_id=0x2D040100),
     locname.BOSSBLITSTARG1:     SMG2LocationData(["Green Star Location", regname.BOSSBLITZ], regname.BOSSBLITZ,
-                                                 regname.BOSSBLITZ1MAJORBU, RB.JumpHeight3 | (RB.CanDouble & RB.MediumLogic), 
+                                                 regname.BOSSBLITZ1MAJORBU, RB.JumpHeight3 | (RB.CanDouble & RB.MediumLogic),
                                                  location_id=0x2E030100),
     locname.BOSSBLITSTARG2:     SMG2LocationData(["Green Star Location", regname.BOSSBLITZ], regname.BOSSBLITZ,
-                                                 regname.BOSSBLITZ1BOULDER, 
+                                                 regname.BOSSBLITZ1BOULDER,
                                                  location_id=0x2E040100),
     locname.FLIPOUTSTARG1:      SMG2LocationData(["Green Star Location", regname.FLIPOUT], regname.FLIPOUT,
-                                                 regname.FLIPOUT1LANDING, RB.CanWallSpin, 
+                                                 regname.FLIPOUT1LANDING, RB.CanWallSpin,
                                                  location_id=0x2F030100),
     locname.FLIPOUTSTARG2:      SMG2LocationData(["Green Star Location", regname.FLIPOUT], regname.FLIPOUT,
-                                                 regname.FLIPOUT2CLIMB, RB.CanWallSpin, 
+                                                 regname.FLIPOUT2CLIMB, RB.CanWallSpin,
                                                  location_id=0x2F040100),
 }
 
@@ -1646,7 +1646,7 @@ lumalee_locations: dict[str, SMG2LocationData] = {
     locname.SHIVBURLUMALEE: SMG2LocationData(["Lumalee Location"], regname.SHIVBURN, regname.SHIVBURN1TOAD, location_id=0x1EFF0800),
     locname.BATTBELLUMALEE: SMG2LocationData(["Lumalee Location"], regname.BATTLEBELT, regname.BATTBELT1RTOA, location_id=0x26FF0800),
     locname.BOSSBLILUMALEE: SMG2LocationData(["Lumalee Location"], regname.BOSSBLITZ, regname.BOSSBLITZ1BOULDER, location_id=0x2EFF0800),
-    locname.SHIPLUMALEE1: SMG2LocationData(["Lumalee Location"], regname.SHIP2, regname.SHIPLEFTEAR, 
+    locname.SHIPLUMALEE1: SMG2LocationData(["Lumalee Location"], regname.SHIP2, regname.SHIPLEFTEAR,
                                            RB.PowerStarCount(15),
                                            location_groups=0xFFFF0801),
     locname.SHIPLUMALEE2: SMG2LocationData(["Lumalee Location"], regname.SHIP2, regname.SHIPLEFTEAR,
@@ -1705,6 +1705,8 @@ launch_star_locs: dict[str, SMG2LocationData] = {
     locname.FLUFFBLUFF1LANSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF1BIGTREE, RB.CanLaunchStar, location_id=0x03011001),
     locname.FLUFFBLUFF2LANSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2LANDING, RB.CanLaunchStar, location_id=0x03021003),
     locname.FLUFFBLUFF2BUISS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2BUILDING, RB.CanLaunchStar, location_id=0x03021002),
+    locname.FLUFFBLUFF3TOWSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF3TOWER, RB.CanLaunchStar
+                                               & (RB.CanMakeCloud | (RB.CloudMario & (RB.HardLogic | (RB.JumpHeight3 & RB.MediumLogic))))),
 
     locname.FIREFLOT1LAVLS: SMG2LocationData(["Launch Stars"], regname.BOWJR1, regname.FIREFLOT1LAVA, RB.CanLaunchStar),
     locname.FIREFLOT1LANSS: SMG2LocationData(["Launch Stars"], regname.BOWJR1, regname.FIREFLOT1LANDING, RB.CanLaunchStar, location_id=0x06011020),
@@ -1795,6 +1797,7 @@ launch_star_locs: dict[str, SMG2LocationData] = {
                                              CanReachEntrance(locname.FREEFLAK2CABLS, parent_region_name=regname.FREEFLAK2LOGCABI)),
     locname.FREEFLAK2SNOLS: SMG2LocationData(["Launch Stars"], regname.FREEFLAKE, regname.FREEFLAK2SNOWBYH,
                                              CanReachEntrance(locname.FREEFLAK2SNOLS, parent_region_name=regname.FREEFLAK2SNOWBYH)),
+    locname.FREEFLAK2WHISS: SMG2LocationData(["Launch Stars"], regname.FREEFLAKE, regname.FREEFLAK2WHITOUT, RB.CanLaunchStar),
     locname.FREEFLAK2WHILS: SMG2LocationData(["Launch Stars"], regname.FREEFLAKE, regname.FREEFLAK2WHITOUT, RB.CanLaunchStar),
     locname.FREEFLAK2SORSS: SMG2LocationData(["Launch Stars"], regname.FREEFLAKE, regname.FREEFLAK2SORBHEA, RB.CanLaunchStar, location_id=0x11021022),
 # location_id=0x11021000 WhiteSnowMistZone-LayerB Missing
@@ -1843,7 +1846,7 @@ launch_star_locs: dict[str, SMG2LocationData] = {
                                               RB.CanLaunchStar & RB.CanSwim),
     locname.STARBEACH2TUNSS: SMG2LocationData(["Launch Stars"], regname.STARBEACH, regname.STARBEACH2DEEPW,
                                               RB.CanLaunchStar & RB.CanSwim, location_id=0x17021016),
-# location_id=0x17021017 TropicalResortGalaxy-LayerA Missing 
+# location_id=0x17021017 TropicalResortGalaxy-LayerA Missing
     locname.CHOMWORK1STALS: SMG2LocationData(["Launch Stars"], regname.CHOMWORK, regname.CHOMWORK1START,
                                              CanReachEntrance(locname.CHOMWORK1STALS, parent_region_name=regname.CHOMWORK1START)),
     locname.CHOMWORK1ROLLS: SMG2LocationData(["Launch Stars"], regname.CHOMWORK, regname.CHOMWORK1ROLLING, RB.CanLaunchStar),
@@ -1863,7 +1866,7 @@ launch_star_locs: dict[str, SMG2LocationData] = {
     locname.SPACSTOR2PULLS: SMG2LocationData(["Launch Stars"], regname.SPACSTOR, regname.SPACSTOR2PULL,
                                              RB.CanLaunchStar & (RB.CanPound | RB.MediumLogic)),
     locname.SPACSTOR2TOWSS: SMG2LocationData(["Launch Stars"], regname.SPACSTOR, regname.SPACSTOR2TOPTOWERBASE,
-                                             RB.CanLaunchStar & CanReachEntrance(locname.SPACSTOR2TOWSS, parent_region_name=regname.SPACSTOR2TOPTOWERBASE), 
+                                             RB.CanLaunchStar & CanReachEntrance(locname.SPACSTOR2TOWSS, parent_region_name=regname.SPACSTOR2TOPTOWERBASE),
                                              location_id=0x1C02101B),
 
     locname.BOOMOON1DARLS: SMG2LocationData(["Launch Stars"], regname.BOOMOON, regname.BOOMOON1DARK, RB.CanLaunchStar),
@@ -1919,6 +1922,8 @@ launch_star_locs: dict[str, SMG2LocationData] = {
     locname.BATTBELT1URCSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1URCH,
                                              RB.CanLaunchStar & RB.FireMario, location_id=0x26011025),
     locname.BATTBELT1CRASS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1CRAB, RB.CanLaunchStar),
+    locname.BATTBELT1BOOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1PUMP, RB.CanLaunchStar
+                                             & RB.CanSwim & RB.CanShell),
     locname.BATTBELT1PTOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1PTOA, RB.CanLaunchStar),
     locname.BATTBELT1PUMSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1PUMP,
                                              CanReachEntrance(locname.BATTBELT1PUMSS, parent_region_name=regname.BATTBELT1PUMP)),
@@ -1932,6 +1937,8 @@ launch_star_locs: dict[str, SMG2LocationData] = {
                                              RB.CanLaunchStar & RB.FireMario, location_id=0x26021025),
     locname.BATTBELT2CRASS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2CRAB, RB.CanLaunchStar),
     locname.BATTBELT2PTOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2PTOA, RB.CanLaunchStar),
+    locname.BATTBELT2BOOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2PUMP, RB.CanLaunchStar
+                                             & RB.CanSwim & RB.CanShell),
     locname.BATTBELT2PUMSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2PUMP,
                                              CanReachEntrance(locname.BATTBELT2PUMSS, parent_region_name=regname.BATTBELT2PUMP)),
     locname.BATTBELT2RTOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2RTOA, RB.CanLaunchStar),
