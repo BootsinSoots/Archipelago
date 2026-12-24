@@ -650,6 +650,7 @@ FLUFFBLUFF1WATLS = "Fluffy Bluff: Water Sphere Launch Star"
 FLUFFBLUFF1LANSS = "Fluffy Bluff: Landing Big Tree Sling Star"
 FLUFFBLUFF2LANSS = "Fluffy Bluff Chimp: Buildings Sling Star"
 FLUFFBLUFF2BUISS = "Fluffy Bluff Chimp: Buildings Sling Star"
+FLUFFBLUFF3TOWSS = "Fluffy Bluff Secret: Behind Tower Sling Star"
 
 ## Fiery Flotilla Galaxy
 FIREFLOT1LAVLS = "Fiery Flotilla: Lava Planet Launch Star"

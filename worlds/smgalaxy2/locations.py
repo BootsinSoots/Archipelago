@@ -1336,6 +1336,8 @@ launch_star_locs: dict[str, SMG2LocationData] = {
     locname.FLUFFBLUFF1LANSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF1BIGTREE, RB.CanLaunchStar),
     locname.FLUFFBLUFF2LANSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2LANDING, RB.CanLaunchStar),
     locname.FLUFFBLUFF2BUISS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2BUILDING, RB.CanLaunchStar),
+    locname.FLUFFBLUFF3TOWSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF3TOWER, RB.CanLaunchStar
+                                               & (RB.CanMakeCloud | (RB.CloudMario & (RB.HardLogic | (RB.JumpHeight3 & RB.MediumLogic))))),
 
     locname.FIREFLOT1LAVLS: SMG2LocationData(["Launch Stars"], regname.BOWJR1, regname.FIREFLOT1LAVA, RB.CanLaunchStar),
     locname.FIREFLOT1LANSS: SMG2LocationData(["Launch Stars"], regname.BOWJR1, regname.FIREFLOT1LANDING, RB.CanLaunchStar),
