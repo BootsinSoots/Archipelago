@@ -1922,6 +1922,8 @@ launch_star_locs: dict[str, SMG2LocationData] = {
     locname.BATTBELT1URCSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1URCH,
                                              RB.CanLaunchStar & RB.FireMario, location_id=0x26011025),
     locname.BATTBELT1CRASS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1CRAB, RB.CanLaunchStar),
+    locname.BATTBELT1BOOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1PUMP, RB.CanLaunchStar
+                                             & RB.CanSwim & RB.CanShell),
     locname.BATTBELT1PTOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1PTOA, RB.CanLaunchStar),
     locname.BATTBELT1PUMSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1PUMP,
                                              CanReachEntrance(locname.BATTBELT1PUMSS, parent_region_name=regname.BATTBELT1PUMP)),
@@ -1935,6 +1937,8 @@ launch_star_locs: dict[str, SMG2LocationData] = {
                                              RB.CanLaunchStar & RB.FireMario, location_id=0x26021025),
     locname.BATTBELT2CRASS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2CRAB, RB.CanLaunchStar),
     locname.BATTBELT2PTOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2PTOA, RB.CanLaunchStar),
+    locname.BATTBELT2BOOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2PUMP, RB.CanLaunchStar
+                                             & RB.CanSwim & RB.CanShell),
     locname.BATTBELT2PUMSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2PUMP,
                                              CanReachEntrance(locname.BATTBELT2PUMSS, parent_region_name=regname.BATTBELT2PUMP)),
     locname.BATTBELT2RTOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2RTOA, RB.CanLaunchStar),
