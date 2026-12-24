@@ -1702,9 +1702,9 @@ launch_star_locs: dict[str, SMG2LocationData] = {
                                                CanReachEntrance(locname.FLUFFBLUFF1WALLS, parent_region_name=regname.FLUFFBLUFF1CLIFF2)),
     locname.FLUFFBLUFF1WATLS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF1WATER,
                                                RB.CanLaunchStar & RB.CanCollectStarChips),
-    locname.FLUFFBLUFF1LANSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF1BIGTREE, RB.CanLaunchStar),
-    locname.FLUFFBLUFF2LANSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2LANDING, RB.CanLaunchStar),
-    locname.FLUFFBLUFF2BUISS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2BUILDING, RB.CanLaunchStar),
+    locname.FLUFFBLUFF1LANSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF1BIGTREE, RB.CanLaunchStar, location_id=0x03011001),
+    locname.FLUFFBLUFF2LANSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2LANDING, RB.CanLaunchStar, location_id=0x03021003),
+    locname.FLUFFBLUFF2BUISS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2BUILDING, RB.CanLaunchStar, location_id=0x03021002),
     locname.FLUFFBLUFF3TOWSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF3TOWER, RB.CanLaunchStar
                                                & (RB.CanMakeCloud | (RB.CloudMario & (RB.HardLogic | (RB.JumpHeight3 & RB.MediumLogic))))),
 
