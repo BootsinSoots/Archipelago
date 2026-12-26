@@ -2906,7 +2906,7 @@ def sub_sanity_check(f, locations, location_ids, category_func, special_cond_fun
             f.write(f"panic: galaxy_id {galaxy_id} out of range for location {data.location_id:X}\n")
         
         scenario_no = (data.location_id >> 16) & 0xFF
-        if ((scenario_no < 0 or scenario_no > 0x30) and scenario_no != 0xFF):
+        if ((scenario_no < 0 or scenario_no > 6) and scenario_no != 0xFF):
             f.write(f"panic: scenario_no {scenario_no} out of range for location {data.location_id:X}\n")
 
         category_id = (data.location_id >> 8) & 0xFF
