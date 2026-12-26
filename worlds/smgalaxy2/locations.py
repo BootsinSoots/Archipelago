@@ -1,6 +1,6 @@
 from typing import Dict, NamedTuple, Optional, Set, Any
 
-from win32comext.ifilter import ifilter
+#from win32comext.ifilter import ifilter
 
 from BaseClasses import Location, Region
 from rule_builder.options import OptionFilter
@@ -892,7 +892,7 @@ green_star_locations: dict[str, SMG2LocationData]  = {
                                                  location_id=0x1C050100),
     locname.SPACESTORMSTARG3:   SMG2LocationData(["Green Star Location", regname.SPACSTOR], regname.SPACSTOR,
                                                  regname.SPACSTOR2TOPTOWERBASE,
-                                                 location_id=0x1C050100),
+                                                 location_id=0x1C060100),
     locname.SLIPSANDSTARG1:     SMG2LocationData(["Green Star Location", regname.SLIPSAND], regname.SLIPSAND,
                                                  regname.SLIPSAND1CUBE,
                                                  location_id=0x1D040100),
@@ -1743,10 +1743,10 @@ lumalee_locations: dict[str, SMG2LocationData] = {
     locname.BOSSBLILUMALEE: SMG2LocationData(["Lumalee Location"], regname.BOSSBLITZ, regname.BOSSBLITZ1BOULDER, location_id=0x2EFF0800),
     locname.SHIPLUMALEE1: SMG2LocationData(["Lumalee Location"], regname.SHIP2, regname.SHIPLEFTEAR,
                                            RB.PowerStarCount(15),
-                                           location_groups=0xFFFF0801),
+                                           location_id=0xFFFF0801),
     locname.SHIPLUMALEE2: SMG2LocationData(["Lumalee Location"], regname.SHIP2, regname.SHIPLEFTEAR,
                                            RB.PowerStarCount(40),
-                                           location_groups=0xFFFF0802),
+                                           location_id=0xFFFF0802),
 }
 
 launch_star_locs: dict[str, SMG2LocationData] = {
@@ -2030,7 +2030,7 @@ launch_star_locs: dict[str, SMG2LocationData] = {
     locname.BATTBELT1SWASS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT1MOLE,
                                              CanReachEntrance(locname.BATTBELT1SWASS, parent_region_name=regname.BATTBELT1MOLE), location_id=0x26011028),
     locname.BATTBELT2GOOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2GOOM, RB.CanLaunchStar, location_id=0x26021023),
-    locname.BATTBELT2CINSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2LAVA, RB.CanLaunchStar, location_id=0x26011024),
+    locname.BATTBELT2CINSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2LAVA, RB.CanLaunchStar, location_id=0x26021024),
     locname.BATTBELT2URCSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2URCH,
                                              RB.CanLaunchStar & RB.FireMario, location_id=0x26021025),
     locname.BATTBELT2CRASS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2CRAB, RB.CanLaunchStar, location_id=0x26021026),
@@ -2038,11 +2038,11 @@ launch_star_locs: dict[str, SMG2LocationData] = {
     locname.BATTBELT2BOOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2PUMP, RB.CanLaunchStar
                                              & RB.CanSwim & RB.CanShell, location_id=0x26021012),
     locname.BATTBELT2PUMSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2PUMP,
-                                             CanReachEntrance(locname.BATTBELT2PUMSS, parent_region_name=regname.BATTBELT2PUMP), location_id=0x26011029),
+                                             CanReachEntrance(locname.BATTBELT2PUMSS, parent_region_name=regname.BATTBELT2PUMP), location_id=0x26021029),
     locname.BATTBELT2RTOSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2RTOA, RB.CanLaunchStar, location_id=0x2602102A),
     locname.BATTBELT2BRRSS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2ICEP, RB.CanLaunchStar, location_id=0x26021027),
     locname.BATTBELT2SWASS: SMG2LocationData(["Launch Stars"], regname.BATTLEBELT, regname.BATTBELT2MOLE,
-                                             CanReachEntrance(locname.BATTBELT2SWASS, parent_region_name=regname.BATTBELT2MOLE), location_id=0x26011028),
+                                             CanReachEntrance(locname.BATTBELT2SWASS, parent_region_name=regname.BATTBELT2MOLE), location_id=0x26021028),
 
     locname.GALGEN1LANLS: SMG2LocationData(["Launch Stars"], regname.BOWSER3, regname.GALGEN1LANDING, RB.CanLaunchStar, location_id=0x29010A04),
     locname.GALGEN1LAVLS: SMG2LocationData(["Launch Stars"], regname.BOWSER3, regname.GALGEN1LAVACYL,
@@ -2135,11 +2135,11 @@ pipe_locations: dict[str, SMG2LocationData] = {
                                             RB.CanPipe,
                                             location_id=0x0202090A),
     locname.SPIND2CAN2PIG: SMG2LocationData(["Pipe Location"], regname.SPINDIG, regname.SPINDIG2DARKIN1,
-                                            CanReachEntrance(locname.SPIND2CAN2PIG, parent_region_name=regname.SPINDIG2DARKIN1,
-                                            location_id=0x0202090F)),
+                                            CanReachEntrance(locname.SPIND2CAN2PIG, parent_region_name=regname.SPINDIG2DARKIN1),
+                                            location_id=0x0202090F),
     locname.SPINDI2CANPIO: SMG2LocationData(["Pipe Location"], regname.SPINDIG, regname.SPINDIG2DARKIN2,
-                                            CanReachEntrance(locname.SPINDI2CANPIO, parent_region_name=regname.SPINDIG2DARKIN2,
-                                            location_id=0x02020914)),
+                                            CanReachEntrance(locname.SPINDI2CANPIO, parent_region_name=regname.SPINDIG2DARKIN2),
+                                            location_id=0x02020914),
     locname.FLUFF1LANDPIG: SMG2LocationData(["Pipe Location"], regname.FLUFFBLUFF, regname.FLUFFBLUFF1LANDING,
                                             RB.CanPipe,
                                             location_id=0x03010900),
@@ -2168,11 +2168,11 @@ pipe_locations: dict[str, SMG2LocationData] = {
                                             RB.CanPipe,
                                             location_id=0x0A02091D),
     locname.COSMIC2PIG2:   SMG2LocationData(["Pipe Location"], regname.COSMICO, regname.COSMIC2INPIPE,
-                                            CanReachEntrance(locname.COSMIC2PIG2, parent_region_name=regname.COSMIC2INPIPE,
-                                            location_id=0x0A020900)),
+                                            CanReachEntrance(locname.COSMIC2PIG2, parent_region_name=regname.COSMIC2INPIPE),
+                                            location_id=0x0A020900),
     locname.COSMIC2PIG3:   SMG2LocationData(["Pipe Location"], regname.COSMICO, regname.COSMIC2WATERPA,
-                                            CanReachEntrance(locname.COSMIC2PIG3, parent_region_name=regname.COSMIC2WATERPA,
-                                            location_id=0x0A020914)),
+                                            CanReachEntrance(locname.COSMIC2PIG3, parent_region_name=regname.COSMIC2WATERPA),
+                                            location_id=0x0A020914),
     locname.TALLTR1LOGPIG: SMG2LocationData(["Pipe Location"], regname.TALLTRUNK, regname.TALLTRUNK1LOG,
                                             RB.CanPipe,
                                             location_id=0x0E010900),
@@ -2225,8 +2225,8 @@ pipe_locations: dict[str, SMG2LocationData] = {
                                             RB.CanPipe & RB.FireMario,
                                             location_id=0x20010905),
     locname.UPDOWN1INPIG2: SMG2LocationData(["Pipe Location"], regname.UPDOWN, regname.UPDOWNINEND,
-                                            CanReachEntrance(locname.UPDOWN1INPIG2, regname.UPDOWNINEND,
-                                            location_id=0x20010914)),
+                                            CanReachEntrance(locname.UPDOWN1INPIG2, regname.UPDOWNINEND),
+                                            location_id=0x20010914),
     locname.SLIPSA1LONPIG: SMG2LocationData(["Pipe Location"], regname.SLIPSAND, regname.SLIPSAND1LONG,
                                             RB.CanPipe,
                                             location_id=0x1D010905),
@@ -2234,11 +2234,11 @@ pipe_locations: dict[str, SMG2LocationData] = {
                                             RB.CanPipe,
                                             location_id=0x1D020900),
     locname.SLIPSA2LONPIO: SMG2LocationData(["Pipe Location"], regname.SLIPSAND, regname.SLIPSAND2GRAV,
-                                            CanReachEntrance(locname.SLIPSA2LONPIO, parent_region_name=regname.SLIPSAND2GRAV,
-                                            location_id=0x1D020901)), ########
+                                            CanReachEntrance(locname.SLIPSA2LONPIO, parent_region_name=regname.SLIPSAND2GRAV),
+                                            location_id=0x1D020901),
     locname.SHIVBU1CHIPIG: SMG2LocationData(["Pipe Location"], regname.SHIVBURN, regname.SHIVBURN1VOLCANO,
-                                            CanReachEntrance(locname.SHIVBU1CHIPIG, parent_region_name=regname.SHIVBURN1VOLCANO,
-                                            location_id=0x1E010901)),
+                                            CanReachEntrance(locname.SHIVBU1CHIPIG, parent_region_name=regname.SHIVBURN1VOLCANO),
+                                            location_id=0x1E010901),
     locname.MELTYM1CHIPIG: SMG2LocationData(["Pipe Location"], regname.MELTY, regname.MELTY1LANDING,
                                             RB.CanPipe,
                                             location_id=0x23010901),
@@ -2252,8 +2252,8 @@ pipe_locations: dict[str, SMG2LocationData] = {
                                             RB.CanPipe,
                                             location_id=0x24030901),
     locname.SLIMYS1LANPIG: SMG2LocationData(["Pipe Location"], regname.SLIMSPRI, regname.SLIMSPRI1MOUTH1,
-                                            CanReachEntrance(locname.SLIMYS1LANPIG, parent_region_name=regname.SLIMSPRI1MOUTH1,
-                                            location_id=0x28010905)),
+                                            CanReachEntrance(locname.SLIMYS1LANPIG, parent_region_name=regname.SLIMSPRI1MOUTH1),
+                                            location_id=0x28010905),
     locname.BATTLE1JACPIG: SMG2LocationData(["Pipe Location"], regname.BATTLEBELT, regname.BATTBELT1PUMP,
                                             RB.CanPipe,
                                             location_id=0x2601091E),
@@ -2889,3 +2889,59 @@ def get_location_names_per_category() -> Dict[str, Set[str]]:
             categories.setdefault(category, set()).add(name)
 
     return categories
+
+def sub_sanity_check(f, locations, location_ids, category_func, special_cond_func):
+    i = 0
+    for name, data in locations.items():
+        if (data.location_id is None):
+            i += 1
+            continue
+        
+        if (data.location_id in location_ids):
+            f.write(f"panic: duplicate id {data.location_id:X}\n")
+        location_ids.append(data.location_id)
+        
+        galaxy_id = (data.location_id >> 24) & 0xFF
+        if ((galaxy_id < 0 or galaxy_id > 0x30) and galaxy_id != 0xFF):
+            f.write(f"panic: galaxy_id {galaxy_id} out of range for location {data.location_id:X}\n")
+        
+        scenario_no = (data.location_id >> 16) & 0xFF
+        if ((scenario_no < 0 or scenario_no > 0x30) and scenario_no != 0xFF):
+            f.write(f"panic: scenario_no {scenario_no} out of range for location {data.location_id:X}\n")
+
+        category_id = (data.location_id >> 8) & 0xFF
+        if (not category_func(category_id, i)):
+            f.write(f"panic: category_id {category_id} is incorrect for {data.location_id:X}\n")
+
+        idx = data.location_id & 0xFF
+        if (idx < 0 or idx > 0xFF):
+            f.write(f"panic: idx {idx} out of range for location {data.location_id:X}\n")
+
+        if (not special_cond_func(galaxy_id, scenario_no, category_id, idx, i)):
+            f.write(f"panic: special cond func failed for location {data.location_id:X}\n")
+
+        i += 1
+
+def sanity_check_ids():
+    location_ids = []
+    with open("worlds/smgalaxy2/sanity_check", "w") as f:
+        f.write("=== SANITY CHECK ===\n")
+
+        sub_sanity_check(f, special_locations, location_ids, lambda x,i : x == 0x0B, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF)
+        sub_sanity_check(f, oneup_locations, location_ids, lambda x,i : x == 0x0D, lambda galaxy_id,scenario_no,category_id,idx,i: True)
+        sub_sanity_check(f, dice_block_locations, location_ids, lambda x,i : x == 0x0E, lambda galaxy_id,scenario_no,category_id,idx,i: True)
+        sub_sanity_check(f, green_star_locations, location_ids, lambda x,i : x == 0x01, lambda galaxy_id,scenario_no,category_id,idx,i: scenario_no >= 0x3 and scenario_no <= 0x6 and idx == 0)
+        sub_sanity_check(f, COMETMEDAL_loc, location_ids, lambda x,i : x == 0x02, lambda galaxy_id,scenario_no,category_id,idx,i: idx == 0)
+        sub_sanity_check(f, mailtoad_locations, location_ids, lambda x,i : x == 0x03, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF)
+        sub_sanity_check(f, checkpoint_loc_table, location_ids, lambda x,i : x == 0x04, lambda galaxy_id,scenario_no,category_id,idx,i: True)
+        sub_sanity_check(f, hungry_luma_loc, location_ids, lambda x,i : (x == 0x05 and i >= 0 and i < 7) or (x == 0x06 and i >= 7 and i < 14), lambda galaxy_id,scenario_no,category_id,idx,i: category_id != 0x05 or (galaxy_id == 0xFF and scenario_no == 0xFF))
+        sub_sanity_check(f, passenger_loc, location_ids, lambda x,i : x == 0x07, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF)
+        sub_sanity_check(f, lumalee_locations, location_ids, lambda x,i : x == 0x08, lambda galaxy_id,scenario_no,category_id,idx,i: (idx == 0 or (galaxy_id == 0xFF and scenario_no == 0xFF)))
+        sub_sanity_check(f, pipe_locations, location_ids, lambda x,i : x == 0x09, lambda galaxy_id,scenario_no,category_id,idx,i: True)
+        sub_sanity_check(f, launch_star_locs, location_ids, lambda x,i : x == 0x0A or x == 0x010, lambda galaxy_id,scenario_no,category_id,idx,i: True)
+        sub_sanity_check(f, bonus_teleporter_locations, location_ids, lambda x,i : x == 0x0F, lambda galaxy_id,scenario_no,category_id,idx,i: idx == 0)
+        sub_sanity_check(f, first_powerup_locations, location_ids, lambda x,i : x == 0x0C, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF)
+
+        f.write("Done\n")
+
+sanity_check_ids()
