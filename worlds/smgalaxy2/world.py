@@ -333,6 +333,8 @@ class SMG2World(World):
                 continue
 
             slot_data[f.name] = option.value
+            slot_data["galaxy_map"] = self.shuffled_levels
+            slot_data["star_block_counts"] = self.star_block_counts
 
         return slot_data
 
