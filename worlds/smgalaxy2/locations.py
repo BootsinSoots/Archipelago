@@ -2382,7 +2382,7 @@ oneup_locations: dict[str, SMG2LocationData] = {
     locname.FLUF1CLOU1UP: SMG2LocationData(["1-up Location"], regname.FLUFFBLUFF, regname.FLUFFBLUFF1TREECLIMB,
                                            RB.CanMakeCloud, location_id=0x03010D2F),
     locname.FLUF2BRID1UP: SMG2LocationData(["1-up Location"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2LANDING, location_id=0x03020D05),
-    locname.FLUF2TREE1UP: SMG2LocationData(["1-up Location"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2TREE, location_id=0x03020D05),
+    locname.FLUF2TREE1UP: SMG2LocationData(["1-up Location"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2TREE, location_id=0x03020D07),
     locname.FLUF2CLIF1UP: SMG2LocationData(["1-up Location"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2CLIFF,
                                            RB.CanClimbPole | RB.JumpHeight5, location_id=0x03020D06),
     locname.FLUF3PLAT1UP: SMG2LocationData(["1-up Location"], regname.FLUFFBLUFF, regname.FLUFFBLUFF3TOWER,
@@ -2598,8 +2598,8 @@ oneup_locations: dict[str, SMG2LocationData] = {
     locname.GRAVI2CHEK1UP: SMG2LocationData(["1-up Location"], regname.BOWSER2, regname.GRAVGAUN2WHOMPWA,
                                             (RB.CanWallSpin & (RB.JumpHeight5 | (RB.HardLogic & RB.CanLongSpin)
                                                                | (RB.CanDouble & RB.MediumLogic)))
-                                            | (RB.CanAirSpin & RB.CanBackflip), location_id=0x1B020D35),
-    locname.GRAVI2WHOM1UP: SMG2LocationData(["1-up Location"], regname.BOWSER2, regname.GRAVGAUN2WHOMPWA, location_id=0x1B010D16),
+                                            | (RB.CanAirSpin & RB.CanBackflip), location_id=0x1B020D80),
+    locname.GRAVI2WHOM1UP: SMG2LocationData(["1-up Location"], regname.BOWSER2, regname.GRAVGAUN2WHOMPWA, location_id=0x1B020D35),
     locname.SPAC1BACK1UP: SMG2LocationData(["1-up Location"], regname.SPACSTOR, regname.SPACSTOR1PULL, location_id=0x1C010D00),
     locname.SPAC1TOPM1UP: SMG2LocationData(["1-up Location"], regname.SPACSTOR, regname.SPACSTOR1TOPMAN, location_id=0x1C010D48),
     locname.SPAC2BACK1UP: SMG2LocationData(["1-up Location"], regname.SPACSTOR, regname.SPACSTOR2PULL, location_id=0x1C020D00),
@@ -2614,7 +2614,7 @@ oneup_locations: dict[str, SMG2LocationData] = {
     locname.SAND2SSEA1UP: SMG2LocationData(["1-up Location"], regname.SLIPSAND, regname.SLIPSAND2BIRD, location_id=0x1D020D78),
     locname.SHIVEVOLC1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1VOLCANO,
                                            RB.HardLogic | (RB.CanMakeCloud & (RB.MediumLogic | RB.CanPound))
-                                           | (RB.MediumLogic & RB.CanLongJump & (RB.CloudMario | RB.CanAirSpin))),
+                                           | (RB.MediumLogic & RB.CanLongJump & (RB.CloudMario | RB.CanAirSpin)), location_id=0x1E010D9F),
     locname.SHIVECHES1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1LAVA, location_id=0x1E010DF3),
     locname.SHIVESTON1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1LAVA, location_id=0x1E010D1F),
     locname.SHIVEMETE1UP: SMG2LocationData(["1-up Location"], regname.SHIVBURN, regname.SHIVBURN1FIREICE,
@@ -2684,9 +2684,9 @@ oneup_locations: dict[str, SMG2LocationData] = {
     locname.THROW3NOT1UP3: SMG2LocationData(["1-up Location"], regname.WHOMPFORT, regname.WHOMP3FORT, location_id=0x25030D3D),
     locname.THROW3THWO1UP: SMG2LocationData(["1-up Location"], regname.WHOMPFORT, regname.WHOMP3FORT,
                                             RB.JumpHeight3 | RB.CanGrabLedge | (RB.CanLongJump & RB.MediumLogic)
-                                            | (RB.CanDouble & RB.HardLogic), location_id=0x25010D3B),
+                                            | (RB.CanDouble & RB.HardLogic), location_id=0x25030D3B),
     locname.THROW3FLAG1UP: SMG2LocationData(["1-up Location"], regname.WHOMPFORT, regname.WHOMP3FORT,
-                                            RB.CanClimbPole | RB.CanMakeCloud, location_id=0x25010D39),
+                                            RB.CanClimbPole | RB.CanMakeCloud, location_id=0x25030D39),
     locname.THROW2BON1UP1: SMG2LocationData(["1-up Location"], regname.WHOMPFORT, regname.WHOMP2BONUS, location_id=0x25020DFD),
     locname.THROW2BON1UP2: SMG2LocationData(["1-up Location"], regname.WHOMPFORT, regname.WHOMP2BONUS, location_id=0x25020DFE),
     locname.THROW2BON1UP3: SMG2LocationData(["1-up Location"], regname.WHOMPFORT, regname.WHOMP2BONUS, location_id=0x25020DFF),
@@ -2722,7 +2722,7 @@ oneup_locations: dict[str, SMG2LocationData] = {
                                            | RB.CanLongSpin | (RB.CloudMario & RB.CanBackflip & RB.HardLogic), location_id=0x29020D9C),
     locname.GALA2YOSH1UP: SMG2LocationData(["1-up Location"], regname.BOWSER3, regname.GALGEN2YOSHI,
                                            RB.CanDinoSwing | (RB.CanMakeCloud & RB.CanWallJump & RB.HellLogic)
-                                           | RB.CanInfiniteFlutter, location_id=0x29010D5B),
+                                           | RB.CanInfiniteFlutter, location_id=0x29020D5B),
     locname.GALA2MEDA1UP: SMG2LocationData(["1-up Location"], regname.BOWSER3, regname.GALGEN2LAVASNA, location_id=0x29010DBC),
     locname.MARIOFLOT1UP: SMG2LocationData(["1-up Location"], regname.MARIO, regname.MARIOSQ1MAIN, location_id=0x2A010D30),
     locname.RCOSTLEFT1UP: SMG2LocationData(["1-up Location"], regname.ROLLCOAST, regname.ROLLCOAST1, location_id=0x2B010DAE),
@@ -2894,6 +2894,7 @@ def sub_sanity_check(f, locations, location_ids, category_func, special_cond_fun
     i = 0
     for name, data in locations.items():
         if (data.location_id is None):
+            f.write(f"panic: None id for {name} at {i}")
             i += 1
             continue
         
