@@ -262,7 +262,7 @@ pipe_all: dict[str, SMG2ItemData] = {
 
 expanded_filler: dict[str, SMG2ItemData] = {**filler_items, **powerup_consumables}
 
-all_items_table: dict[str, SMG2ItemData] = {**keyed_grand_stars, **item_table, #**galaxy_keys,
+all_items_table: dict[str, SMG2ItemData] = {**generic_event_items, **keyed_grand_stars, **item_table, #**galaxy_keys,
                                             **world_green_keys, **expanded_filler, **powerup_consumables, **powerup_unlocks,
                                             **starbit_luma_key, **starbit_world_keys, **move_rando_separate_jump,
                                             **prog_jumps, **yoshi_moves, **object_unlocks, **coin_world_keys,
