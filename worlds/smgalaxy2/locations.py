@@ -1246,19 +1246,19 @@ checkpoint_loc_table: dict[str, SMG2LocationData] = {
                                                       location_id=0x0301041D),
     locname.FLUFFBLUFF3TOWERCP: SMG2LocationData(["Checkpoint Location", regname.FLUFFBLUFF], regname.FLUFFBLUFF,
                                                  regname.FLUFFBLUFF3TOWER,
-                                                 location_id=0x03FF0424),
+                                                 location_id=0x03010424),
     locname.FLIPSWAP1CP: SMG2LocationData(["Checkpoint Location", regname.FLIPSWAP], regname.FLIPSWAP,
                                           regname.FLIPSWAP1CHOMP, (RB.CanAirSpin | RB.CanLongJump | RB.MediumLogic),
                                           location_id=0x0401044C),
     locname.RIGHTDOWNCORRIDORCP1: SMG2LocationData(["Checkpoint Location", regname.RIGHTDOWN], regname.RIGHTDOWN,
                                                    regname.RIGHTDOWNCORRIDOR,
-                                                   location_id=0x05FF0461),
+                                                   location_id=0x05010461),
     locname.RIGHTDOWNCORRIDORCP2: SMG2LocationData(["Checkpoint Location", regname.RIGHTDOWN], regname.RIGHTDOWN,
                                                    regname.RIGHTDOWNCORRIDOR,
-                                                   location_id=0x05FF042C),
+                                                   location_id=0x0501042C),
     locname.RIGHTDOWNCORRIDORCP3: SMG2LocationData(["Checkpoint Location", regname.RIGHTDOWN], regname.RIGHTDOWN,
                                                    regname.RIGHTDOWNFLOWER,
-                                                   location_id=0x05FF0426),
+                                                   location_id=0x05010426),
     locname.FIREFLOT1LAVACP: SMG2LocationData(["Checkpoint Location", regname.BOWJR1], regname.BOWJR1,
                                               regname.FIREFLOT1LAVA,
                                               location_id=0x06010464),
@@ -1801,7 +1801,7 @@ launch_star_locs: dict[str, SMG2LocationData] = {
     locname.FLUFFBLUFF2LANSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2LANDING, RB.CanLaunchStar, location_id=0x03021003),
     locname.FLUFFBLUFF2BUISS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF2BUILDING, RB.CanLaunchStar, location_id=0x03021002),
     locname.FLUFFBLUFF3TOWSS: SMG2LocationData(["Launch Stars"], regname.FLUFFBLUFF, regname.FLUFFBLUFF3TOWER, RB.CanLaunchStar
-                                               & (RB.CanMakeCloud | (RB.CloudMario & (RB.HardLogic | (RB.JumpHeight3 & RB.MediumLogic)))),location_id=0x03FF1013),
+                                               & (RB.CanMakeCloud | (RB.CloudMario & (RB.HardLogic | (RB.JumpHeight3 & RB.MediumLogic)))),location_id=0x03011013),
 
     locname.FIREFLOT1LAVLS: SMG2LocationData(["Launch Stars"], regname.BOWJR1, regname.FIREFLOT1LAVA, RB.CanLaunchStar, location_id=0x06010A00),
     locname.FIREFLOT1LANSS: SMG2LocationData(["Launch Stars"], regname.BOWJR1, regname.FIREFLOT1LANDING, RB.CanLaunchStar, location_id=0x06011020),
@@ -2250,7 +2250,7 @@ pipe_locations: dict[str, SMG2LocationData] = {
                                             location_id=0x24010900),
     locname.CLOCKW3HAMPIG: SMG2LocationData(["Pipe Location"], regname.CLOCKWORK, regname.CLOCKWORK3HAMMER,
                                             RB.CanPipe,
-                                            location_id=0x24030901),
+                                            location_id=0x24010901),
     locname.SLIMYS1LANPIG: SMG2LocationData(["Pipe Location"], regname.SLIMSPRI, regname.SLIMSPRI1MOUTH1,
                                             CanReachEntrance(locname.SLIMYS1LANPIG, parent_region_name=regname.SLIMSPRI1MOUTH1),
                                             location_id=0x28010905),
@@ -2394,20 +2394,20 @@ oneup_locations: dict[str, SMG2LocationData] = {
     locname.FLUF3BEH1UP2: SMG2LocationData(["1-up Location"], regname.FLUFFBLUFF, regname.FLUFFBLUFF3TOWER,
                                            RB.CanMakeCloud
                                            | (RB.CloudMario & (RB.HardLogic | (RB.JumpHeight3 & RB.MediumLogic))), location_id=0x03010D41),
-    locname.FLIPFENCE1UP: SMG2LocationData(["1-up Location"], regname.FLIPSWAP, regname.FLIPSWAP1ELECF, location_id=0x04010D82),
-    locname.FLIPCHOMP1UP: SMG2LocationData(["1-up Location"], regname.FLIPSWAP, regname.FLIPSWAP1CHOMP, location_id=0x04010D83),
-    locname.FLIPPURPL1UP: SMG2LocationData(["1-up Location"], regname.FLIPSWAP, regname.FLIPSWAP21UPPLAT, location_id=0x04020D84),
-    locname.RIGHTBON1UP1: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNBONUS, location_id=0x05010DFD),
-    locname.RIGHTBON1UP2: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNBONUS, location_id=0x05010DFE),
-    locname.RIGHTBON1UP3: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNBONUS, location_id=0x05010DFF),
-    locname.RIGHTELEV1UP: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNCORRIDOR, location_id=0x05010D49),
-    locname.RIGHTFIN1UP1: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNABOVE, location_id=0x05010D31),
-    locname.RIGHTFIN1UP2: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNABOVE, location_id=0x05010D32),
-    locname.RIGHTFIN1UP3: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNABOVE, location_id=0x05010D33),
-    locname.RIGHTFIN1UP4: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNABOVE, location_id=0x05010D34),
-    locname.RIGHTSTAR1UP: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNFINAL, location_id=0x05010D68),
+    locname.FLIPFENCE1UP: SMG2LocationData(["1-up Location"], regname.FLIPSWAP, regname.FLIPSWAP1ELECF, location_id=0x05010D82),
+    locname.FLIPCHOMP1UP: SMG2LocationData(["1-up Location"], regname.FLIPSWAP, regname.FLIPSWAP1CHOMP, location_id=0x05010D83),
+    locname.FLIPPURPL1UP: SMG2LocationData(["1-up Location"], regname.FLIPSWAP, regname.FLIPSWAP21UPPLAT, location_id=0x05020D84),
+    locname.RIGHTBON1UP1: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNBONUS, location_id=0x04010DFD),
+    locname.RIGHTBON1UP2: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNBONUS, location_id=0x04010DFE),
+    locname.RIGHTBON1UP3: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNBONUS, location_id=0x04010DFF),
+    locname.RIGHTELEV1UP: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNCORRIDOR, location_id=0x04010D49),
+    locname.RIGHTFIN1UP1: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNABOVE, location_id=0x04010D31),
+    locname.RIGHTFIN1UP2: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNABOVE, location_id=0x04010D32),
+    locname.RIGHTFIN1UP3: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNABOVE, location_id=0x04010D33),
+    locname.RIGHTFIN1UP4: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNABOVE, location_id=0x04010D34),
+    locname.RIGHTSTAR1UP: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNFINAL, location_id=0x04010D68),
     locname.RIGHTCRAT1UP: SMG2LocationData(["1-up Location"], regname.RIGHTDOWN, regname.RIGHTDOWNCOINROOM,
-                                           RB.FireMario, location_id=0x05010D08),
+                                           RB.FireMario, location_id=0x04010D08),
     locname.FIERYWALL1UP: SMG2LocationData(["1-up Location"], regname.BOWJR1, regname.FIREFLOT1CASTLE, location_id=0x06010DA2),
     locname.PUZZLNOT1UP1: SMG2LocationData(["1-up Location"], regname.PUZZPLAN, regname.PUZZPLAN1GROUND,
                                            RB.CanPound, location_id=0x07010D8E),
@@ -2890,7 +2890,114 @@ def get_location_names_per_category() -> Dict[str, Set[str]]:
 
     return categories
 
-def sub_sanity_check(f, locations, location_ids, category_func, special_cond_func):
+scenario_ranges = [
+    range(1, 4),
+    range(1, 4),
+    range(1, 4),
+    range(1, 3),
+    range(1, 2),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 2),
+    range(1, 3),
+    range(1, 4),
+    range(1, 3),
+    range(1, 4),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 4),
+    range(1, 4),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 4),
+    range(1, 3),
+    range(1, 3),
+    range(1, 2),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 4),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3),
+    range(1, 3)
+]
+
+green_star_ranges = [
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(4, 7),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5),
+    range(3, 5)
+]
+
+def check_scenario_range(galaxy_id, scenario_no, is_green_star):
+    return (scenario_no in scenario_ranges[galaxy_id]) or (is_green_star and scenario_no in green_star_ranges[galaxy_id])
+
+def sub_sanity_check(f, locations, location_ids, category_func, special_cond_func, is_green_star):
     i = 0
     for name, data in locations.items():
         if (data.location_id is None):
@@ -2921,6 +3028,12 @@ def sub_sanity_check(f, locations, location_ids, category_func, special_cond_fun
         if (not special_cond_func(galaxy_id, scenario_no, category_id, idx, i)):
             f.write(f"panic: special cond func failed for location {data.location_id:X}\n")
 
+        if (galaxy_id != 0xFF and not check_scenario_range(galaxy_id, scenario_no, is_green_star)):
+            if (scenario_no == 0xFF):
+                f.write(f"note: scenario_no 0xFF for location {data.location_id:X}\n")
+            else:
+                f.write(f"panic: scenario_no {scenario_no} not in range of galaxy {galaxy_id} for location {data.location_id:X}\n")
+            
         i += 1
 
 def sanity_check_ids():
@@ -2928,20 +3041,20 @@ def sanity_check_ids():
     with open("worlds/smgalaxy2/sanity_check", "w") as f:
         f.write("=== SANITY CHECK ===\n")
 
-        sub_sanity_check(f, special_locations, location_ids, lambda x,i : x == 0x0B, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF)
-        sub_sanity_check(f, oneup_locations, location_ids, lambda x,i : x == 0x0D, lambda galaxy_id,scenario_no,category_id,idx,i: True)
-        sub_sanity_check(f, dice_block_locations, location_ids, lambda x,i : x == 0x0E, lambda galaxy_id,scenario_no,category_id,idx,i: True)
-        sub_sanity_check(f, green_star_locations, location_ids, lambda x,i : x == 0x01, lambda galaxy_id,scenario_no,category_id,idx,i: scenario_no >= 0x3 and scenario_no <= 0x6 and idx == 0)
-        sub_sanity_check(f, COMETMEDAL_loc, location_ids, lambda x,i : x == 0x02, lambda galaxy_id,scenario_no,category_id,idx,i: idx == 0)
-        sub_sanity_check(f, mailtoad_locations, location_ids, lambda x,i : x == 0x03, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF)
-        sub_sanity_check(f, checkpoint_loc_table, location_ids, lambda x,i : x == 0x04, lambda galaxy_id,scenario_no,category_id,idx,i: True)
-        sub_sanity_check(f, hungry_luma_loc, location_ids, lambda x,i : (x == 0x05 and i >= 0 and i < 7) or (x == 0x06 and i >= 7 and i < 14), lambda galaxy_id,scenario_no,category_id,idx,i: category_id != 0x05 or (galaxy_id == 0xFF and scenario_no == 0xFF))
-        sub_sanity_check(f, passenger_loc, location_ids, lambda x,i : x == 0x07, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF)
-        sub_sanity_check(f, lumalee_locations, location_ids, lambda x,i : x == 0x08, lambda galaxy_id,scenario_no,category_id,idx,i: (idx == 0 or (galaxy_id == 0xFF and scenario_no == 0xFF)))
-        sub_sanity_check(f, pipe_locations, location_ids, lambda x,i : x == 0x09, lambda galaxy_id,scenario_no,category_id,idx,i: True)
-        sub_sanity_check(f, launch_star_locs, location_ids, lambda x,i : x == 0x0A or x == 0x010, lambda galaxy_id,scenario_no,category_id,idx,i: True)
-        sub_sanity_check(f, bonus_teleporter_locations, location_ids, lambda x,i : x == 0x0F, lambda galaxy_id,scenario_no,category_id,idx,i: idx == 0)
-        sub_sanity_check(f, first_powerup_locations, location_ids, lambda x,i : x == 0x0C, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF)
+        sub_sanity_check(f, special_locations, location_ids, lambda x,i : x == 0x0B, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF, False)
+        sub_sanity_check(f, oneup_locations, location_ids, lambda x,i : x == 0x0D, lambda galaxy_id,scenario_no,category_id,idx,i: True, False)
+        sub_sanity_check(f, dice_block_locations, location_ids, lambda x,i : x == 0x0E, lambda galaxy_id,scenario_no,category_id,idx,i: True, False)
+        sub_sanity_check(f, green_star_locations, location_ids, lambda x,i : x == 0x01, lambda galaxy_id,scenario_no,category_id,idx,i: scenario_no >= 0x3 and scenario_no <= 0x6 and idx == 0, True)
+        sub_sanity_check(f, COMETMEDAL_loc, location_ids, lambda x,i : x == 0x02, lambda galaxy_id,scenario_no,category_id,idx,i: idx == 0, False)
+        sub_sanity_check(f, mailtoad_locations, location_ids, lambda x,i : x == 0x03, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF, False)
+        sub_sanity_check(f, checkpoint_loc_table, location_ids, lambda x,i : x == 0x04, lambda galaxy_id,scenario_no,category_id,idx,i: True, False)
+        sub_sanity_check(f, hungry_luma_loc, location_ids, lambda x,i : (x == 0x05 and i >= 0 and i < 7) or (x == 0x06 and i >= 7 and i < 14), lambda galaxy_id,scenario_no,category_id,idx,i: category_id != 0x05 or (galaxy_id == 0xFF and scenario_no == 0xFF), False)
+        sub_sanity_check(f, passenger_loc, location_ids, lambda x,i : x == 0x07, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF, False)
+        sub_sanity_check(f, lumalee_locations, location_ids, lambda x,i : x == 0x08, lambda galaxy_id,scenario_no,category_id,idx,i: (idx == 0 or (galaxy_id == 0xFF and scenario_no == 0xFF)), False)
+        sub_sanity_check(f, pipe_locations, location_ids, lambda x,i : x == 0x09, lambda galaxy_id,scenario_no,category_id,idx,i: True, False)
+        sub_sanity_check(f, launch_star_locs, location_ids, lambda x,i : x == 0x0A or x == 0x010, lambda galaxy_id,scenario_no,category_id,idx,i: True, False)
+        sub_sanity_check(f, bonus_teleporter_locations, location_ids, lambda x,i : x == 0x0F, lambda galaxy_id,scenario_no,category_id,idx,i: idx == 0, False)
+        sub_sanity_check(f, first_powerup_locations, location_ids, lambda x,i : x == 0x0C, lambda galaxy_id,scenario_no,category_id,idx,i: galaxy_id == 0xFF and scenario_no == 0xFF, False)
 
         f.write("Done\n")
 
