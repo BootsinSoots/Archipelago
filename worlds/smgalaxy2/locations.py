@@ -3058,4 +3058,4 @@ def sanity_check_ids():
 
         f.write("Done\n")
 
-sanity_check_ids()
+# sanity_check_ids()
