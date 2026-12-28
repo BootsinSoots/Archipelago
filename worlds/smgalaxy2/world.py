@@ -99,7 +99,7 @@ class SMG2World(World):
                 "World 7 Starbit Luma": self.random.choice(range(50, random_cap))
             }
         for key in self.options.starbit_luma_counts.valid_keys:
-            if key is "Random":
+            if key == "Random":
                 continue
             if key not in self.options.starbit_luma_counts.value.keys():
                 self.options.starbit_luma_counts.value.update({key: 0})
@@ -116,7 +116,7 @@ class SMG2World(World):
                 "Battle Belt Coin Luma": self.random.choice(range(random_cap))
             }
         for key in self.options.coin_luma_counts.valid_keys:
-            if key is "Random":
+            if key == "Random":
                 continue
             if key not in self.options.coin_luma_counts.value.keys():
                 self.options.coin_luma_counts.value.update({key: 0})
@@ -133,7 +133,7 @@ class SMG2World(World):
                 "Final Star Block 7": self.random.choice(range(random_cap))
             }
         for key in self.options.final_star_blocks.valid_keys:
-            if key is "Random":
+            if key == "Random":
                 continue
             if key not in self.options.final_star_blocks.value.keys():
                 self.options.final_star_blocks.value.update({key: 0})

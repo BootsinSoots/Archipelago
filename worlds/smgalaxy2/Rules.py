@@ -1,4 +1,3 @@
-from turtledemo.penrose import star
 from typing import TYPE_CHECKING, Any
 
 from rule_builder.field_resolvers import FromOption
