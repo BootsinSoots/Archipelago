@@ -419,6 +419,7 @@ class SMG2World(World):
             if location.item.code is None:
                 item_info = {
                     "player": location.item.player,
+                    "player_name": self.multiworld.worlds[location.item.player].player_name,
                     "name": location.item.name,
                     "game": self.game,
                     "classification": location.item.classification,
