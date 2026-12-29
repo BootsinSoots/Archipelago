@@ -87,8 +87,8 @@ class SMG2World(World):
                 self.options.consumable_weights.value.update({itemname.ICEFLOWER: 0})
             self.filler_dict = {**self.filler_dict, **self.options.consumable_weights.value}
 
-        if "random" in self.options.starbit_luma_counts.value.keys():
-            random_cap: int = self.options.starbit_luma_counts.value["random"]
+        if "Random" in self.options.starbit_luma_counts.value.keys():
+            random_cap: int = self.options.starbit_luma_counts.value["Random"]
             self.options.starbit_luma_counts.value = {
                 "World 1 Starbit Luma": self.random.choice(range(50, random_cap)),
                 "World 2 Starbit Luma": self.random.choice(range(50, random_cap)),
@@ -104,8 +104,8 @@ class SMG2World(World):
             if key not in self.options.starbit_luma_counts.value.keys():
                 self.options.starbit_luma_counts.value.update({key: 0})
 
-        if "random" in self.options.coin_luma_counts.value.keys():
-            random_cap: int = self.options.coin_luma_counts.value["random"]
+        if "Random" in self.options.coin_luma_counts.value.keys():
+            random_cap: int = self.options.coin_luma_counts.value["Random"]
             self.options.coin_luma_counts.value = {
                 "Fluffy Bluff Coin Luma": self.random.choice(range(random_cap)),
                 "Puzzle Plank Coin Luma": self.random.choice(range(random_cap)),
@@ -121,8 +121,8 @@ class SMG2World(World):
             if key not in self.options.coin_luma_counts.value.keys():
                 self.options.coin_luma_counts.value.update({key: 0})
 
-        if "random" in self.options.final_star_blocks.value.keys():
-            random_cap: int = self.options.final_star_blocks.value["random"]
+        if "Random" in self.options.final_star_blocks.value.keys():
+            random_cap: int = self.options.final_star_blocks.value["Random"]
             self.options.coin_luma_counts.value = {
                 "Final Star Block 1": self.random.choice(range(random_cap)),
                 "Final Star Block 2": self.random.choice(range(random_cap)),
