@@ -23,21 +23,21 @@ item_table: dict[str, SMG2ItemData] = {
   itemname.POWER: SMG2ItemData(["Power Stars"], IC.progression_deprioritized_skip_balancing, 0x03080000, 115),
   itemname.GRAND: SMG2ItemData(["Grand Stars", "Power Stars"], IC.progression, 0x03080001, 7),
   itemname.GREEN: SMG2ItemData(["Power Stars", "Green Stars"], IC.progression, 0x03080002, 120),
-  itemname.STARBOARD: SMG2ItemData(["Star Board Item"], IC.useful, 0x02120000),
+  itemname.STARBOARD: SMG2ItemData(["Star Board Item"], IC.useful, 0x020C0000),
   # Comet Medals
 }
 
 filler_items: dict[str, SMG2ItemData] = {
-    itemname.ONEUP: SMG2ItemData(["Filler Items"], IC.filler, 0x01100000, default_weight= 25),
-    itemname.LIFEUP: SMG2ItemData(["Filler Items"], IC.filler, 0x01100001, default_weight= 25),
-    itemname.STARBIT10: SMG2ItemData(["Filler Items"], IC.filler, 0x0110020A, default_weight= 20),
-    itemname.STARBIT25: SMG2ItemData(["Filler Items"], IC.filler, 0x01100219, default_weight= 40),
-    itemname.STARBIT50: SMG2ItemData(["Filler Items"], IC.filler, 0x01100232, default_weight= 200),
-    itemname.STARBI100: SMG2ItemData(["Filler Items"], IC.filler, 0x01100264, default_weight= 10),
-    itemname.COINS1: SMG2ItemData(["Filler Items"], IC.filler, 0x01100301, default_weight= 30),
-    itemname.COINS5: SMG2ItemData(["Filler Items"], IC.filler, 0x01100305, default_weight= 40),
-    itemname.COIN10: SMG2ItemData(["Filler Items"], IC.filler, 0x0110030A, default_weight= 20),
-    itemname.COIN20: SMG2ItemData(["Filler Items"], IC.filler, 0x01100314, default_weight= 10),
+    itemname.ONEUP: SMG2ItemData(["Filler Items"], IC.filler, 0x010A0001, default_weight= 25),
+    itemname.LIFEUP: SMG2ItemData(["Filler Items"], IC.filler, 0x010A0101, default_weight= 25),
+    itemname.STARBIT10: SMG2ItemData(["Filler Items"], IC.filler, 0x010A020A, default_weight= 20),
+    itemname.STARBIT25: SMG2ItemData(["Filler Items"], IC.filler, 0x010A0219, default_weight= 40),
+    itemname.STARBIT50: SMG2ItemData(["Filler Items"], IC.filler, 0x010A0232, default_weight= 200),
+    itemname.STARBI100: SMG2ItemData(["Filler Items"], IC.filler, 0x010A0264, default_weight= 10),
+    itemname.COINS1: SMG2ItemData(["Filler Items"], IC.filler, 0x010A0301, default_weight= 30),
+    itemname.COINS5: SMG2ItemData(["Filler Items"], IC.filler, 0x010A0305, default_weight= 40),
+    itemname.COIN10: SMG2ItemData(["Filler Items"], IC.filler, 0x010A030A, default_weight= 20),
+    itemname.COIN20: SMG2ItemData(["Filler Items"], IC.filler, 0x010A0314, default_weight= 10),
 }
 
 yoshi_moves: dict[str, SMG2ItemData] = {
@@ -134,11 +134,11 @@ green_comet_key: dict[str, SMG2ItemData] = {
 }
 
 starbit_luma_key: dict[str, SMG2ItemData] = {
-    itemname.STARBITLUMAKEY: SMG2ItemData(["All Starbit Luma Key"], IC.progression, 0x03020024)
+    itemname.STARBITLUMAKEY: SMG2ItemData(["All Starbit Luma Key"], IC.progression, 0x03020023)
 }
 
 comet_all_key: dict[str, SMG2ItemData] = {
-    itemname.ALLCOMETSKEY: SMG2ItemData(["All Comets Key"], IC.progression, 0x03020026)
+    itemname.ALLCOMETSKEY: SMG2ItemData(["All Comets Key"], IC.progression, 0x03020025)
 }
 
 comet_type_keys: dict[str, SMG2ItemData] = {
@@ -161,7 +161,7 @@ starbit_world_keys: dict[str, SMG2ItemData] ={
 }
 
 coin_luma_key: dict[str, SMG2ItemData] = {
-    itemname.COINLUMAKEY: SMG2ItemData(["All Coin Luma Key"], IC.progression, 0x03020025)
+    itemname.COINLUMAKEY: SMG2ItemData(["All Coin Luma Key"], IC.progression, 0x03020024)
 }
 
 coin_world_keys: dict[str, SMG2ItemData] = {
@@ -170,12 +170,8 @@ coin_world_keys: dict[str, SMG2ItemData] = {
     itemname.COINHL3: SMG2ItemData(["Coin Luma Key"], IC.progression, 0x03020017),
     itemname.COINHL4: SMG2ItemData(["Coin Luma Key"], IC.progression, 0x03020018),
     itemname.COINHL5: SMG2ItemData(["Coin Luma Key"], IC.progression, 0x03020019),
-    itemname.COINHL6: SMG2ItemData(["Coin Luma Key"], IC.progression, 0x03020020),
-    itemname.COINHL7: SMG2ItemData(["Coin Luma Key"], IC.progression, 0x03020021),
-}
-
-green_star_all_key: dict[str, SMG2ItemData] = {
-    itemname.GREENCOMETKEY: SMG2ItemData(["All Green Star Key"], IC.progression, 0x03020023),
+    itemname.COINHL6: SMG2ItemData(["Coin Luma Key"], IC.progression, 0x0302001A),
+    itemname.COINHL7: SMG2ItemData(["Coin Luma Key"], IC.progression, 0x0302001B),
 }
 
 world_green_keys: dict[str, SMG2ItemData] = {
@@ -241,19 +237,19 @@ world_green_keys: dict[str, SMG2ItemData] = {
 #}
 
 trap_filler_items: dict[str, SMG2ItemData] = {
-    itemname.DARETRAP: SMG2ItemData(["Trap"], IC.trap, 0x04110000, default_weight=10),
-    itemname.JOYTRAP: SMG2ItemData(["Trap"], IC.trap, 0x04110006, default_weight=10),
-    itemname.BURNTRAP: SMG2ItemData(["Trap"], IC.trap, 0x04110009, default_weight=10),
-    itemname.SPRINGTRAP: SMG2ItemData(["Trap"], IC.trap, 0x04110001, default_weight=10),
-    itemname.COSMICTRAP: SMG2ItemData(["Trap"], IC.trap, 0x04110003, default_weight=5),
-    itemname.NOSPINTRAP: SMG2ItemData(["Trap"], IC.trap, 0x04110005, default_weight=5),
-    itemname.CROUCHTRAP: SMG2ItemData(["Trap"], IC.trap, 0x04110008, default_weight=5),
-    itemname.COINTRAP: SMG2ItemData(["Trap"], IC.trap, 0x0411000C, default_weight=15),
-    itemname.STARBITTRAP: SMG2ItemData(["Trap"], IC.trap, 0x0411000B, default_weight=15),
-    itemname.SLOWDOWNTRAP: SMG2ItemData(["Trap"], IC.trap, 0x04110002, default_weight=5),
-    itemname.LOWBATT: SMG2ItemData(["Trap"], IC.trap, 0x0411000A, default_weight=15),
-    itemname.MOONRUN: SMG2ItemData(["Trap"], IC.trap, 0x04110007, default_weight=10),
-    itemname.COMTIME: SMG2ItemData(["Trap"], IC.trap, 0x04110004, default_weight=5),
+    itemname.DARETRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B0000, default_weight=10),
+    itemname.JOYTRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B0006, default_weight=10),
+    itemname.BURNTRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B0009, default_weight=10),
+    itemname.SPRINGTRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B0001, default_weight=10),
+    itemname.COSMICTRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B0003, default_weight=5),
+    itemname.NOSPINTRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B0005, default_weight=5),
+    itemname.CROUCHTRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B0008, default_weight=5),
+    itemname.COINTRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B000C, default_weight=15),
+    itemname.STARBITTRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B000B, default_weight=15),
+    itemname.SLOWDOWNTRAP: SMG2ItemData(["Trap"], IC.trap, 0x040B0002, default_weight=5),
+    itemname.LOWBATT: SMG2ItemData(["Trap"], IC.trap, 0x040B000A, default_weight=15),
+    itemname.MOONRUN: SMG2ItemData(["Trap"], IC.trap, 0x040B0007, default_weight=10),
+    itemname.COMTIME: SMG2ItemData(["Trap"], IC.trap, 0x040B0004, default_weight=5),
 }
 
 launch_star_all: dict[str, SMG2ItemData] = {
@@ -266,11 +262,11 @@ pipe_all: dict[str, SMG2ItemData] = {
 
 expanded_filler: dict[str, SMG2ItemData] = {**filler_items, **powerup_consumables}
 
-all_items_table: dict[str, SMG2ItemData] = {**keyed_grand_stars, **item_table, #**galaxy_keys,
+all_items_table: dict[str, SMG2ItemData] = {**generic_event_items, **keyed_grand_stars, **item_table, #**galaxy_keys,
                                             **world_green_keys, **expanded_filler, **powerup_consumables, **powerup_unlocks,
                                             **starbit_luma_key, **starbit_world_keys, **move_rando_separate_jump,
                                             **prog_jumps, **yoshi_moves, **object_unlocks, **coin_world_keys,
-                                            **coin_luma_key, **comet_type_keys, **comet_all_key, **green_star_all_key,
+                                            **coin_luma_key, **comet_type_keys, **comet_all_key, **green_comet_key,
                                             **trap_filler_items, **pipe_all, **launch_star_all}
 
 ITEM_NAME_TO_ID: dict[str, int] =  {

@@ -4,6 +4,7 @@ import math
 import os
 from dataclasses import fields
 from typing import ClassVar, Counter, Mapping, Any
+from collections import Counter
 
 from BaseClasses import Item, MultiWorld, Location
 from Utils import visualize_regions
@@ -87,8 +88,8 @@ class SMG2World(World):
                 self.options.consumable_weights.value.update({itemname.ICEFLOWER: 0})
             self.filler_dict = {**self.filler_dict, **self.options.consumable_weights.value}
 
-        if "random" in self.options.starbit_luma_counts.value.keys():
-            random_cap: int = self.options.starbit_luma_counts.value["random"]
+        if "Random" in self.options.starbit_luma_counts.value.keys():
+            random_cap: int = self.options.starbit_luma_counts.value["Random"]
             self.options.starbit_luma_counts.value = {
                 "World 1 Starbit Luma": self.random.choice(range(50, random_cap)),
                 "World 2 Starbit Luma": self.random.choice(range(50, random_cap)),
@@ -99,13 +100,13 @@ class SMG2World(World):
                 "World 7 Starbit Luma": self.random.choice(range(50, random_cap))
             }
         for key in self.options.starbit_luma_counts.valid_keys:
-            if key is "Random":
+            if key == "Random":
                 continue
             if key not in self.options.starbit_luma_counts.value.keys():
                 self.options.starbit_luma_counts.value.update({key: 0})
 
-        if "random" in self.options.coin_luma_counts.value.keys():
-            random_cap: int = self.options.coin_luma_counts.value["random"]
+        if "Random" in self.options.coin_luma_counts.value.keys():
+            random_cap: int = self.options.coin_luma_counts.value["Random"]
             self.options.coin_luma_counts.value = {
                 "Fluffy Bluff Coin Luma": self.random.choice(range(random_cap)),
                 "Puzzle Plank Coin Luma": self.random.choice(range(random_cap)),
@@ -116,14 +117,14 @@ class SMG2World(World):
                 "Battle Belt Coin Luma": self.random.choice(range(random_cap))
             }
         for key in self.options.coin_luma_counts.valid_keys:
-            if key is "Random":
+            if key == "Random":
                 continue
             if key not in self.options.coin_luma_counts.value.keys():
                 self.options.coin_luma_counts.value.update({key: 0})
 
-        if "random" in self.options.final_star_blocks.value.keys():
-            random_cap: int = self.options.final_star_blocks.value["random"]
-            self.options.coin_luma_counts.value = {
+        if "Random" in self.options.final_star_blocks.value.keys():
+            random_cap: int = self.options.final_star_blocks.value["Random"]
+            self.options.final_star_blocks.value = Counter({
                 "Final Star Block 1": self.random.choice(range(random_cap)),
                 "Final Star Block 2": self.random.choice(range(random_cap)),
                 "Final Star Block 3": self.random.choice(range(random_cap)),
@@ -131,9 +132,9 @@ class SMG2World(World):
                 "Final Star Block 5": self.random.choice(range(random_cap)),
                 "Final Star Block 6": self.random.choice(range(random_cap)),
                 "Final Star Block 7": self.random.choice(range(random_cap))
-            }
+            })
         for key in self.options.final_star_blocks.valid_keys:
-            if key is "Random":
+            if key == "Random":
                 continue
             if key not in self.options.final_star_blocks.value.keys():
                 self.options.final_star_blocks.value.update({key: 0})
@@ -333,6 +334,8 @@ class SMG2World(World):
                 continue
 
             slot_data[f.name] = option.value
+            slot_data["galaxy_map"] = self.shuffled_levels
+            slot_data["star_block_counts"] = self.star_block_counts
 
         return slot_data
 
@@ -417,6 +420,7 @@ class SMG2World(World):
             if location.item.code is None:
                 item_info = {
                     "player": location.item.player,
+                    "player_name": self.multiworld.worlds[location.item.player].player_name,
                     "name": location.item.name,
                     "game": self.game,
                     "classification": location.item.classification,
