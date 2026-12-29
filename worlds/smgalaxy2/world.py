@@ -123,7 +123,7 @@ class SMG2World(World):
 
         if "Random" in self.options.final_star_blocks.value.keys():
             random_cap: int = self.options.final_star_blocks.value["Random"]
-            self.options.coin_luma_counts.value = {
+            self.options.final_star_blocks.value = {
                 "Final Star Block 1": self.random.choice(range(random_cap)),
                 "Final Star Block 2": self.random.choice(range(random_cap)),
                 "Final Star Block 3": self.random.choice(range(random_cap)),
