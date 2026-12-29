@@ -41,7 +41,7 @@ FIREFLOWER  = "Fire Flower"
 BEEMARIO    = "Bee Mushroom"
 SPRING      = "Spring Mushroom"
 BOOMARIO    = "Boo Mushroom"
-CLOUD       = "Cloud Mushroom"
+CLOUD       = "Cloud Flower"
 ROCK        = "Rock Mushroom"
 SPINDRILL   = "Spin Drill"
 

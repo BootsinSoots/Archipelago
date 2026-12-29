@@ -46,10 +46,10 @@ def rules_from_er_placements(world: "SMG2World"):
                                           |(Has(f"Starbit Luma {world_num}")&OptionFilter(StarbitLumaLocks,2))) & dontneedgrind
                 case _:
                     lumarule: Rule[Any] = True_()
-            world.set_rule(galaxy_entr, ((HasFromList(*NoGreenList, count=req_star_count)
+            world.set_rule(galaxy_entr, (((HasFromList(*NoGreenList, count=req_star_count)
                                          & OptionFilter(GreenStarBehavior, 0, operator="gt"))
                                          | (OptionFilter(GreenStarBehavior, 0) &
-                                             HasGroup("Power Stars", count=req_star_count))&lumarule))
+                                             HasGroup("Power Stars", count=req_star_count)))&lumarule))
                            # & ((OptionFilter(GalaxyLock, 1) & Has(f"{galaxy_entr.connected_region.name} Key"))
                            #    | (OptionFilter(GalaxyLock, 0)&True_())))
 
