@@ -4,6 +4,7 @@ import math
 import os
 from dataclasses import fields
 from typing import ClassVar, Counter, Mapping, Any
+from collections import Counter
 
 from BaseClasses import Item, MultiWorld, Location
 from Utils import visualize_regions
@@ -123,7 +124,7 @@ class SMG2World(World):
 
         if "Random" in self.options.final_star_blocks.value.keys():
             random_cap: int = self.options.final_star_blocks.value["Random"]
-            self.options.final_star_blocks.value = {
+            self.options.final_star_blocks.value = Counter({
                 "Final Star Block 1": self.random.choice(range(random_cap)),
                 "Final Star Block 2": self.random.choice(range(random_cap)),
                 "Final Star Block 3": self.random.choice(range(random_cap)),
@@ -131,7 +132,7 @@ class SMG2World(World):
                 "Final Star Block 5": self.random.choice(range(random_cap)),
                 "Final Star Block 6": self.random.choice(range(random_cap)),
                 "Final Star Block 7": self.random.choice(range(random_cap))
-            }
+            })
         for key in self.options.final_star_blocks.valid_keys:
             if key == "Random":
                 continue
