@@ -1244,7 +1244,7 @@ def set_rules(world: "SMG2World", player: int):
                                                      rule=RB.MediumLogic & RB.CanAirSpin)
     world.get_region(regname.SLIPSAND2GRAV).connect(world.get_region(regname.SLIPSAND2LONG2),
                                                     "Slipsand 2: Orange Pipe",
-                                                    rule=RB.CanPipe & (RB.CanWallJump | RB.CanGrabLedge
+                                                    rule=RB.CanPipe & (RB.CanWallJump | RB.CanGrabLedge | RB.HardLogic
                                                          | RB.JumpHeight3 | (RB.MediumLogic & RB.CanDouble)))
     world.get_region(regname.SLIPSAND2LONG2).connect(world.get_region(regname.SLIPSAND2LONG3))
     world.get_region(regname.SLIPSAND2LONG2).connect(world.get_region(regname.SLIPSAND2BIRD),
