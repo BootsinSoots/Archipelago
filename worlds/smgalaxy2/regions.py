@@ -33,24 +33,24 @@ class SMGRegion(Region):
         self.region_data = region_data
 
 major_entr_list: list[str] = ["World 1 Slot 1 Galaxy", "World 1 Slot 2 Galaxy", "World 1 Slot 3 Galaxy",
-                              "World 1 Slot 5 Galaxy", "World 2 Slot 1 Galaxy", "World 2 Slot 2 Galaxy",
-                              "World 2 Slot 3 Galaxy", "World 2 Slot 5 Galaxy", "World 3 Slot 1 Galaxy",
+                              "World 1 Slot 4 Galaxy", "World 2 Slot 1 Galaxy", "World 2 Slot 2 Galaxy",
+                              "World 2 Slot 3 Galaxy", "World 2 Slot 4 Galaxy", "World 3 Slot 1 Galaxy",
                               "World 3 Slot 2 Galaxy", "World 3 Slot 3 Galaxy", "World 3 Slot 4 Galaxy",
-                              "World 4 Slot 1 Galaxy", "World 4 Slot 3 Galaxy", "World 4 Slot 5 Galaxy",
-                              "World 4 Slot 6 Galaxy", "World 5 Slot 1 Galaxy", "World 5 Slot 2 Galaxy",
-                              "World 5 Slot 4 Galaxy", "World 5 Slot 6 Galaxy", "World 6 Slot 1 Galaxy",
-                              "World 6 Slot 2 Galaxy", "World 6 Slot 4 Galaxy", "World 6 Slot 6 Galaxy"]
+                              "World 4 Slot 1 Galaxy", "World 4 Slot 2 Galaxy", "World 4 Slot 3 Galaxy",
+                              "World 4 Slot 4 Galaxy", "World 5 Slot 1 Galaxy", "World 5 Slot 2 Galaxy",
+                              "World 5 Slot 3 Galaxy", "World 5 Slot 4 Galaxy", "World 6 Slot 1 Galaxy",
+                              "World 6 Slot 2 Galaxy", "World 6 Slot 3 Galaxy", "World 6 Slot 4 Galaxy"]
 
 boss_entr_list: list[str] = ["World 1 Slot 7 Galaxy", "World 2 Slot 7 Galaxy", "World 3 Slot 7 Galaxy",
                              "World 4 Slot 7 Galaxy", "World 5 Slot 7 Galaxy"]
 
 ggen_entr: list[str] = ["World 6 Slot 7 Galaxy"]
 
-gal_minor_entr_list: list[str] = ["World 1 Slot 6 Galaxy", "World 2 Slot 4 Galaxy", "World 3 Slot 6 Galaxy",
-                                  "World 4 Slot 4 Galaxy", "World 5 Slot 3 Galaxy", "World 6 Slot 5 Galaxy"]
+gal_minor_entr_list: list[str] = ["World 1 Slot 6 Galaxy", "World 2 Slot 5 Galaxy", "World 3 Slot 5 Galaxy",
+                                  "World 4 Slot 6 Galaxy", "World 5 Slot 5 Galaxy", "World 6 Slot 6 Galaxy"]
 
-luma_entr_list: list[str] = ["World 1 Slot 4 Galaxy", "World 2 Slot 6 Galaxy", "World 3 Slot 5 Galaxy",
-                            "World 4 Slot 2 Galaxy", "World 5 Slot 5 Galaxy", "World 6 Slot 3 Galaxy", "World 7 Slot 6 Galaxy"]
+luma_entr_list: list[str] = ["World 1 Slot 5 Galaxy", "World 2 Slot 6 Galaxy", "World 3 Slot 6 Galaxy",
+                            "World 4 Slot 5 Galaxy", "World 5 Slot 6 Galaxy", "World 6 Slot 5 Galaxy", "World 7 Slot 6 Galaxy"]
 
 special_entr_list: list[str] = ["World 7 Slot 1 Galaxy", "World 7 Slot 2 Galaxy", "World 7 Slot 3 Galaxy",
                                 "World 7 Slot 4 Galaxy", "World 7 Slot 5 Galaxy"]
@@ -755,22 +755,22 @@ def disconnect_from_option(world: "SMG2World"):
         disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 1 Galaxy"), 0, regname.MELTY)
         disconnect_entrance_for_randomization(world.get_entrance("World 1 Slot 2 Galaxy"), 0, regname.GOODEGG)
         disconnect_entrance_for_randomization(world.get_entrance("World 1 Slot 3 Galaxy"), 0, regname.SPINDIG)
-        disconnect_entrance_for_randomization(world.get_entrance("World 1 Slot 5 Galaxy"), 0, regname.FLUFFBLUFF)
-        disconnect_entrance_for_randomization(world.get_entrance("World 2 Slot 2 Galaxy"), 0, regname.BOULBOWL)
-        disconnect_entrance_for_randomization(world.get_entrance("World 2 Slot 3 Galaxy"), 0, regname.HIGHTAIL)
-        disconnect_entrance_for_randomization(world.get_entrance("World 2 Slot 5 Galaxy"), 0, regname.COSMICO)
+        disconnect_entrance_for_randomization(world.get_entrance("World 1 Slot 4 Galaxy"), 0, regname.FLUFFBLUFF)
+        disconnect_entrance_for_randomization(world.get_entrance("World 2 Slot 2 Galaxy"), 0, regname.HIGHTAIL)
+        disconnect_entrance_for_randomization(world.get_entrance("World 2 Slot 3 Galaxy"), 0, regname.BOULBOWL)
+        disconnect_entrance_for_randomization(world.get_entrance("World 2 Slot 4 Galaxy"), 0, regname.COSMICO)
         disconnect_entrance_for_randomization(world.get_entrance("World 3 Slot 2 Galaxy"), 0, regname.CLOUCOUR)
         disconnect_entrance_for_randomization(world.get_entrance("World 3 Slot 3 Galaxy"), 0, regname.HAUNHALL)
         disconnect_entrance_for_randomization(world.get_entrance("World 3 Slot 4 Galaxy"), 0, regname.FREEFLAKE)
-        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 3 Galaxy"), 0, regname.FLIPVILL)
-        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 5 Galaxy"), 0, regname.STARBEACH)
-        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 6 Galaxy"), 0, regname.CHOMWORK)
-        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 2 Galaxy"), 0, regname.BOOMOON)
-        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 4 Galaxy"), 0, regname.SLIPSAND)
-        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 6 Galaxy"), 0, regname.SHIVBURN)
+        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 2 Galaxy"), 0, regname.FLIPVILL)
+        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 3 Galaxy"), 0, regname.STARBEACH)
+        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 4 Galaxy"), 0, regname.CHOMWORK)
+        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 2 Galaxy"), 0, regname.SLIPSAND)
+        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 3 Galaxy"), 0, regname.SHIVBURN)
+        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 4 Galaxy"), 0, regname.BOOMOON)
         disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 2 Galaxy"), 0, regname.CLOCKWORK)
-        disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 4 Galaxy"), 0, regname.WHOMPFORT)
-        disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 6 Galaxy"), 0, regname.BATTLEBELT)
+        disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 3 Galaxy"), 0, regname.WHOMPFORT)
+        disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 4 Galaxy"), 0, regname.BATTLEBELT)
 
         major_list_copy = copy.deepcopy(major_galaxy_list)
         major_entr_list_copy = copy.deepcopy(major_entr_list)
@@ -779,21 +779,21 @@ def disconnect_from_option(world: "SMG2World"):
 
     if "World Minors" in world.options.galaxy_shuffle.value or "Full" in world.options.galaxy_shuffle.value:
         disconnect_entrance_for_randomization(world.get_entrance("World 1 Slot 6 Galaxy"), 0, regname.RIGHTDOWN)
-        disconnect_entrance_for_randomization(world.get_entrance("World 2 Slot 4 Galaxy"), 0, regname.WILDGLIDE)
-        disconnect_entrance_for_randomization(world.get_entrance("World 3 Slot 6 Galaxy"), 0, regname.ROLLMAST)
-        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 3 Galaxy"), 0, regname.UPDOWN)
-        disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 5 Galaxy"), 0, regname.SLIMSPRI)
-        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 4 Galaxy"), 0, regname.HONEYHOP)
+        disconnect_entrance_for_randomization(world.get_entrance("World 2 Slot 5 Galaxy"), 0, regname.WILDGLIDE)
+        disconnect_entrance_for_randomization(world.get_entrance("World 3 Slot 5 Galaxy"), 0, regname.ROLLMAST)
+        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 5 Galaxy"), 0, regname.UPDOWN)
+        disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 6 Galaxy"), 0, regname.SLIMSPRI)
+        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 6 Galaxy"), 0, regname.HONEYHOP)
         if world.options.galaxy_shuffle_type.value == 0:
             by_type_shuffle(world, copy.deepcopy(gal_minor_entr_list), copy.deepcopy(minor_galaxy_list))
     if "Hungry Lumas" in world.options.galaxy_shuffle.value or "Full" in world.options.galaxy_shuffle.value:
         disconnect_entrance_for_randomization(world.get_entrance("World 2 Slot 6 Galaxy"), 0, regname.HONEYBLOOM)
-        disconnect_entrance_for_randomization(world.get_entrance("World 3 Slot 5 Galaxy"), 0, regname.BEATBLOCK)
-        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 2 Galaxy"), 0, regname.SWEETMYS)
-        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 5 Galaxy"), 0, regname.FLEETGLIDE)
-        disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 3 Galaxy"), 0, regname.FLASHBLACK)
+        disconnect_entrance_for_randomization(world.get_entrance("World 3 Slot 6 Galaxy"), 0, regname.BEATBLOCK)
+        disconnect_entrance_for_randomization(world.get_entrance("World 4 Slot 5 Galaxy"), 0, regname.SWEETMYS)
+        disconnect_entrance_for_randomization(world.get_entrance("World 5 Slot 6 Galaxy"), 0, regname.FLEETGLIDE)
+        disconnect_entrance_for_randomization(world.get_entrance("World 6 Slot 5 Galaxy"), 0, regname.FLASHBLACK)
         disconnect_entrance_for_randomization(world.get_entrance("World 7 Slot 6 Galaxy"), 0, regname.FLIPOUT)
-        disconnect_entrance_for_randomization(world.get_entrance("World 1 Slot 4 Galaxy"), 0, regname.FLIPSWAP)
+        disconnect_entrance_for_randomization(world.get_entrance("World 1 Slot 5 Galaxy"), 0, regname.FLIPSWAP)
         if world.options.galaxy_shuffle_type.value == 0:
             by_type_shuffle(world, copy.deepcopy(luma_entr_list), copy.deepcopy(luma_galaxy_list))
     if "World S Specials" in world.options.galaxy_shuffle.value or "Full" in world.options.galaxy_shuffle.value:
