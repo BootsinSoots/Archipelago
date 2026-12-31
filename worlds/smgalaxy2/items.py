@@ -20,11 +20,11 @@ class SMG2Item(Item):
 
 # TODO Replace this item table
 item_table: dict[str, SMG2ItemData] = {
-  itemname.POWER: SMG2ItemData(["Power Stars"], IC.progression_deprioritized_skip_balancing, 0x03080000, 115),
-  itemname.GRAND: SMG2ItemData(["Grand Stars", "Power Stars"], IC.progression, 0x03080001, 7),
-  itemname.GREEN: SMG2ItemData(["Power Stars", "Green Stars"], IC.progression, 0x03080002, 120),
-  itemname.STARBOARD: SMG2ItemData(["Star Board Item"], IC.useful, 0x020C0000),
-  # Comet Medals
+    itemname.POWER: SMG2ItemData(["Power Stars"], IC.progression_deprioritized_skip_balancing, 0x03080000, 115),
+    itemname.GRAND: SMG2ItemData(["Grand Stars", "Power Stars"], IC.progression, 0x03080001, 7),
+    itemname.GREEN: SMG2ItemData(["Power Stars", "Green Stars"], IC.progression, 0x03080002, 120),
+    itemname.STARBOARD: SMG2ItemData(["Star Board Item"], IC.useful, 0x020C0000),
+    # Comet Medals
 }
 
 filler_items: dict[str, SMG2ItemData] = {
@@ -85,7 +85,6 @@ powerup_consumables: dict[str, SMG2ItemData] = {
     itemname.BOOSHROOM: SMG2ItemData(["Consumable"], IC.useful, 0x01090004, default_weight= 10),
     itemname.CLOUDFLOW: SMG2ItemData(["Consumable"], IC.useful, 0x01090000, default_weight= 10),
     itemname.ROCKSHROOM: SMG2ItemData(["Consumable"], IC.useful, 0x01090006, default_weight= 30),
-    itemname.DRILLHAT: SMG2ItemData(["Consumable"], IC.useful, 0x01090007, default_weight= 30),
     itemname.ICEFLOWER: SMG2ItemData(["Consumable"], IC.useful, 0x01090008),
     itemname.REDSTAR: SMG2ItemData(["Consumable"], IC.useful, 0x01090009),
 }

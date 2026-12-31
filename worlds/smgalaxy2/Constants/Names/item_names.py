@@ -31,7 +31,6 @@ SPRINGSHROOM = "Consumable Spring Mushroom"
 BOOSHROOM = "Consumable Boo Mushroom"
 CLOUDFLOW = "Consumable Cloud Flower"
 ROCKSHROOM = "Consumable Rock Mushroom"
-DRILLHAT = "Consumable Spin Drill"
 ICEFLOWER = "Consumable Ice Flower"
 REDSTAR = "Consumable Flight Star"
 
