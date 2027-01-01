@@ -1244,7 +1244,7 @@ def set_rules(world: "SMG2World", player: int):
                                                      rule=RB.MediumLogic & RB.CanAirSpin)
     world.get_region(regname.SLIPSAND2GRAV).connect(world.get_region(regname.SLIPSAND2LONG2),
                                                     "Slipsand 2: Orange Pipe",
-                                                    rule=RB.CanPipe & (RB.CanWallJump | RB.CanGrabLedge
+                                                    rule=RB.CanPipe & (RB.CanWallJump | RB.CanGrabLedge | RB.HardLogic
                                                          | RB.JumpHeight3 | (RB.MediumLogic & RB.CanDouble)))
     world.get_region(regname.SLIPSAND2LONG2).connect(world.get_region(regname.SLIPSAND2LONG3))
     world.get_region(regname.SLIPSAND2LONG2).connect(world.get_region(regname.SLIPSAND2BIRD),
@@ -1658,8 +1658,9 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.MARIOSQ2MAIN).connect(world.get_region(regname.MARIOSQ2RIGHT))
     # Rolling Coaster
     world.get_region(regname.WORLD7).connect(world.get_region(regname.ROLLCOAST), "World 7 Slot 2 Galaxy")
-    world.get_region(regname.ROLLCOAST).connect(world.get_region(regname.ROLLCOAST1), "Rolling Coaster Star")
-    world.get_region(regname.ROLLCOAST).connect(world.get_region(regname.ROLLCOAST2), "Rolling Coaster Comet Star",
+    world.get_region(regname.ROLLCOAST).connect(world.get_region(regname.ROLLCOAST1START), "Rolling Coaster Star")
+    world.get_region(regname.ROLLCOAST1START).connect(world.get_region(regname.ROLLCOAST1ROAD), rule=RB.CanBalance)
+    world.get_region(regname.ROLLCOAST).connect(world.get_region(regname.ROLLCOAST2ROAD), "Rolling Coaster Comet Star",
                                                 rule=((RB.Comet1ItemAccess | (
                                                             OptionFilter(CometItems, 2) & Has(itemname.PURPLECOMET)))
                                                       & (RB.CometMissionOff
@@ -1671,6 +1672,7 @@ def set_rules(world: "SMG2World", player: int):
                                                                     locname.ROLLSLIDECM)
                                                             & CanReachLocation(locname.ROLLSLIDESTAR1))))
                                                 )
+    world.get_region(regname.ROLLCOAST2START).connect(world.get_region(regname.ROLLCOAST2ROAD), rule=RB.CanBalance)
     # Twisty Trials
     world.get_region(regname.WORLD7).connect(world.get_region(regname.TWISTTRI), "World 7 Slot 3 Galaxy")
     world.get_region(regname.TWISTTRI).connect(world.get_region(regname.TWISTY1PLAT1), "Twisty Trials Star")
