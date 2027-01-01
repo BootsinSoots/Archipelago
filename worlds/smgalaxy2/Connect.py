@@ -1374,7 +1374,7 @@ def set_rules(world: "SMG2World", player: int):
     world.get_region(regname.MELTY).connect(world.get_region(regname.MELTY2LANDING), "Melty Monster Star 2")
     world.get_region(regname.MELTY2LANDING).connect(world.get_region(regname.MELTY3CHIMP),
                                                     "Melty Monster 2: Green Pipe",
-                                                    RB.CanPipe)
+                                                    rule=RB.CanPipe)
     world.get_region(regname.MELTY2LANDING).connect(world.get_region(regname.MELTY2BOWLING),
                                                     "Melty Monster 2: Roll to Launch Star",
                                                     rule=RB.ROCKNROLLIN & RB.CanLaunchStar)
